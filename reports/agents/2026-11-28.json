@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-28T07:54:05Z",
+  "as_of": "2026-11-28T16:54:43Z",
   "day": "2026-11-28",
   "kpi": {
     "company": {
@@ -962,7 +962,7 @@
         "bridge": "2.3",
         "last_reason": "dayend",
         "report_age_h": 0.0,
-        "reports_24h": 9
+        "reports_24h": 3
       },
       "reason": "last report within 2.5 market h; bridge 2.3 sends no heartbeat (needs >= 2.4)",
       "status": "OK",
@@ -1023,19 +1023,19 @@
     {
       "agent": "GitHub",
       "metrics": {},
-      "reason": "all checked sub-agents OK",
-      "status": "OK",
+      "reason": "WARN: Data",
+      "status": "WARN",
       "sub": "-"
     },
     {
       "agent": "GitHub",
       "metrics": {
         "day": "2026-11-28",
-        "latest_age_h": 0.0,
+        "latest_age_h": 9.0,
         "next_event": "NFP 2026-12-04T13:30:00Z"
       },
-      "reason": "latest.json fresh",
-      "status": "OK",
+      "reason": "latest.json older than 3.0 h (data.yml late?)",
+      "status": "WARN",
       "sub": "Data"
     },
     {
@@ -1054,7 +1054,7 @@
       "metrics": {
         "accounts": 1,
         "last_store_age_h": 0.0,
-        "stored_24h": 9
+        "stored_24h": 3
       },
       "reason": "reports stored in the last 24 market h",
       "status": "OK",
@@ -1074,11 +1074,11 @@
       "metrics": {
         "coord_last": "2026-11-28",
         "expires_utc": "2026-11-30T23:00:00Z",
-        "hours_left": 63.1,
+        "hours_left": 54.1,
         "past_48h": false,
         "past_72h": false,
         "seq": 6,
-        "updated_age_h": 7.1
+        "updated_age_h": 16.1
       },
       "reason": "seq 6; updated within 48 h; effective: active",
       "status": "OK",
@@ -1115,7 +1115,7 @@
     {
       "agent": "Claude",
       "metrics": {
-        "last_decision_age_h": 7.1,
+        "last_decision_age_h": 16.1,
         "last_seq": 6
       },
       "reason": "control decision committed within 48 h",
