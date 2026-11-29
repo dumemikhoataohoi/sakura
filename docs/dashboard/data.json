@@ -16,7 +16,7 @@
         "win_pct": 55.6,
         "wins": 10
       },
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "by_method": {
         "M132": {
           "cur_ls": 1,
@@ -186,6 +186,20 @@
           "wins": 10
         },
         "2026-11-28": {
+          "avg_r": null,
+          "be": 0,
+          "cur_ls": 0,
+          "dd_pct": 0.0,
+          "losses": 0,
+          "max_ls": 0,
+          "n": 0,
+          "net_pct": 0.0,
+          "net_r": 0.0,
+          "pf": null,
+          "win_pct": null,
+          "wins": 0
+        },
+        "2026-11-29": {
           "avg_r": null,
           "be": 0,
           "cur_ls": 0,
