@@ -1,8 +1,8 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1796079600,
-    "expires_utc": "2026-11-30T23:00:00Z",
+    "expires_unix": 1796166000,
+    "expires_utc": "2026-12-01T23:00:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
@@ -1079,10 +1079,18 @@
       "reason_code": "R04",
       "start_unix": 1795993200,
       "start_utc": "2026-11-29T23:00:00Z"
+    },
+    {
+      "end_unix": 1796392800,
+      "end_utc": "2026-12-04T14:00:00Z",
+      "kind": "block",
+      "reason_code": "R03",
+      "start_unix": 1796390100,
+      "start_utc": "2026-12-04T13:15:00Z"
     }
   ],
-  "notes_vi": "\u00c1p d\u1ee5ng x\u00e1c su\u1ea5t l\u1ecbch s\u1eed theo m\u00e3 v\u00e0 pha: gi\u1ea3m m\u1ed9t n\u1eeda r\u1ee7i ro c\u00e1c \u00f4 y\u1ebfu, d\u1eebng v\u00e0i \u00f4 r\u1ea5t y\u1ebfu, t\u1edbi h\u1ebft th\u1ee9 Hai.",
-  "seq": 6,
+  "notes_vi": "Gi\u1eef r\u1ee7i ro chung m\u1ed9t n\u1eeda, tr\u1ea7n r\u1ee7i ro m\u1edf s\u00e1u ph\u1ea7n tr\u0103m t\u1edbi h\u1ebft th\u1ee9 Ba. Ch\u1eb7n m\u1edf c\u1eeda th\u1ee9 Hai v\u00e0 quanh tin vi\u1ec7c l\u00e0m M\u1ef9 th\u1ee9 S\u00e1u. \u01afu ti\u00ean c\u0169 theo m\u00e3 h\u1ebft h\u1ea1n cu\u1ed1i th\u1ee9 Hai, kh\u00f4ng gia h\u1ea1n. EA m\u1edbi c\u00f3 th\u00eam nh\u00f3m E1, theo d\u00f5i ri\u00eang.",
+  "seq": 7,
   "updated_unix": 1795827019,
   "updated_utc": "2026-11-28T00:50:19Z",
   "v": 1
