@@ -1,8 +1,8 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1796166000,
-    "expires_utc": "2026-12-01T23:00:00Z",
+    "expires_unix": 1796252400,
+    "expires_utc": "2026-12-02T23:00:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
@@ -658,16 +658,6 @@
       "reason_code": "R02",
       "risk_mult": 0.0
     },
-    "M701": {
-      "expires_unix": 1795906800,
-      "expires_utc": "2026-11-28T23:00:00Z",
-      "mode": "pause",
-      "phases": [
-        "none"
-      ],
-      "reason_code": "R01",
-      "risk_mult": 0.0
-    },
     "M704": {
       "expires_unix": 1796079600,
       "expires_utc": "2026-11-30T23:00:00Z",
@@ -1073,14 +1063,6 @@
   },
   "news_blocks": [
     {
-      "end_unix": 1795995900,
-      "end_utc": "2026-11-29T23:45:00Z",
-      "kind": "block",
-      "reason_code": "R04",
-      "start_unix": 1795993200,
-      "start_utc": "2026-11-29T23:00:00Z"
-    },
-    {
       "end_unix": 1796392800,
       "end_utc": "2026-12-04T14:00:00Z",
       "kind": "block",
@@ -1089,9 +1071,9 @@
       "start_utc": "2026-12-04T13:15:00Z"
     }
   ],
-  "notes_vi": "Gi\u1eef r\u1ee7i ro chung m\u1ed9t n\u1eeda, tr\u1ea7n r\u1ee7i ro m\u1edf s\u00e1u ph\u1ea7n tr\u0103m t\u1edbi h\u1ebft th\u1ee9 Ba. Ch\u1eb7n m\u1edf c\u1eeda th\u1ee9 Hai v\u00e0 quanh tin vi\u1ec7c l\u00e0m M\u1ef9 th\u1ee9 S\u00e1u. \u01afu ti\u00ean c\u0169 theo m\u00e3 h\u1ebft h\u1ea1n cu\u1ed1i th\u1ee9 Hai, kh\u00f4ng gia h\u1ea1n. EA m\u1edbi c\u00f3 th\u00eam nh\u00f3m E1, theo d\u00f5i ri\u00eang.",
-  "seq": 7,
-  "updated_unix": 1795827019,
-  "updated_utc": "2026-11-28T00:50:19Z",
+  "notes_vi": "Gi\u1eef r\u1ee7i ro chung m\u1ed9t n\u1eeda, tr\u1ea7n r\u1ee7i ro m\u1edf s\u00e1u ph\u1ea7n tr\u0103m t\u1edbi h\u1ebft th\u1ee9 T\u01b0. Ch\u1eb7n quanh tin vi\u1ec7c l\u00e0m M\u1ef9 th\u1ee9 S\u00e1u. \u01afu ti\u00ean c\u0169 theo m\u00e3 h\u1ebft h\u1ea1n cu\u1ed1i th\u1ee9 Hai, kh\u00f4ng gia h\u1ea1n. EA b\u1ea3n m\u1edbi \u0111\u00e3 b\u1eadt X3 th\u1eadt, theo d\u00f5i X3, E1, DJ ri\u00eang.",
+  "seq": 8,
+  "updated_unix": 1795996128,
+  "updated_utc": "2026-11-29T23:48:48Z",
   "v": 1
 }
