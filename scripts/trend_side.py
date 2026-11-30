@@ -6,15 +6,14 @@ The rule is fixed in advance so every session decides the same way and the outco
 
 Inputs: the newest aggregate report's `mkt.ctx` (bridge 2.4+): tf.{D1,H4,H1}.dir, cds_tf.W1, mv.h4/h24, rev.
 
-Rule (down side; up is the exact mirror):
-  1. core   : W1 score < 0 AND D1 dir = -1 AND H4 dir = -1
-  2. confirm: H1 dir = -1 OR the last 24 h moved <= -0.5 ATR
-  3. enter `sell` when core AND confirm.
-  4. while `sell` is active it is kept as long as D1 = -1 and H4 = -1, unless a bullish H4 reversal
-     (H4 ENGULF_BULL / PIN_BULL / DIV_BULL / SWEEP_LO) is confirmed by H1 dir = +1 AND the last 4 h moved up (> 0).
-  5. anything else -> `both`.
-Research note: the EA's own direction score had no reliable out-of-sample edge (rx/ea161v133, AUC ~0.51),
-so this is a risk tool against fighting a clear trend, not a profit signal. Measure it with the shadow log.
+Rule v2 (30/11/2026, data-backed): side = direction of the D1 EMA50 slope (tf.D1.dir = sign(EMA50[1]-EMA50[4])
+on closed D1 bars, the same value the EA reports): D1 dir -1 -> `sell`, +1 -> `buy`, 0 or missing -> `both`.
+Evidence (rx/ea161v181, FULL130 candidate pool 1.3M signals): blocking candidates against the D1 slope raised the
+mean R of the kept trades in all four periods 2023-01..2024-06 / 2024H2 / 2025-01..11 / 2025-12..2026-11
+(blocked trades were worse every time) and raised the summed R in each period; it blocks about half of the candidates.
+The H4/H1 slopes were NOT used: on 30/11 they pointed up during the London rally while D1 pointed down,
+and the 7 rules tested showed no gain from requiring them. W1 and the moves are reported for context only.
+Research note: this is a risk tool; the EA's composite CDS showed no edge (rx/ea161v133).
 
 Usage: python scripts/trend_side.py [--current sell|buy|both] [--max-age-h 6]
 """
@@ -30,8 +29,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import reports_lib as rl  # noqa: E402
 
-REV_UP = ("H4:ENGULF_BULL", "H4:PIN_BULL", "H4:DIV_BULL", "H4:SWEEP_LO")
-REV_DN = ("H4:ENGULF_BEAR", "H4:PIN_BEAR", "H4:DIV_BEAR", "H4:SWEEP_HI")
 
 
 def _sign(x) -> int:
@@ -43,32 +40,20 @@ def _sign(x) -> int:
 
 
 def decide_side(ctx: dict, current: str = "both") -> tuple[str, list[str]]:
-    """Return (side, reasons) from an EA mkt.ctx block. Pure function, no I/O."""
+    """Return (side, reasons) from an EA mkt.ctx block. Pure function, no I/O. `current` is reported only."""
     tf = ctx.get("tf") or {}
     d1 = _sign((tf.get("D1") or {}).get("dir"))
     h4 = _sign((tf.get("H4") or {}).get("dir"))
     h1 = _sign((tf.get("H1") or {}).get("dir"))
     w1 = _sign((ctx.get("cds_tf") or {}).get("W1"))
     mv = ctx.get("mv") or {}
-    h24 = float(mv.get("h24") or 0.0)
-    h4m = float(mv.get("h4") or 0.0)
-    rev = set(ctx.get("rev") or [])
-    why = [f"W1 {w1:+d}", f"D1 {d1:+d}", f"H4 {h4:+d}", f"H1 {h1:+d}", f"mv24 {h24:+.2f} ATR", f"mv4 {h4m:+.2f} ATR"]
-
-    for sd, side, opp_rev in ((-1, "sell", REV_UP), (1, "buy", REV_DN)):
-        if current == side:
-            if d1 == sd and h4 == sd:
-                rv = sorted(rev & set(opp_rev))
-                if rv and h1 == -sd and h4m * sd < 0:
-                    return "both", why + [f"release: {rv[0]} confirmed by H1 and the 4 h move"]
-                return side, why + ["keep: D1 and H4 still agree"]
-            return "both", why + ["release: D1 or H4 no longer agrees"]
-    for sd, side in ((-1, "sell"), (1, "buy")):
-        core = w1 == sd and d1 == sd and h4 == sd
-        confirm = h1 == sd or h24 * sd >= 0.5
-        if core and confirm:
-            return side, why + ["enter: W1, D1 and H4 agree and H1 or the 24 h move confirms"]
-    return "both", why + ["no clear multi-timeframe trend"]
+    why = [f"D1 slope {d1:+d}", f"(context: W1 {w1:+d}, H4 {h4:+d}, H1 {h1:+d}, "
+           f"mv24 {float(mv.get('h24') or 0.0):+.2f} ATR, mv4 {float(mv.get('h4') or 0.0):+.2f} ATR)"]
+    if d1 < 0:
+        return "sell", why + ["D1 EMA50 slope down: sell only"]
+    if d1 > 0:
+        return "buy", why + ["D1 EMA50 slope up: buy only"]
+    return "both", why + ["D1 slope flat or missing: both sides"]
 
 
 def main(argv=None) -> int:
