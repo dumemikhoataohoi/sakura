@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-30T03:28:19Z",
+  "as_of": "2026-11-30T15:30:47Z",
   "day": "2026-11-30",
   "kpi": {
     "company": {
@@ -9,7 +9,7 @@
           "floor": 0.0,
           "id": "company.net_r_week",
           "kpi": "net R, last 7 days",
-          "n": 37,
+          "n": 58,
           "op": ">=",
           "reason": ">= target 0",
           "role": "Gi\u00e1m \u0111\u1ed1c t\u00e0i ch\u00ednh (CFO)",
@@ -19,20 +19,20 @@
           "trend": {
             "30d": {
               "better": null,
-              "cur": 5.71,
+              "cur": 2.35,
               "delta": null,
               "dir": "n/a",
               "prev": null
             },
             "7d": {
               "better": null,
-              "cur": 5.71,
+              "cur": 2.35,
               "delta": null,
               "dir": "n/a",
               "prev": null
             }
           },
-          "value": 5.71,
+          "value": 2.35,
           "warn": -3.0,
           "weeks_met": 1,
           "window_d": 7
@@ -42,7 +42,7 @@
           "floor": 0.0,
           "id": "company.net_r_month",
           "kpi": "net R, last 30 days",
-          "n": 37,
+          "n": 58,
           "op": ">=",
           "reason": ">= target 0",
           "role": "Gi\u00e1m \u0111\u1ed1c t\u00e0i ch\u00ednh (CFO)",
@@ -52,20 +52,20 @@
           "trend": {
             "30d": {
               "better": null,
-              "cur": 5.71,
+              "cur": 2.35,
               "delta": null,
               "dir": "n/a",
               "prev": null
             },
             "7d": {
               "better": null,
-              "cur": 5.71,
+              "cur": 2.35,
               "delta": null,
               "dir": "n/a",
               "prev": null
             }
           },
-          "value": 5.71,
+          "value": 2.35,
           "warn": -5.0,
           "weeks_met": 1,
           "window_d": 30
@@ -118,20 +118,20 @@
           "trend": {
             "30d": {
               "better": null,
-              "cur": 100.0,
+              "cur": 66.7,
               "delta": null,
               "dir": "n/a",
               "prev": null
             },
             "7d": {
               "better": null,
-              "cur": 100.0,
+              "cur": 66.7,
               "delta": null,
               "dir": "n/a",
               "prev": null
             }
           },
-          "value": 100.0,
+          "value": 66.7,
           "warn": 45.0,
           "weeks_met": 1,
           "window_d": 30
@@ -151,20 +151,20 @@
           "trend": {
             "30d": {
               "better": null,
-              "cur": 0.73,
+              "cur": 1.83,
               "delta": null,
               "dir": "n/a",
               "prev": null
             },
             "7d": {
               "better": null,
-              "cur": 0.73,
+              "cur": 1.83,
               "delta": null,
               "dir": "n/a",
               "prev": null
             }
           },
-          "value": 0.73,
+          "value": 1.83,
           "warn": 8.0,
           "weeks_met": 1,
           "window_d": 30
@@ -174,30 +174,30 @@
           "floor": 55.0,
           "id": "company.win_pct",
           "kpi": "win% after coordination (real trades)",
-          "n": 37,
+          "n": 58,
           "op": ">=",
-          "reason": ">= target 55",
+          "reason": "misses target 55, within warn 50",
           "role": "Gi\u00e1m \u0111\u1ed1c t\u00e0i ch\u00ednh (CFO)",
           "scope": "3238681b19703d89",
-          "status": "OK",
+          "status": "WARN",
           "target": 55.0,
           "trend": {
             "30d": {
               "better": null,
-              "cur": 56.8,
+              "cur": 50.0,
               "delta": null,
               "dir": "n/a",
               "prev": null
             },
             "7d": {
               "better": null,
-              "cur": 56.8,
+              "cur": 50.0,
               "delta": null,
               "dir": "n/a",
               "prev": null
             }
           },
-          "value": 56.8,
+          "value": 50.0,
           "warn": 50.0,
           "weeks_met": 1,
           "window_d": 30
@@ -342,30 +342,30 @@
         "floor": 100.0,
         "id": "signal.trades",
         "kpi": "closed trades in the window",
-        "n": 37,
+        "n": 58,
         "op": ">=",
-        "reason": "beyond warn 50 (target 100)",
+        "reason": "misses target 100, within warn 50",
         "role": "Gi\u00e1m \u0111\u1ed1c s\u1ea3n xu\u1ea5t (Tr\u01b0\u1edfng ph\u00f2ng t\u00edn hi\u1ec7u)",
         "scope": "3238681b19703d89",
-        "status": "FAIL",
+        "status": "WARN",
         "target": 100.0,
         "trend": {
           "30d": {
             "better": null,
-            "cur": 37,
+            "cur": 58,
             "delta": null,
             "dir": "n/a",
             "prev": null
           },
           "7d": {
             "better": null,
-            "cur": 37,
+            "cur": 58,
             "delta": null,
             "dir": "n/a",
             "prev": null
           }
         },
-        "value": 37,
+        "value": 58,
         "warn": 50,
         "weeks_met": 0,
         "window_d": 30
@@ -408,30 +408,30 @@
         "floor": 0.05,
         "id": "signal.avg_r",
         "kpi": "net R per trade",
-        "n": 37,
+        "n": 58,
         "op": ">=",
-        "reason": ">= target 0.05",
+        "reason": "misses target 0.05, within warn 0",
         "role": "Gi\u00e1m \u0111\u1ed1c s\u1ea3n xu\u1ea5t (Tr\u01b0\u1edfng ph\u00f2ng t\u00edn hi\u1ec7u)",
         "scope": "3238681b19703d89",
-        "status": "OK",
+        "status": "WARN",
         "target": 0.05,
         "trend": {
           "30d": {
             "better": null,
-            "cur": 0.154,
+            "cur": 0.041,
             "delta": null,
             "dir": "n/a",
             "prev": null
           },
           "7d": {
             "better": null,
-            "cur": 0.154,
+            "cur": 0.041,
             "delta": null,
             "dir": "n/a",
             "prev": null
           }
         },
-        "value": 0.154,
+        "value": 0.041,
         "warn": 0.0,
         "weeks_met": 1,
         "window_d": 30
@@ -460,20 +460,20 @@
         "trend": {
           "30d": {
             "better": null,
-            "cur": 0.73,
+            "cur": 1.83,
             "delta": null,
             "dir": "n/a",
             "prev": null
           },
           "7d": {
             "better": null,
-            "cur": 0.73,
+            "cur": 1.83,
             "delta": null,
             "dir": "n/a",
             "prev": null
           }
         },
-        "value": 0.73,
+        "value": 1.83,
         "warn": 5.0,
         "weeks_met": 1,
         "window_d": 7
@@ -493,20 +493,20 @@
         "trend": {
           "30d": {
             "better": null,
-            "cur": 0.73,
+            "cur": 1.83,
             "delta": null,
             "dir": "n/a",
             "prev": null
           },
           "7d": {
             "better": null,
-            "cur": 0.73,
+            "cur": 1.83,
             "delta": null,
             "dir": "n/a",
             "prev": null
           }
         },
-        "value": 0.73,
+        "value": 1.83,
         "warn": 8.0,
         "weeks_met": 1,
         "window_d": 30
@@ -526,20 +526,20 @@
         "trend": {
           "30d": {
             "better": null,
-            "cur": 1.64,
+            "cur": -1.72,
             "delta": null,
             "dir": "n/a",
             "prev": null
           },
           "7d": {
             "better": null,
-            "cur": 1.64,
+            "cur": -1.72,
             "delta": null,
             "dir": "n/a",
             "prev": null
           }
         },
-        "value": 1.64,
+        "value": -1.72,
         "warn": -3.0,
         "weeks_met": 1,
         "window_d": 30
@@ -549,7 +549,7 @@
         "floor": 6.0,
         "id": "risk.max_losing_streak",
         "kpi": "longest losing streak",
-        "n": 37,
+        "n": 58,
         "op": "<=",
         "reason": "<= target 6",
         "role": "Gi\u00e1m \u0111\u1ed1c r\u1ee7i ro (CRO)",
@@ -559,20 +559,20 @@
         "trend": {
           "30d": {
             "better": null,
-            "cur": 4,
+            "cur": 5,
             "delta": null,
             "dir": "n/a",
             "prev": null
           },
           "7d": {
             "better": null,
-            "cur": 4,
+            "cur": 5,
             "delta": null,
             "dir": "n/a",
             "prev": null
           }
         },
-        "value": 4,
+        "value": 5,
         "warn": 9,
         "weeks_met": 1,
         "window_d": 30
@@ -582,7 +582,7 @@
         "floor": 0.0,
         "id": "risk.hard_violations",
         "kpi": "hard-limit breaks (no_sl + risk_cap)",
-        "n": 37,
+        "n": 58,
         "op": "<=",
         "reason": "<= target 0",
         "role": "Gi\u00e1m \u0111\u1ed1c r\u1ee7i ro (CRO)",
@@ -652,20 +652,20 @@
         "trend": {
           "30d": {
             "better": null,
-            "cur": 3.3,
+            "cur": 10.0,
             "delta": null,
             "dir": "n/a",
             "prev": null
           },
           "7d": {
             "better": null,
-            "cur": 3.3,
+            "cur": 10.0,
             "delta": null,
             "dir": "n/a",
             "prev": null
           }
         },
-        "value": 3.3,
+        "value": 10.0,
         "warn": 50.0,
         "weeks_met": 0,
         "window_d": 30
@@ -774,7 +774,7 @@
         "floor": 0.0,
         "id": "legal.privacy_leaks",
         "kpi": "stored reports failing the public whitelist or the token mask",
-        "n": 19,
+        "n": 31,
         "op": "<=",
         "reason": "<= target 0",
         "role": "Ph\u00e1p ch\u1ebf & b\u1ea3o m\u1eadt",
@@ -935,13 +935,13 @@
       "cur_losing_streak": 0,
       "days_traded_30d": 3,
       "days_traded_7d": 3,
-      "dd_mtd_pct": 0.73,
-      "dd_week_pct": 0.73,
-      "profitable_days_30d": 3,
-      "profitable_days_7d": 3,
+      "dd_mtd_pct": 1.831,
+      "dd_week_pct": 1.831,
+      "profitable_days_30d": 2,
+      "profitable_days_7d": 2,
       "reported_days_30d": 5,
       "reported_days_7d": 5,
-      "trades_today": 1,
+      "trades_today": 22,
       "weekdays_30d": 21,
       "weekdays_7d": 5
     }
@@ -960,10 +960,10 @@
       "agent": "EA",
       "metrics": {
         "bridge": "2.8",
-        "heartbeat_age_h": 3.5,
+        "heartbeat_age_h": 5.5,
         "last_reason": "periodic",
         "report_age_h": 0.5,
-        "reports_24h": 6
+        "reports_24h": 18
       },
       "reason": "last report within 2.5 market h; heartbeats seen",
       "status": "OK",
@@ -984,9 +984,9 @@
     {
       "agent": "EA",
       "metrics": {
-        "method_codes_30d": 13,
-        "trades_30d": 19,
-        "trades_7d": 19
+        "method_codes_30d": 21,
+        "trades_30d": 40,
+        "trades_7d": 40
       },
       "reason": "trades in the last 7 days",
       "status": "OK",
@@ -996,8 +996,8 @@
       "agent": "EA",
       "metrics": {
         "cur_ls": 0,
-        "dd_mtd_pct": 0.73,
-        "dd_week_pct": 0.73
+        "dd_mtd_pct": 1.831,
+        "dd_week_pct": 1.831
       },
       "reason": "no rule break this week; drawdown below the R05 ladder; no long losing streak",
       "status": "OK",
@@ -1014,8 +1014,8 @@
       "agent": "EA",
       "metrics": {
         "shadow_age_h": 0.5,
-        "shadow_n": "CELL=155",
-        "shadow_open": 69,
+        "shadow_n": "BREAKER=1,CAP=4,CELL=714",
+        "shadow_open": 57,
         "shadow_period": "r30"
       },
       "reason": "shadow statistics fresh",
@@ -1066,7 +1066,7 @@
       "metrics": {
         "accounts": 1,
         "last_store_age_h": 0.5,
-        "stored_24h": 6
+        "stored_24h": 18
       },
       "reason": "reports stored in the last 24 market h",
       "status": "OK",
@@ -1084,13 +1084,13 @@
     {
       "agent": "GitHub",
       "metrics": {
-        "coord_last": "2026-11-29",
+        "coord_last": "2026-11-30",
         "expires_utc": "2026-12-02T23:00:00Z",
-        "hours_left": 67.5,
+        "hours_left": 55.5,
         "past_48h": false,
         "past_72h": false,
         "seq": 8,
-        "updated_age_h": 3.7
+        "updated_age_h": 15.7
       },
       "reason": "seq 8; updated within 48 h; effective: active",
       "status": "OK",
@@ -1127,7 +1127,7 @@
     {
       "agent": "Claude",
       "metrics": {
-        "last_decision_age_h": 3.7,
+        "last_decision_age_h": 15.7,
         "last_seq": 8
       },
       "reason": "control decision committed within 48 h",
