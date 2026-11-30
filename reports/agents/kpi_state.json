@@ -17,6 +17,10 @@
         {
           "outcome": "n/a",
           "week": "2026-W47"
+        },
+        {
+          "outcome": "n/a",
+          "week": "2026-W48"
         }
       ],
       "weeks_failed": 0
@@ -38,9 +42,13 @@
         {
           "outcome": "n/a",
           "week": "2026-W47"
+        },
+        {
+          "outcome": "missed",
+          "week": "2026-W48"
         }
       ],
-      "weeks_failed": 0
+      "weeks_failed": 1
     },
     "Company": {
       "history": [
@@ -59,6 +67,10 @@
         {
           "outcome": "n/a",
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "week": "2026-W48"
         }
       ],
       "weeks_failed": 0
@@ -80,6 +92,10 @@
         {
           "outcome": "met",
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "week": "2026-W48"
         }
       ],
       "weeks_failed": 0
@@ -101,6 +117,10 @@
         {
           "outcome": "n/a",
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "week": "2026-W48"
         }
       ],
       "weeks_failed": 0
@@ -122,6 +142,10 @@
         {
           "outcome": "n/a",
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "week": "2026-W48"
         }
       ],
       "weeks_failed": 0
@@ -143,6 +167,10 @@
         {
           "outcome": "n/a",
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "week": "2026-W48"
         }
       ],
       "weeks_failed": 0
@@ -164,9 +192,13 @@
         {
           "outcome": "n/a",
           "week": "2026-W47"
+        },
+        {
+          "outcome": "missed",
+          "week": "2026-W48"
         }
       ],
-      "weeks_failed": 0
+      "weeks_failed": 1
     },
     "Risk (EA Risk)": {
       "history": [
@@ -185,6 +217,10 @@
         {
           "outcome": "n/a",
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "week": "2026-W48"
         }
       ],
       "weeks_failed": 0
@@ -218,6 +254,12 @@
           "target": 50.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "n/a",
+          "target": 50.0,
+          "value": null,
+          "week": "2026-W48"
         }
       ],
       "id": "analyst.scenario_hit_pct",
@@ -254,14 +296,22 @@
           "target": 90.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 90.0,
+          "value": 100.0,
+          "week": "2026-W48"
         }
       ],
       "id": "company.days_traded_pct",
       "op": ">=",
       "risk": false,
       "scope": "3238681b19703d89",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        100.0
+      ],
+      "weeks_met": 1
     },
     "company.dd_month_pct@3238681b19703d89": {
       "current_target": 5.0,
@@ -290,14 +340,22 @@
           "target": 5.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 5.0,
+          "value": 0.73,
+          "week": "2026-W48"
         }
       ],
       "id": "company.dd_month_pct",
       "op": "<=",
       "risk": true,
       "scope": "3238681b19703d89",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        0.73
+      ],
+      "weeks_met": 1
     },
     "company.lift_pp@3238681b19703d89": {
       "current_target": 10.0,
@@ -326,6 +384,12 @@
           "target": 10.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "n/a",
+          "target": 10.0,
+          "value": null,
+          "week": "2026-W48"
         }
       ],
       "id": "company.lift_pp",
@@ -362,14 +426,22 @@
           "target": 0.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 0.0,
+          "value": 4.07,
+          "week": "2026-W48"
         }
       ],
       "id": "company.net_r_month",
       "op": ">=",
       "risk": false,
       "scope": "3238681b19703d89",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        4.07
+      ],
+      "weeks_met": 1
     },
     "company.net_r_week@3238681b19703d89": {
       "current_target": 0.0,
@@ -398,14 +470,22 @@
           "target": 0.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 0.0,
+          "value": 4.07,
+          "week": "2026-W48"
         }
       ],
       "id": "company.net_r_week",
       "op": ">=",
       "risk": false,
       "scope": "3238681b19703d89",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        4.07
+      ],
+      "weeks_met": 1
     },
     "company.profitable_days_pct@3238681b19703d89": {
       "current_target": 60.0,
@@ -434,14 +514,22 @@
           "target": 60.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 60.0,
+          "value": 100.0,
+          "week": "2026-W48"
         }
       ],
       "id": "company.profitable_days_pct",
       "op": ">=",
       "risk": false,
       "scope": "3238681b19703d89",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        100.0
+      ],
+      "weeks_met": 1
     },
     "company.win_pct@3238681b19703d89": {
       "current_target": 55.0,
@@ -470,14 +558,22 @@
           "target": 55.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 55.0,
+          "value": 55.6,
+          "week": "2026-W48"
         }
       ],
       "id": "company.win_pct",
       "op": ">=",
       "risk": false,
       "scope": "3238681b19703d89",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        55.6
+      ],
+      "weeks_met": 1
     },
     "data.fresh_days_pct@repo": {
       "current_target": 100.0,
@@ -506,6 +602,12 @@
           "target": 100.0,
           "value": 100.0,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 100.0,
+          "value": 100.0,
+          "week": "2026-W48"
         }
       ],
       "id": "data.fresh_days_pct",
@@ -518,7 +620,7 @@
         100.0,
         100.0
       ],
-      "weeks_met": 4
+      "weeks_met": 5
     },
     "exec.control_overdue_48h@repo": {
       "current_target": 0.0,
@@ -547,14 +649,22 @@
           "target": 0.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 0.0,
+          "value": 0,
+          "week": "2026-W48"
         }
       ],
       "id": "exec.control_overdue_48h",
       "op": "<=",
       "risk": false,
       "scope": "repo",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        0
+      ],
+      "weeks_met": 1
     },
     "exec.lift_pp@3238681b19703d89": {
       "current_target": 10.0,
@@ -583,6 +693,12 @@
           "target": 10.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "n/a",
+          "target": 10.0,
+          "value": null,
+          "week": "2026-W48"
         }
       ],
       "id": "exec.lift_pp",
@@ -619,14 +735,22 @@
           "target": 100.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 100.0,
+          "value": 100.0,
+          "week": "2026-W48"
         }
       ],
       "id": "finance.pages_on_time_pct",
       "op": ">=",
       "risk": false,
       "scope": "repo",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        100.0
+      ],
+      "weeks_met": 1
     },
     "legal.control_valid_pct@repo": {
       "current_target": 100.0,
@@ -655,6 +779,12 @@
           "target": 100.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "n/a",
+          "target": 100.0,
+          "value": null,
+          "week": "2026-W48"
         }
       ],
       "id": "legal.control_valid_pct",
@@ -691,14 +821,22 @@
           "target": 0.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 0.0,
+          "value": 0,
+          "week": "2026-W48"
         }
       ],
       "id": "legal.privacy_leaks",
       "op": "<=",
       "risk": false,
       "scope": "repo",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        0
+      ],
+      "weeks_met": 1
     },
     "risk.dd_month_pct@3238681b19703d89": {
       "current_target": 5.0,
@@ -727,14 +865,22 @@
           "target": 5.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 5.0,
+          "value": 0.73,
+          "week": "2026-W48"
         }
       ],
       "id": "risk.dd_month_pct",
       "op": "<=",
       "risk": true,
       "scope": "3238681b19703d89",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        0.73
+      ],
+      "weeks_met": 1
     },
     "risk.dd_week_pct@3238681b19703d89": {
       "current_target": 3.0,
@@ -763,14 +909,22 @@
           "target": 3.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 3.0,
+          "value": 0.73,
+          "week": "2026-W48"
         }
       ],
       "id": "risk.dd_week_pct",
       "op": "<=",
       "risk": true,
       "scope": "3238681b19703d89",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        0.73
+      ],
+      "weeks_met": 1
     },
     "risk.hard_violations@3238681b19703d89": {
       "current_target": 0.0,
@@ -799,14 +953,22 @@
           "target": 0.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 0.0,
+          "value": 0,
+          "week": "2026-W48"
         }
       ],
       "id": "risk.hard_violations",
       "op": "<=",
       "risk": true,
       "scope": "3238681b19703d89",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        0
+      ],
+      "weeks_met": 1
     },
     "risk.max_losing_streak@3238681b19703d89": {
       "current_target": 6.0,
@@ -835,14 +997,22 @@
           "target": 6.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 6.0,
+          "value": 4,
+          "week": "2026-W48"
         }
       ],
       "id": "risk.max_losing_streak",
       "op": "<=",
       "risk": true,
       "scope": "3238681b19703d89",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        4
+      ],
+      "weeks_met": 1
     },
     "risk.worst_day_r@3238681b19703d89": {
       "current_target": -3.0,
@@ -871,14 +1041,22 @@
           "target": -3.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": -3.0,
+          "value": 2.03,
+          "week": "2026-W48"
         }
       ],
       "id": "risk.worst_day_r",
       "op": ">=",
       "risk": true,
       "scope": "3238681b19703d89",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        2.03
+      ],
+      "weeks_met": 1
     },
     "shadow.cells_n30_pct@3238681b19703d89": {
       "current_target": 100.0,
@@ -907,6 +1085,12 @@
           "target": 100.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "missed",
+          "target": 100.0,
+          "value": 0.0,
+          "week": "2026-W48"
         }
       ],
       "id": "shadow.cells_n30_pct",
@@ -943,14 +1127,22 @@
           "target": 0.05,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 0.05,
+          "value": 0.113,
+          "week": "2026-W48"
         }
       ],
       "id": "signal.avg_r",
       "op": ">=",
       "risk": false,
       "scope": "3238681b19703d89",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        0.113
+      ],
+      "weeks_met": 1
     },
     "signal.days_traded_pct@3238681b19703d89": {
       "current_target": 90.0,
@@ -979,14 +1171,22 @@
           "target": 90.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "met",
+          "target": 90.0,
+          "value": 100.0,
+          "week": "2026-W48"
         }
       ],
       "id": "signal.days_traded_pct",
       "op": ">=",
       "risk": false,
       "scope": "3238681b19703d89",
-      "streak": [],
-      "weeks_met": 0
+      "streak": [
+        100.0
+      ],
+      "weeks_met": 1
     },
     "signal.trades@3238681b19703d89": {
       "current_target": 100.0,
@@ -1015,6 +1215,12 @@
           "target": 100.0,
           "value": null,
           "week": "2026-W47"
+        },
+        {
+          "outcome": "missed",
+          "target": 100.0,
+          "value": 36,
+          "week": "2026-W48"
         }
       ],
       "id": "signal.trades",
@@ -1025,8 +1231,8 @@
       "weeks_met": 0
     }
   },
-  "last_week": "2026-W47",
-  "last_week_end": "2026-11-22",
+  "last_week": "2026-W48",
+  "last_week_end": "2026-11-29",
   "schema": "zumi.kpi_state",
   "v": 1,
   "weeks_needed": 4
