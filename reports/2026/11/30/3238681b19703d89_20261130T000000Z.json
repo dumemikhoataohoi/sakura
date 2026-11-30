@@ -1,0 +1,1245 @@
+{
+  "acct": "3238681b19703d89",
+  "data": {
+    "day": "2026-11-30",
+    "ea": "Zumi",
+    "eq": {
+      "day_pl_pct": 0.0,
+      "eq_day_pct": 0.0,
+      "float_pct": 0.0
+    },
+    "flags": [],
+    "mkt": {
+      "ctx": {
+        "an": {
+          "n": 85,
+          "pl": 0.38,
+          "ps": 0.62
+        },
+        "cds": -3,
+        "cds_tf": {
+          "D1": -56,
+          "H1": 45,
+          "H4": 45,
+          "M15": 89,
+          "M5": 78,
+          "W1": -89
+        },
+        "cr": "OK",
+        "d1": "ENG_UP",
+        "gside": "both",
+        "h4": "INSIDE",
+        "mv": {
+          "h24": 4.57,
+          "h4": 1.49
+        },
+        "phase": "WDPBN",
+        "ref": -1,
+        "rev": [
+          "D1:ENGULF_BULL",
+          "REF:R9"
+        ],
+        "scn": {
+          "a": {
+            "p": 32,
+            "to_atr": -1.51
+          },
+          "b": {
+            "p": 21,
+            "pb_atr": 0.82,
+            "to_atr": -1.95
+          },
+          "c": {
+            "ext_atr": 2.34,
+            "p": 32,
+            "to_atr": -0.5
+          },
+          "h": 24,
+          "n": 100,
+          "none": 15
+        },
+        "side": "flat",
+        "sr_dn_atr": 0.23,
+        "sr_up_atr": 1.74,
+        "tf": {
+          "D1": {
+            "adx": 38,
+            "dir": -1,
+            "e200": -1,
+            "e50": -1,
+            "ichi": -1,
+            "pb": 28,
+            "rsi": 38
+          },
+          "H1": {
+            "adx": 27,
+            "dir": 1,
+            "e200": -1,
+            "e50": 1,
+            "ichi": 1,
+            "pb": 60,
+            "rsi": 60
+          },
+          "H4": {
+            "adx": 24,
+            "dir": -1,
+            "e200": -1,
+            "e50": 1,
+            "ichi": 0,
+            "pb": 88,
+            "rsi": 57
+          },
+          "M15": {
+            "adx": 32,
+            "dir": 1,
+            "e200": 1,
+            "e50": 1,
+            "ichi": 1,
+            "pb": 108,
+            "rsi": 72
+          }
+        },
+        "vol": {
+          "atrp": 0.49,
+          "rk": 58,
+          "terc": "N"
+        },
+        "w1": "MARU_DN"
+      },
+      "move_atr": 0.38,
+      "sym": "XAUUSDm"
+    },
+    "periods": {
+      "day": {
+        "be": 0,
+        "by_method": {},
+        "by_method_phase": {},
+        "by_phase": {},
+        "by_session": {},
+        "by_side": {},
+        "cur_ls": 0,
+        "dd_pct": 0.0,
+        "from": "2026-11-30",
+        "gross_loss_r": 0.0,
+        "gross_win_r": 0.0,
+        "lead_ls": 0,
+        "losses": 0,
+        "max_ls": 0,
+        "n": 0,
+        "n_ex": 0.0,
+        "n_r": 0.0,
+        "net_pct": 0.0,
+        "net_r": 0.0,
+        "rule": {
+          "daily_cap": 0,
+          "news": 0,
+          "no_sl": 0,
+          "risk_cap": 0
+        },
+        "to": "2026-11-30",
+        "wins": 0
+      },
+      "mtd": {
+        "avg_r": 0.113,
+        "be": 0,
+        "by_method": {
+          "M132": {
+            "cur_ls": 1,
+            "l20_n": 2,
+            "l20_wins": 1,
+            "n": 2,
+            "net_r": 0.0,
+            "win_pct": 50.0,
+            "wins": 1
+          },
+          "M222": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M237": {
+            "cur_ls": 0,
+            "l20_n": 1,
+            "l20_wins": 1,
+            "n": 1,
+            "net_r": 1.0,
+            "win_pct": 100.0,
+            "wins": 1
+          },
+          "M279": {
+            "cur_ls": 0,
+            "l20_n": 2,
+            "l20_wins": 2,
+            "n": 2,
+            "net_r": 2.01,
+            "win_pct": 100.0,
+            "wins": 2
+          },
+          "M309": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M362": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M512": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M562": {
+            "cur_ls": 0,
+            "l20_n": 2,
+            "l20_wins": 2,
+            "n": 2,
+            "net_r": 2.008,
+            "win_pct": 100.0,
+            "wins": 2
+          },
+          "M581": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M583": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M812": {
+            "cur_ls": 0,
+            "l20_n": 1,
+            "l20_wins": 1,
+            "n": 1,
+            "net_r": 1.024,
+            "win_pct": 100.0,
+            "wins": 1
+          },
+          "M847": {
+            "cur_ls": 0,
+            "l20_n": 4,
+            "l20_wins": 3,
+            "n": 4,
+            "net_r": 1.995,
+            "win_pct": 75.0,
+            "wins": 3
+          }
+        },
+        "by_method_phase": {
+          "M132:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 2,
+            "l20_wins": 1,
+            "n": 2,
+            "net_r": 0.0,
+            "win_pct": 50.0,
+            "wins": 1
+          },
+          "M222:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M237:SDPBL": {
+            "cur_ls": 0,
+            "l20_n": 1,
+            "l20_wins": 1,
+            "n": 1,
+            "net_r": 1.0,
+            "win_pct": 100.0,
+            "wins": 1
+          },
+          "M279:SDCTRH": {
+            "cur_ls": 0,
+            "l20_n": 2,
+            "l20_wins": 2,
+            "n": 2,
+            "net_r": 2.01,
+            "win_pct": 100.0,
+            "wins": 2
+          },
+          "M309:SDCTRH": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M362:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M512:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M562:SDPBN": {
+            "cur_ls": 0,
+            "l20_n": 2,
+            "l20_wins": 2,
+            "n": 2,
+            "net_r": 2.008,
+            "win_pct": 100.0,
+            "wins": 2
+          },
+          "M581:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M583:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M812:SDPBL": {
+            "cur_ls": 0,
+            "l20_n": 1,
+            "l20_wins": 1,
+            "n": 1,
+            "net_r": 1.024,
+            "win_pct": 100.0,
+            "wins": 1
+          },
+          "M847:SDCTRH": {
+            "cur_ls": 0,
+            "l20_n": 4,
+            "l20_wins": 3,
+            "n": 4,
+            "net_r": 1.995,
+            "win_pct": 75.0,
+            "wins": 3
+          }
+        },
+        "by_phase": {
+          "SDCTRH": {
+            "cur_ls": 0,
+            "l20_n": 7,
+            "l20_wins": 5,
+            "n": 7,
+            "net_r": 3.005,
+            "win_pct": 71.4,
+            "wins": 5
+          },
+          "SDPBL": {
+            "cur_ls": 0,
+            "l20_n": 2,
+            "l20_wins": 2,
+            "n": 2,
+            "net_r": 2.024,
+            "win_pct": 100.0,
+            "wins": 2
+          },
+          "SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 9,
+            "l20_wins": 3,
+            "n": 9,
+            "net_r": -2.992,
+            "win_pct": 33.3,
+            "wins": 3
+          }
+        },
+        "by_session": {
+          "ASIA": {
+            "cur_ls": 1,
+            "l20_n": 6,
+            "l20_wins": 3,
+            "n": 6,
+            "net_r": 0.024,
+            "win_pct": 50.0,
+            "wins": 3
+          },
+          "LON": {
+            "cur_ls": 0,
+            "l20_n": 4,
+            "l20_wins": 2,
+            "n": 4,
+            "net_r": 0.008,
+            "win_pct": 50.0,
+            "wins": 2
+          },
+          "NY": {
+            "cur_ls": 0,
+            "l20_n": 8,
+            "l20_wins": 5,
+            "n": 8,
+            "net_r": 2.005,
+            "win_pct": 62.5,
+            "wins": 5
+          }
+        },
+        "by_side": {
+          "buy": {
+            "cur_ls": 0,
+            "l20_n": 9,
+            "l20_wins": 5,
+            "n": 9,
+            "net_r": 1.033,
+            "win_pct": 55.6,
+            "wins": 5
+          },
+          "sell": {
+            "cur_ls": 0,
+            "l20_n": 9,
+            "l20_wins": 5,
+            "n": 9,
+            "net_r": 1.003,
+            "win_pct": 55.6,
+            "wins": 5
+          }
+        },
+        "cur_ls": 0,
+        "dd_pct": 0.73,
+        "from": "2026-11-01",
+        "grid": {
+          "Fri": {
+            "00": {
+              "n": 1
+            },
+            "04": {
+              "n": 5,
+              "win_pct": 40.0,
+              "wins": 2
+            },
+            "08": {
+              "n": 4,
+              "win_pct": 50.0,
+              "wins": 2
+            },
+            "12": {
+              "n": 6,
+              "win_pct": 50.0,
+              "wins": 3
+            },
+            "16": {
+              "n": 2
+            }
+          }
+        },
+        "gross_loss_r": 8.0,
+        "gross_win_r": 10.036,
+        "lead_ls": 0,
+        "losses": 8,
+        "mae_r": -0.593,
+        "max_ls": 3,
+        "mfe_r": 0.691,
+        "n": 18,
+        "n_ex": 18.0,
+        "n_r": 18.0,
+        "net_pct": 0.403,
+        "net_r": 2.036,
+        "pf": 1.25,
+        "rule": {
+          "daily_cap": 0,
+          "news": 0,
+          "no_sl": 0,
+          "risk_cap": 0
+        },
+        "to": "2026-11-30",
+        "win_pct": 55.6,
+        "wins": 10
+      },
+      "r30": {
+        "avg_r": 0.113,
+        "be": 0,
+        "by_method": {
+          "M132": {
+            "cur_ls": 1,
+            "l20_n": 2,
+            "l20_wins": 1,
+            "n": 2,
+            "net_r": 0.0,
+            "win_pct": 50.0,
+            "wins": 1
+          },
+          "M222": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M237": {
+            "cur_ls": 0,
+            "l20_n": 1,
+            "l20_wins": 1,
+            "n": 1,
+            "net_r": 1.0,
+            "win_pct": 100.0,
+            "wins": 1
+          },
+          "M279": {
+            "cur_ls": 0,
+            "l20_n": 2,
+            "l20_wins": 2,
+            "n": 2,
+            "net_r": 2.01,
+            "win_pct": 100.0,
+            "wins": 2
+          },
+          "M309": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M362": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M512": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M562": {
+            "cur_ls": 0,
+            "l20_n": 2,
+            "l20_wins": 2,
+            "n": 2,
+            "net_r": 2.008,
+            "win_pct": 100.0,
+            "wins": 2
+          },
+          "M581": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M583": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M812": {
+            "cur_ls": 0,
+            "l20_n": 1,
+            "l20_wins": 1,
+            "n": 1,
+            "net_r": 1.024,
+            "win_pct": 100.0,
+            "wins": 1
+          },
+          "M847": {
+            "cur_ls": 0,
+            "l20_n": 4,
+            "l20_wins": 3,
+            "n": 4,
+            "net_r": 1.995,
+            "win_pct": 75.0,
+            "wins": 3
+          }
+        },
+        "by_method_phase": {
+          "M132:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 2,
+            "l20_wins": 1,
+            "n": 2,
+            "net_r": 0.0,
+            "win_pct": 50.0,
+            "wins": 1
+          },
+          "M222:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M237:SDPBL": {
+            "cur_ls": 0,
+            "l20_n": 1,
+            "l20_wins": 1,
+            "n": 1,
+            "net_r": 1.0,
+            "win_pct": 100.0,
+            "wins": 1
+          },
+          "M279:SDCTRH": {
+            "cur_ls": 0,
+            "l20_n": 2,
+            "l20_wins": 2,
+            "n": 2,
+            "net_r": 2.01,
+            "win_pct": 100.0,
+            "wins": 2
+          },
+          "M309:SDCTRH": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M362:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M512:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M562:SDPBN": {
+            "cur_ls": 0,
+            "l20_n": 2,
+            "l20_wins": 2,
+            "n": 2,
+            "net_r": 2.008,
+            "win_pct": 100.0,
+            "wins": 2
+          },
+          "M581:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M583:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M812:SDPBL": {
+            "cur_ls": 0,
+            "l20_n": 1,
+            "l20_wins": 1,
+            "n": 1,
+            "net_r": 1.024,
+            "win_pct": 100.0,
+            "wins": 1
+          },
+          "M847:SDCTRH": {
+            "cur_ls": 0,
+            "l20_n": 4,
+            "l20_wins": 3,
+            "n": 4,
+            "net_r": 1.995,
+            "win_pct": 75.0,
+            "wins": 3
+          }
+        },
+        "by_phase": {
+          "SDCTRH": {
+            "cur_ls": 0,
+            "l20_n": 7,
+            "l20_wins": 5,
+            "n": 7,
+            "net_r": 3.005,
+            "win_pct": 71.4,
+            "wins": 5
+          },
+          "SDPBL": {
+            "cur_ls": 0,
+            "l20_n": 2,
+            "l20_wins": 2,
+            "n": 2,
+            "net_r": 2.024,
+            "win_pct": 100.0,
+            "wins": 2
+          },
+          "SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 9,
+            "l20_wins": 3,
+            "n": 9,
+            "net_r": -2.992,
+            "win_pct": 33.3,
+            "wins": 3
+          }
+        },
+        "by_session": {
+          "ASIA": {
+            "cur_ls": 1,
+            "l20_n": 6,
+            "l20_wins": 3,
+            "n": 6,
+            "net_r": 0.024,
+            "win_pct": 50.0,
+            "wins": 3
+          },
+          "LON": {
+            "cur_ls": 0,
+            "l20_n": 4,
+            "l20_wins": 2,
+            "n": 4,
+            "net_r": 0.008,
+            "win_pct": 50.0,
+            "wins": 2
+          },
+          "NY": {
+            "cur_ls": 0,
+            "l20_n": 8,
+            "l20_wins": 5,
+            "n": 8,
+            "net_r": 2.005,
+            "win_pct": 62.5,
+            "wins": 5
+          }
+        },
+        "by_side": {
+          "buy": {
+            "cur_ls": 0,
+            "l20_n": 9,
+            "l20_wins": 5,
+            "n": 9,
+            "net_r": 1.033,
+            "win_pct": 55.6,
+            "wins": 5
+          },
+          "sell": {
+            "cur_ls": 0,
+            "l20_n": 9,
+            "l20_wins": 5,
+            "n": 9,
+            "net_r": 1.003,
+            "win_pct": 55.6,
+            "wins": 5
+          }
+        },
+        "cur_ls": 0,
+        "dd_pct": 0.73,
+        "from": "2026-10-31",
+        "gross_loss_r": 8.0,
+        "gross_win_r": 10.036,
+        "lead_ls": 0,
+        "losses": 8,
+        "mae_r": -0.593,
+        "max_ls": 3,
+        "mfe_r": 0.691,
+        "n": 18,
+        "n_ex": 18.0,
+        "n_r": 18.0,
+        "net_pct": 0.403,
+        "net_r": 2.036,
+        "pf": 1.25,
+        "rule": {
+          "daily_cap": 0,
+          "news": 0,
+          "no_sl": 0,
+          "risk_cap": 0
+        },
+        "to": "2026-11-30",
+        "win_pct": 55.6,
+        "wins": 10
+      },
+      "week": {
+        "avg_r": 0.113,
+        "be": 0,
+        "by_method": {
+          "M132": {
+            "cur_ls": 1,
+            "l20_n": 2,
+            "l20_wins": 1,
+            "n": 2,
+            "net_r": 0.0,
+            "win_pct": 50.0,
+            "wins": 1
+          },
+          "M222": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M237": {
+            "cur_ls": 0,
+            "l20_n": 1,
+            "l20_wins": 1,
+            "n": 1,
+            "net_r": 1.0,
+            "win_pct": 100.0,
+            "wins": 1
+          },
+          "M279": {
+            "cur_ls": 0,
+            "l20_n": 2,
+            "l20_wins": 2,
+            "n": 2,
+            "net_r": 2.01,
+            "win_pct": 100.0,
+            "wins": 2
+          },
+          "M309": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M362": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M512": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M562": {
+            "cur_ls": 0,
+            "l20_n": 2,
+            "l20_wins": 2,
+            "n": 2,
+            "net_r": 2.008,
+            "win_pct": 100.0,
+            "wins": 2
+          },
+          "M581": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M583": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M812": {
+            "cur_ls": 0,
+            "l20_n": 1,
+            "l20_wins": 1,
+            "n": 1,
+            "net_r": 1.024,
+            "win_pct": 100.0,
+            "wins": 1
+          },
+          "M847": {
+            "cur_ls": 0,
+            "l20_n": 4,
+            "l20_wins": 3,
+            "n": 4,
+            "net_r": 1.995,
+            "win_pct": 75.0,
+            "wins": 3
+          }
+        },
+        "by_method_phase": {
+          "M132:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 2,
+            "l20_wins": 1,
+            "n": 2,
+            "net_r": 0.0,
+            "win_pct": 50.0,
+            "wins": 1
+          },
+          "M222:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M237:SDPBL": {
+            "cur_ls": 0,
+            "l20_n": 1,
+            "l20_wins": 1,
+            "n": 1,
+            "net_r": 1.0,
+            "win_pct": 100.0,
+            "wins": 1
+          },
+          "M279:SDCTRH": {
+            "cur_ls": 0,
+            "l20_n": 2,
+            "l20_wins": 2,
+            "n": 2,
+            "net_r": 2.01,
+            "win_pct": 100.0,
+            "wins": 2
+          },
+          "M309:SDCTRH": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M362:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M512:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M562:SDPBN": {
+            "cur_ls": 0,
+            "l20_n": 2,
+            "l20_wins": 2,
+            "n": 2,
+            "net_r": 2.008,
+            "win_pct": 100.0,
+            "wins": 2
+          },
+          "M581:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M583:SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 1,
+            "l20_wins": 0,
+            "n": 1,
+            "net_r": -1.0,
+            "win_pct": 0.0,
+            "wins": 0
+          },
+          "M812:SDPBL": {
+            "cur_ls": 0,
+            "l20_n": 1,
+            "l20_wins": 1,
+            "n": 1,
+            "net_r": 1.024,
+            "win_pct": 100.0,
+            "wins": 1
+          },
+          "M847:SDCTRH": {
+            "cur_ls": 0,
+            "l20_n": 4,
+            "l20_wins": 3,
+            "n": 4,
+            "net_r": 1.995,
+            "win_pct": 75.0,
+            "wins": 3
+          }
+        },
+        "by_phase": {
+          "SDCTRH": {
+            "cur_ls": 0,
+            "l20_n": 7,
+            "l20_wins": 5,
+            "n": 7,
+            "net_r": 3.005,
+            "win_pct": 71.4,
+            "wins": 5
+          },
+          "SDPBL": {
+            "cur_ls": 0,
+            "l20_n": 2,
+            "l20_wins": 2,
+            "n": 2,
+            "net_r": 2.024,
+            "win_pct": 100.0,
+            "wins": 2
+          },
+          "SDPBN": {
+            "cur_ls": 1,
+            "l20_n": 9,
+            "l20_wins": 3,
+            "n": 9,
+            "net_r": -2.992,
+            "win_pct": 33.3,
+            "wins": 3
+          }
+        },
+        "by_session": {
+          "ASIA": {
+            "cur_ls": 1,
+            "l20_n": 6,
+            "l20_wins": 3,
+            "n": 6,
+            "net_r": 0.024,
+            "win_pct": 50.0,
+            "wins": 3
+          },
+          "LON": {
+            "cur_ls": 0,
+            "l20_n": 4,
+            "l20_wins": 2,
+            "n": 4,
+            "net_r": 0.008,
+            "win_pct": 50.0,
+            "wins": 2
+          },
+          "NY": {
+            "cur_ls": 0,
+            "l20_n": 8,
+            "l20_wins": 5,
+            "n": 8,
+            "net_r": 2.005,
+            "win_pct": 62.5,
+            "wins": 5
+          }
+        },
+        "by_side": {
+          "buy": {
+            "cur_ls": 0,
+            "l20_n": 9,
+            "l20_wins": 5,
+            "n": 9,
+            "net_r": 1.033,
+            "win_pct": 55.6,
+            "wins": 5
+          },
+          "sell": {
+            "cur_ls": 0,
+            "l20_n": 9,
+            "l20_wins": 5,
+            "n": 9,
+            "net_r": 1.003,
+            "win_pct": 55.6,
+            "wins": 5
+          }
+        },
+        "cur_ls": 0,
+        "dd_pct": 0.73,
+        "from": "2026-11-23",
+        "gross_loss_r": 8.0,
+        "gross_win_r": 10.036,
+        "lead_ls": 0,
+        "losses": 8,
+        "mae_r": -0.593,
+        "max_ls": 3,
+        "mfe_r": 0.691,
+        "n": 18,
+        "n_ex": 18.0,
+        "n_r": 18.0,
+        "net_pct": 0.403,
+        "net_r": 2.036,
+        "pf": 1.25,
+        "rule": {
+          "daily_cap": 0,
+          "news": 0,
+          "no_sl": 0,
+          "risk_cap": 0
+        },
+        "to": "2026-11-30",
+        "win_pct": 55.6,
+        "wins": 10
+      }
+    },
+    "phase": "WDPBN",
+    "reason": "heartbeat",
+    "shadow": {
+      "by_method": {
+        "M279:CELL": {
+          "n": 2,
+          "net_r": -2.0,
+          "wins": 0
+        },
+        "M309:CELL": {
+          "n": 3,
+          "net_r": -1.0,
+          "wins": 1
+        },
+        "M847:CELL": {
+          "n": 1,
+          "net_r": -1.0,
+          "wins": 0
+        },
+        "M858:CELL": {
+          "n": 5,
+          "net_r": -1.0,
+          "wins": 2
+        },
+        "M877:CELL": {
+          "n": 1,
+          "net_r": -1.0,
+          "wins": 0
+        },
+        "M926:CELL": {
+          "n": 1,
+          "net_r": -1.0,
+          "wins": 0
+        },
+        "M997:CELL": {
+          "n": 12,
+          "net_r": 0.0,
+          "wins": 6
+        }
+      },
+      "by_phase": {
+        "WDPBN:CELL": {
+          "n": 25,
+          "net_r": -7.0,
+          "wins": 9
+        }
+      },
+      "open": 5,
+      "periods": {
+        "day": {
+          "CELL": {
+            "losses": 16,
+            "n": 25,
+            "net_r": -7.0,
+            "to": 0,
+            "wins": 9
+          }
+        },
+        "mtd": {
+          "CELL": {
+            "losses": 16,
+            "n": 25,
+            "net_r": -7.0,
+            "to": 0,
+            "wins": 9
+          }
+        },
+        "r30": {
+          "CELL": {
+            "losses": 16,
+            "n": 25,
+            "net_r": -7.0,
+            "to": 0,
+            "wins": 9
+          }
+        },
+        "week": {
+          "CELL": {
+            "losses": 16,
+            "n": 25,
+            "net_r": -7.0,
+            "to": 0,
+            "wins": 9
+          }
+        }
+      },
+      "v": 1
+    },
+    "ver": "2.8"
+  },
+  "kind": "ea_agg",
+  "part": 1,
+  "parts": 1,
+  "rid": "3238681b19703d89-1795996800",
+  "ts": 1795996800,
+  "v": 2
+}
