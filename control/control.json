@@ -1,8 +1,8 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1796338800,
-    "expires_utc": "2026-12-03T23:00:00Z",
+    "expires_unix": 1796425200,
+    "expires_utc": "2026-12-04T23:00:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
@@ -11,8 +11,8 @@
   },
   "methods": {
     "M279": {
-      "expires_unix": 1796252400,
-      "expires_utc": "2026-12-02T23:00:00Z",
+      "expires_unix": 1796338800,
+      "expires_utc": "2026-12-03T23:00:00Z",
       "mode": "pause",
       "phases": [
         "WDCTRH"
@@ -31,9 +31,9 @@
       "start_utc": "2026-12-04T13:15:00Z"
     }
   ],
-  "notes_vi": "Khung ng\u00e0y d\u1ed1c xu\u1ed1ng: ch\u1ec9 cho l\u1ec7nh b\u00e1n. Gi\u1eef r\u1ee7i ro chung m\u1ed9t n\u1eeda, tr\u1ea7n r\u1ee7i ro m\u1edf s\u00e1u ph\u1ea7n tr\u0103m. T\u1ea1m d\u1eebng m\u1ed9t m\u00e3 thua b\u1ed1n l\u1ec7nh li\u00ean ti\u1ebfp trong hai ng\u00e0y. Ch\u1eb7n quanh tin vi\u1ec7c l\u00e0m M\u1ef9 th\u1ee9 S\u00e1u.",
-  "seq": 10,
-  "updated_unix": 1796082563,
-  "updated_utc": "2026-11-30T23:49:23Z",
+  "notes_vi": "Khung ng\u00e0y d\u1ed1c xu\u1ed1ng: ch\u1ec9 cho l\u1ec7nh b\u00e1n. Gi\u1eef r\u1ee7i ro chung m\u1ed9t n\u1eeda, tr\u1ea7n r\u1ee7i ro m\u1edf s\u00e1u ph\u1ea7n tr\u0103m. Gia h\u1ea1n t\u1ea1m d\u1eebng m\u1ed9t m\u00e3 thua li\u00ean ti\u1ebfp \u0111\u1ebfn h\u1ebft th\u1ee9 N\u0103m. Ch\u1eb7n quanh tin vi\u1ec7c l\u00e0m M\u1ef9 th\u1ee9 S\u00e1u.",
+  "seq": 11,
+  "updated_unix": 1796168942,
+  "updated_utc": "2026-12-01T23:49:02Z",
   "v": 1
 }
