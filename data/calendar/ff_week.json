@@ -33,7 +33,7 @@
       "utc": "2026-12-04T13:30:00Z"
     },
     {
-      "forecast": "94K",
+      "forecast": "92K",
       "impact": "High",
       "previous": "165K",
       "t": 1796391000,
@@ -65,6 +65,6 @@
       "utc": "2026-12-04T15:00:00Z"
     }
   ],
-  "fetched_day": "2026-12-01",
+  "fetched_day": "2026-12-02",
   "src": "ff_calendar_thisweek"
 }
