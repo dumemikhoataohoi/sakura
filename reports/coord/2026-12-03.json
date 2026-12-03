@@ -2,12 +2,12 @@
   "accounts": [
     "3238681b19703d89"
   ],
-  "as_of": "2026-12-03T12:00:00Z",
+  "as_of": "2026-12-03T15:00:00Z",
   "changes": [
     "global risk_mult 1.00->0.75 (R05)",
     "global side both (R05)",
     "global open_risk_pct 9.00% (R05)",
-    "M279 pause x0.00 [WDCTRH] until 2026-12-05T12:00Z (R01)",
+    "M279 pause x0.00 [WDCTRH] until 2026-12-05T15:00Z (R01)",
     "news block 2026-12-04T13:00Z..2026-12-04T14:00Z (R03)"
   ],
   "errors": [],
@@ -42,8 +42,8 @@
   "proposal": {
     "author": "claude",
     "global": {
-      "expires_unix": 1796472000,
-      "expires_utc": "2026-12-05T12:00:00Z",
+      "expires_unix": 1796482800,
+      "expires_utc": "2026-12-05T15:00:00Z",
       "open_risk_pct": 9.0,
       "pause_all": false,
       "reason_code": "R05",
@@ -51,8 +51,8 @@
     },
     "methods": {
       "M279": {
-        "expires_unix": 1796472000,
-        "expires_utc": "2026-12-05T12:00:00Z",
+        "expires_unix": 1796482800,
+        "expires_utc": "2026-12-05T15:00:00Z",
         "mode": "pause",
         "phases": [
           "WDCTRH"
@@ -81,8 +81,8 @@
     ],
     "notes_vi": "\u0110\u1ec1 xu\u1ea5t t\u1ef1 \u0111\u1ed9ng theo quy t\u1eafc \u0111\u0103ng k\u00fd tr\u01b0\u1edbc; Claude xem x\u00e9t v\u00e0 quy\u1ebft \u0111\u1ecbnh.",
     "seq": 15,
-    "updated_unix": 1796299200,
-    "updated_utc": "2026-12-03T12:00:00Z",
+    "updated_unix": 1796310000,
+    "updated_utc": "2026-12-03T15:00:00Z",
     "v": 1
   },
   "restored": []
