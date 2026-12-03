@@ -3,7 +3,7 @@
 Repository **sakura** is the GitHub data bot of the Zumi XAU EA (MT5, XAUUSDm on Exness). It prepares macro/calendar
 context for the EA, stores the EA's trade/analysis reports, renders journal analytics and raises alerts on a long-lived PR.
 
-Read first: `docs/agents.md` (multi-agent roles), `docs/architecture.md` (data flow), `docs/data-dictionary.md` (every file and field),
+Read first: `docs/ceo.md` (CEO self-charter, binding — read every session), `docs/agents.md` (multi-agent roles), `docs/architecture.md` (data flow), `docs/data-dictionary.md` (every file and field),
 `docs/workflows.md` (triggers, permissions, alerts PR), `docs/mql5-bridge.md` (EA side).
 
 ## Encrypted files (vault)
