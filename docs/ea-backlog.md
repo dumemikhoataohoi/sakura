@@ -18,6 +18,8 @@ Ba cổng của người dùng đạt. Lưu ý khi chạy: báo cáo tính R the
 Strategy Tester 11/2026 (vốn 100k, cùng thông số khác): bản đang chạy (X3) +130 %, PF 1,88, DD 4,84 %;
 EA162 (B1+B2) +49 %, PF 1,77, DD 4,70 %. B2 cắt lot một nửa và chặn TP ở 1R nên mất các lệnh chạy xa của X3 → loại B2.
 B1 cần thử riêng (b1=1;b2=0, giữ X3) trước khi quyết.
+B1 riêng (b1=1;b2=0, X3, tester 11/2026): +139 %, PF 1,94, DD 5,14 %, ngày lỗ nặng nhất xấu hơn bản hiện tại (+130 %, PF 1,88, DD 4,84 %).
+Lời +7 % nhưng DD và ngày lỗ nặng nhất tệ hơn → chưa đạt tiêu chí; 1 tháng là bằng chứng yếu. Giữ bản hiện tại; thử lại B1 trên 2025-01..2026-11.
 Trên 80 % thắng (SL 3–4 × R) thì R/lệnh còn +0,018..+0,035 và năm 2024 âm: không chọn.
 
 ## Đã thử và loại (không thử lại nếu không có ý mới)
