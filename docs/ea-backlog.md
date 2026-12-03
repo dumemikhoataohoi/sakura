@@ -37,3 +37,22 @@ Trên 80 % thắng (SL 3–4 × R) thì R/lệnh còn +0,018..+0,035 và năm 20
 * 2026-12-03 **Lọc mv24 ∈ (−1, 1]** (đo chuyển động giá 24h trên ATR ngày, dấu theo chiều lệnh; bỏ lệnh đi ngược ≥1 ATR và lệnh đã chạy quá xa >1 ATR). Giữ SL1/TP1 (thắng=thua=1R, giữ A5). Kết quả trên pool EA (d1e=w, 2023–2026): thắng 54,4%→55,5%, kỳ vọng 0,063→0,085 R (+35%), **tốt lên ở cả 4 năm** (2026 0,071→0,104), vẫn ~158 lệnh/tháng (trên mốc 100). Ô tốt nhất mv24 ∈ (−1, 0]: thắng 57%, 0,115 R — vào khi giá vừa đi ngược/đi ngang (hồi), không đuổi theo sóng lớn.
   * Lot theo độ tin cậy (ý người dùng): trần cứng ≤1%/lệnh nên không thể nâng lot lệnh chuẩn vượt 1%; hạ lot lệnh thường xuống làm giảm ret/DD (453→264). Vậy giữ 1% phẳng trên tập đã lọc; "chất lượng" lấy bằng BỘ LỌC, còn AutoLot theo số dư (lãi kép) vẫn giữ như bản đang chạy.
   * Việc kế tiếp: red-team soi overfit/leakage (mv24 chỉ dùng dữ liệu quá khứ — không rò); xác nhận công thức cài được trong MQL5; ghép với điều phối rồi đo win có tăng khi gộp.
+
+### Kiểm chứng ứng viên mv24 (03/12/2026) — ĐẠT cổng nghiên cứu, chờ Strategy Tester
+Đo lại trên **thoát X3 của bản đang chạy** (cột `r`, không phải chỉ 1R:1R), tập D1-side EA 2023–2026 (n 8.902):
+
+| Cấu hình | Lệnh/th | Win | Lời/lệnh | Tổng R | Ngày lỗ nặng nhất |
+|---|---|---|---|---|---|
+| Đang chạy (không lọc) | 189 | 53,9 % | 0,081 | 722 | −39 R |
+| B1 hiện tại (chặn ≤ −2 ATR) | 187 | 54,2 % | 0,087 | 763 | |
+| Siết dưới −1 ATR | 176 | 54,7 % | 0,098 | 805 | −20 R |
+| **Dưới −1 + trên 1,5 ATR (đề xuất)** | 170 | 54,9 % | 0,102 | **809** | −20 R |
+| Dưới −1 + trên 1 ATR | 153 | 55,1 % | 0,106 | 762 | −20 R |
+
+* **Red-team ĐẠT:** (a) không rò dữ liệu — mv24 chỉ dùng close quá khứ + ATR(D1) đã đóng; (b) bootstrap theo ngày: lift kỳ vọng +0,025 R, KTC 95 % [0,006; 0,044], P(≤0)=0,006; (c) tốt lên ở **cả 4 năm**; (d) ổn định quanh ngưỡng (cả lưới −1,5..−0,5 × 0,75..∞ đều dương và cao hơn bản gốc); (e) **ngày lỗ nặng nhất −39 → −20 R**, số ngày < −3R giảm → cải thiện DD/worst-day.
+* Phân rã: chặn **dưới** (bỏ lệnh đã chạy ≥1 ATR ngược chiều trong 24h) làm phần lớn việc — nhóm này chỉ thắng 43 %, −0,13 R. Chặn **trên** (chạy quá xa) chỉ hơi dưới trung bình (+0,04 R) nên siết nhẹ ở 1,5 ATR để không cắt mất lời.
+* mv24 chính là **bản siết của B1** (B1 đang chặn ≤ −2 ATR; mới = ≤ −1 ATR + thêm trần 1,5 ATR). Chỉ là đổi tham số + thêm 1 chặn, KHÔNG đụng tới cách thoát lệnh.
+* **Vì sao khác B2 (đã bị tester loại):** B2 đổi CÁCH THOÁT (SL xa/TP 1R) nên cắt mất lệnh chạy xa của X3 → thua tester. mv24 **giữ nguyên thoát X3**, chỉ LỌC bớt lệnh vào → không dính lỗi đó.
+* **CHƯA phải bằng chứng cuối:** đây là mô phỏng pool (lệnh chồng), không phải MT5 Strategy Tester tick thật. Như B2 đã cho thấy, pool-tốt chưa chắc tester-tốt. Phải biên dịch + chạy tester (lọc bật vs tắt) trên cùng thông số trước khi đổi bản live.
+* **Công thức MQL5 (đã xác nhận cài được):** tại lúc vào lệnh: `mv24 = (iClose(sym,H1,1) - iClose(sym,H1,24)) / iATR(sym,D1,14)[nến đã đóng] * side`; bỏ lệnh nếu `mv24 <= -1.0` hoặc `mv24 > 1.5`. Dạng input: `InpMv24Lo=-1.0`, `InpMv24Hi=1.5`, `InpMv24On=true`.
+* Điều phối (điều 2): theo đúng ghi chú repo, trên luồng EA bộ điều phối gần như không nâng win (công cụ quản trị rủi ro: tin/chuỗi/thang DD), nên KHÔNG gộp để "làm đẹp win"; nó chồng lên như lớp chặn rủi ro, không làm giảm lợi thế của bộ lọc.
