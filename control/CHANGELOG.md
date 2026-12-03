@@ -15,3 +15,4 @@ One line per change of `control/control.json`: UTC time, seq, changes and reason
 - 2026-12-01T23:49Z seq 11: M279 pause x0.00 [WDCTRH] until 2026-12-03T23:00Z (R01); note updated
 - 2026-12-03T00:25Z seq 12: global risk_mult 0.50->1.50 (R07); note updated
 - 2026-12-03T05:22Z seq 13: global risk_mult 1.50->1.00 (R05)
+- 2026-12-03T06:49Z seq 14: M279 pause x0.00 [WDCTRH] until 2026-12-05T06:00Z (R01)
