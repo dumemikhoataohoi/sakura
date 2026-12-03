@@ -6,8 +6,16 @@ theo `docs/research-protocol.md`. Chỉ ghi số liệu tổng hợp (R, %), kh�
 
 | # | Ngày | Mục | Luật | Kết quả lịch sử (EA, 2023–11/2026) | Độ tin cậy | Trạng thái |
 |---|---|---|---|---|---|---|
-| B1 | 2026-12-03 | Tạm dừng khi giá chạy ngược D1 mạnh | Không vào lệnh theo hướng D1 khi giá 24 h chạy ngược D1 ≥ 2 ATR(D1); vào lại khi < 1,5 ATR. Không đảo sang hướng ngược. | Bỏ 113/8.902 lệnh theo D1 (trung bình −0,36 R, thắng 32 %). Tổng +638 → +679 R, DD 177 → 166 R, chuỗi thua dài nhất không đổi (34). Đánh theo cú chạy (ngược D1) n 20: −0,30 R, nên không đảo. | Vừa: 18 ngày, 1 ngày chiếm −20 R; bootstrap theo ngày P ≈ 2 %. Nhóm ≥ 3 ATR (n 9) lại dương. | Chờ gộp |
-| B2 | 2026-12-03 | SL xa hơn, TP giữ nguyên (nâng tỉ lệ thắng ≥ 70 %) | Giữ điểm vào lệnh theo D1. SL = 2 × khoảng SL hiện tại, TP = 1 × khoảng cũ (RR 0,5). Rủi ro %/lệnh giữ nguyên, nên lot tự giảm một nửa. | 8.626 lệnh theo D1: thắng 54,4 → 71,0 %, R/lệnh (theo rủi ro) +0,063 → +0,052, tổng +542 → +448 R, DD 124 → 78 R (lãi/DD 4,4 → 5,7). 4/4 năm dương. SL 3 / TP 1: thắng 78 % nhưng 2024 âm, R/lệnh +0,035. | Vừa–cao: cùng tập lệnh, 4/4 năm, chưa thử phối hợp với B1 và điều phối. | Chờ gộp |
+| B1 | 2026-12-03 | Tạm dừng khi giá chạy ngược D1 mạnh | Không vào lệnh theo hướng D1 khi giá 24 h chạy ngược D1 ≥ 2 ATR(D1); vào lại khi < 1,5 ATR. Không đảo sang hướng ngược. | Bỏ 113/8.902 lệnh theo D1 (trung bình −0,36 R, thắng 32 %). Tổng +638 → +679 R, DD 177 → 166 R, chuỗi thua dài nhất không đổi (34). Đánh theo cú chạy (ngược D1) n 20: −0,30 R, nên không đảo. | Vừa: 18 ngày, 1 ngày chiếm −20 R; bootstrap theo ngày P ≈ 2 %. Nhóm ≥ 3 ATR (n 9) lại dương. | Đã gộp vào EA162 v1.61 (chờ biên dịch + Strategy Tester) |
+| B2 | 2026-12-03 | SL xa hơn, TP giữ nguyên (nâng tỉ lệ thắng ≥ 70 %) | Giữ điểm vào lệnh theo D1. SL = 2 × khoảng SL hiện tại, TP = 1 × khoảng cũ (RR 0,5). Rủi ro %/lệnh giữ nguyên, nên lot tự giảm một nửa. | 8.626 lệnh theo D1: thắng 54,4 → 71,0 %, R/lệnh (theo rủi ro) +0,063 → +0,052, tổng +542 → +448 R, DD 124 → 78 R (lãi/DD 4,4 → 5,7). 4/4 năm dương. SL 3 / TP 1: thắng 78 % nhưng 2024 âm, R/lệnh +0,035. | Vừa–cao: cùng tập lệnh, 4/4 năm. | Đã gộp vào EA162 v1.61 (chờ biên dịch + Strategy Tester) |
+
+
+### Gói EA162 v1.61 = B1 + B2 + điều phối (thang rủi ro theo DD, chặn giờ tin), 2023-01..2026-11
+Mô phỏng trên tập lệnh theo D1 (lệnh chồng nhau nên % DD cao hơn thực tế; chỉ để so sánh):
+thắng 54,3 → 71,1 %, DD lớn nhất 37,1 → 26,9 %, lãi 542 → 669 %, lãi/DD 14,6 → 24,8; tháng ≥ 70 %: 24/47.
+Ba cổng của người dùng đạt. Lưu ý khi chạy: báo cáo tính R theo SL thật nên lệnh thắng = +0,5 R, thua = −1 R
+(hòa vốn cần ~67 % thắng); ngưỡng R02/R08 của bộ điều phối được hiệu chỉnh cho lệnh 1:1, phải hiệu chỉnh lại trước khi dùng cho EA162.
+Trên 80 % thắng (SL 3–4 × R) thì R/lệnh còn +0,018..+0,035 và năm 2024 âm: không chọn.
 
 ## Đã thử và loại (không thử lại nếu không có ý mới)
 
