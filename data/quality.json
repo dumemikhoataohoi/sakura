@@ -1,12 +1,5 @@
 {
-  "issues": [
-    {
-      "kind": "stale",
-      "level": "warn",
-      "msg": "DCOILWTICO: last observation 2026-11-24 is 8 days old (> 7)",
-      "sid": "DCOILWTICO"
-    }
-  ],
+  "issues": [],
   "ok": true,
-  "since_utc": "2026-12-02T04:32:20Z"
+  "since_utc": "2026-12-03T05:05:38Z"
 }
