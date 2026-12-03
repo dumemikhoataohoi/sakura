@@ -1,8 +1,8 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1796482800,
-    "expires_utc": "2026-12-05T15:00:00Z",
+    "expires_unix": 1796515200,
+    "expires_utc": "2026-12-06T00:00:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
@@ -11,8 +11,8 @@
   },
   "methods": {
     "M279": {
-      "expires_unix": 1796482800,
-      "expires_utc": "2026-12-05T15:00:00Z",
+      "expires_unix": 1796515200,
+      "expires_utc": "2026-12-06T00:00:00Z",
       "mode": "pause",
       "phases": [
         "WDCTRH"
@@ -31,9 +31,9 @@
       "start_utc": "2026-12-04T13:00:00Z"
     }
   ],
-  "notes_vi": "Sut giam tuan vuot nguong nen ha rui ro chung mot phan tu. Tran rui ro mo giu nhu cu. Khung tuan va ngay doc xuong: chi cho lenh ban. Tam dung mot phuong phap dang thua. Chan quanh tin viec lam My thu Sau.",
-  "seq": 15,
-  "updated_unix": 1796310000,
-  "updated_utc": "2026-12-03T15:00:00Z",
+  "notes_vi": "Bac thang DD giu nguyen; side sell theo D1; chan tin NFP",
+  "seq": 16,
+  "updated_unix": 1796341800,
+  "updated_utc": "2026-12-03T23:50:00Z",
   "v": 1
 }
