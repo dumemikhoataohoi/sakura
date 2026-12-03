@@ -5,8 +5,8 @@
     "expires_utc": "2026-12-05T23:00:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
-    "reason_code": "R07",
-    "risk_mult": 1.5,
+    "reason_code": "R05",
+    "risk_mult": 1.0,
     "side": "sell"
   },
   "methods": {
@@ -32,7 +32,7 @@
     }
   ],
   "notes_vi": "Theo y\u00eau c\u1ea7u ng\u01b0\u1eddi d\u00f9ng: r\u1ee7i ro chung g\u1ea5p ba so v\u1edbi tr\u01b0\u1edbc, v\u1eabn d\u01b0\u1edbi tr\u1ea7n m\u1ed9t ph\u1ea7n tr\u0103m m\u1ed7i l\u1ec7nh. Khung ng\u00e0y d\u1ed1c xu\u1ed1ng: ch\u1ec9 cho l\u1ec7nh b\u00e1n. Tr\u1ea7n r\u1ee7i ro m\u1edf s\u00e1u ph\u1ea7n tr\u0103m. S\u1ee5t gi\u1ea3m tu\u1ea7n t\u1eeb ba ph\u1ea7n tr\u0103m th\u00ec h\u1ea1 r\u1ee7i ro. Ch\u1eb7n quanh tin vi\u1ec7c l\u00e0m M\u1ef9 th\u1ee9 S\u00e1u.",
-  "seq": 12,
+  "seq": 13,
   "updated_unix": 1796257519,
   "updated_utc": "2026-12-03T00:25:19Z",
   "v": 1
