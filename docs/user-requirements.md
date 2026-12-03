@@ -4,7 +4,7 @@ Claude phải đọc file này **trước mỗi lần điều phối, mỗi lầ
 
 Trạng thái: ✅ đã làm · 🟡 làm một phần hoặc đang làm · ❌ chưa làm.
 
-Cập nhật lần cuối: 2026-11-27.
+Cập nhật lần cuối: 2026-12-03.
 
 ## A. Mục tiêu EA
 
@@ -95,6 +95,19 @@ Cập nhật lần cuối: 2026-11-27.
 | A17 | **Giới hạn dùng tuần ~75% thì dừng nghiên cứu** (2026-11-27) và dựng ngay **EA tốt nhất hiện có** để người dùng cài. Ưu tiên: 100 lệnh/tháng, thắng ≥ 60%. Claude không đọc được đồng hồ hạn mức → người dùng báo "75%", hoặc Claude dừng sau v1.50 rồi dựng bản tốt nhất | 🟡 |
 | A18 | **Nới ràng buộc theo trả lời của người dùng (2026-11-27):** (a) tỉ lệ SL/TP được trong khoảng 0,67–1,5 nếu lãi sau phí và sụt giảm tốt hơn (không bắt buộc 1:1); (b) mục tiêu số lệnh > 100/tháng, hướng tới 500/tháng (có điều phối hỗ trợ); (c) 1% là giới hạn **từng lệnh**: được nhiều lệnh cùng chiều với trần tổng rủi ro mở; (d) EA được tự dời SL về hòa vốn và tự thoát theo thời gian theo luật cố định; (e) EA nghe điều phối; ưu tiên: lãi tốt, bảo vệ vốn và lãi. Vẫn giữ: không hedge, không gấp thếp/lưới/nhồi lệnh khi lỗ, không mở/đóng lệnh từ xa. **Đánh giá mới bắt buộc:** đo lợi thế theo R vượt so với vào lệnh ngẫu nhiên cùng chiều/giờ (trừ xu hướng), vì v1.69 cho thấy ~68% lãi D7 của v1.53 là do xu hướng tăng của vàng | 🟡 v1.70 |
 | A19 | **Mục tiêu 500–1000 lệnh/tháng** (2026-11-27, bắt buộc theo người dùng) để điều phối có đủ lệnh mà chọn và học. Thiết kế 2 tầng: tầng chính (v1.53, rủi ro thường) và tầng khám phá (mọi họ lệnh, rủi ro rất nhỏ ≤0,05–0,1%/lệnh, nhiều lệnh cùng chiều, tổng rủi ro mở ≤1%, dừng ngày −0,5%). Giới hạn cứng giữ nguyên | 🟡 v1.73 đang mô phỏng |
+
+## G. Cập nhật 2026-12-03 (người dùng nhắc lại toàn bộ yêu cầu và bổ sung)
+
+| # | Yêu cầu | Trạng thái |
+|---|---|---|
+| G1 | **Tỉ lệ thắng mục tiêu ≥ 70%** (thay mức 60% của A15), cùng **> 100 lệnh/tháng**; bản mới phải tốt hơn bản cũ ở cả 12 tiêu chí (số lệnh, lãi, lệnh thua, sụt giảm, chuỗi thắng/thua, rủi ro, tỉ lệ thắng/thua) | 🟡 Chạy thật 25/11–02/12: 78 lệnh trong 6 ngày (nhịp > 100/tháng đạt), thắng 63%, PF 1,49 |
+| G2 | **Mỗi ngày phải có lệnh và có lãi (bắt buộc)**. Thước đo: số ngày lãi / tổng ngày, ngày lỗ nặng nhất | 🟡 Thật: 4/5 ngày lãi. Tester 11: 19/22. Đang nghiên cứu dừng vào lệnh khi lỗ ngày chạm −1% (tester 11: ngày xấu nhất −3,88% → −1,41%) |
+| G3 | **Điều phối phải cộng +10 đến +20 điểm tỉ lệ thắng** so với chưa điều phối; ghép EA + điều phối phải tăng tỉ lệ thắng (nhắc lại D11, D13) | ❌ Đo được đến nay: quy tắc chiều D1 +0,10R/lệnh (thuận +0,081 so với ngược −0,015); chọn ô theo kết quả gần đây không có tác dụng ngoài mẫu |
+| G4 | **Hai đội**: chạy thật (Zumi, E1, DJ) và chạy ảo (GB, ô bị CELL chặn, THREE_FIX). Thăng hạng khi ≥ 40 lệnh ảo, PF ≥ 1,3, không lệnh lỗ > 1,2R; giáng khi thua 5 liên tiếp hoặc lỗ ngày ≥ 1,5% | ✅ Quy trình từ 02/12 (v1.60: GB chạy ảo) |
+| G5 | **Rủi ro x3** (hệ số 1,5) theo quyết định người dùng 03/12; thang hạ theo sụt giảm tuần/tháng 3% / 5% / 8% | ✅ seq 12 |
+| G6 | Điều phối giữ **3 phiên/ngày** (người dùng chọn 03/12, không canh mỗi giờ) | ✅ |
+| G7 | **Mã hoá dữ liệu và tài liệu trên repo công khai** để người ngoài không đọc được | ❌ Vault chưa bật (0 file mã hoá, 129 file đang ở dạng đọc được). Cần xác nhận khoá đã có ở GitHub Actions rồi chuyển đổi giai đoạn 1 |
+| G8 | Hệ đa agent như công ty có KPI tăng dần, phòng Đổi mới (người mới, phản biện, trinh sát nguồn ngoài, không đọc lại nguồn đã đọc), nghiên cứu từng bước, tiết kiệm token (nhắc lại E4–E7, F3, F8) | 🟡 Vòng 03/12: rà soát 6 mảng + vòng ý tưởng mới |
 
 ## F. Cách làm việc
 
