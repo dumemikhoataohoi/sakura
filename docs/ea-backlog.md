@@ -7,3 +7,9 @@ theo `docs/research-protocol.md`. Chỉ ghi số liệu tổng hợp (R, %), kh�
 | # | Ngày | Mục | Luật | Kết quả lịch sử (EA, 2023–11/2026) | Độ tin cậy | Trạng thái |
 |---|---|---|---|---|---|---|
 | B1 | 2026-12-03 | Tạm dừng khi giá chạy ngược D1 mạnh | Không vào lệnh theo hướng D1 khi giá 24 h chạy ngược D1 ≥ 2 ATR(D1); vào lại khi < 1,5 ATR. Không đảo sang hướng ngược. | Bỏ 113/8.902 lệnh theo D1 (trung bình −0,36 R, thắng 32 %). Tổng +638 → +679 R, DD 177 → 166 R, chuỗi thua dài nhất không đổi (34). Đánh theo cú chạy (ngược D1) n 20: −0,30 R, nên không đảo. | Vừa: 18 ngày, 1 ngày chiếm −20 R; bootstrap theo ngày P ≈ 2 %. Nhóm ≥ 3 ATR (n 9) lại dương. | Chờ gộp |
+
+## Đã thử và loại (không thử lại nếu không có ý mới)
+
+| Ngày | Ý tưởng | Kết quả | Lý do loại |
+|---|---|---|---|
+| 2026-11-30, 2026-12-03 | Entry tốt hơn: chờ giá hồi 0,25–0,5 R (lệnh limit, 30–60 phút) | Khớp 43–58 % lệnh; R/lệnh +0,061..+0,080 so với +0,052, nhưng tổng R giảm 28–50 %; tỉ lệ thắng giữ nguyên hoặc giảm (27–40 % nếu giữ SL/TP cũ) | Lệnh thắng chạy luôn không hồi nên bị bỏ lỡ, lệnh thua thì hồi nên khớp: ít lệnh hơn, lãi ít hơn |
