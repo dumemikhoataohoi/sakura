@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-04T05:59:02Z",
+  "as_of": "2026-12-04T14:54:33Z",
   "day": "2026-12-04",
   "kpi": {
     "company": {
@@ -276,7 +276,7 @@
         "floor": 0.0,
         "id": "exec.control_overdue_48h",
         "kpi": "control.json refresh overdue > 48 h (count)",
-        "n": 16,
+        "n": 18,
         "op": "<=",
         "reason": "<= target 0",
         "role": "T\u1ed5ng gi\u00e1m \u0111\u1ed1c (CEO)",
@@ -652,20 +652,20 @@
         "trend": {
           "30d": {
             "better": null,
-            "cur": 50.0,
+            "cur": 73.3,
             "delta": null,
             "dir": "n/a",
             "prev": null
           },
           "7d": {
             "better": null,
-            "cur": 50.0,
+            "cur": 73.3,
             "delta": null,
             "dir": "n/a",
             "prev": null
           }
         },
-        "value": 50.0,
+        "value": 73.3,
         "warn": 50.0,
         "weeks_met": 0,
         "window_d": 30
@@ -774,7 +774,7 @@
         "floor": 0.0,
         "id": "legal.privacy_leaks",
         "kpi": "stored reports failing the public whitelist or the token mask",
-        "n": 106,
+        "n": 115,
         "op": "<=",
         "reason": "<= target 0",
         "role": "Ph\u00e1p ch\u1ebf & b\u1ea3o m\u1eadt",
@@ -960,9 +960,9 @@
       "agent": "EA",
       "metrics": {
         "bridge": "2.8",
-        "heartbeat_age_h": 1.0,
+        "heartbeat_age_h": 0.9,
         "last_reason": "heartbeat",
-        "report_age_h": 1.0,
+        "report_age_h": 0.9,
         "reports_24h": 24
       },
       "reason": "last report within 2.5 market h; heartbeats seen",
@@ -972,10 +972,10 @@
     {
       "agent": "EA",
       "metrics": {
-        "cds_side": "sell",
-        "crisis": "OK",
-        "ctx_age_h": 1.0,
-        "phase": "SDCTRH"
+        "cds_side": "flat",
+        "crisis": "BLOCK:NEWS",
+        "ctx_age_h": 0.9,
+        "phase": "SDIMPH"
       },
       "reason": "mkt.ctx fresh",
       "status": "OK",
@@ -986,7 +986,7 @@
       "metrics": {
         "method_codes_30d": 32,
         "trades_30d": 84,
-        "trades_7d": 83
+        "trades_7d": 73
       },
       "reason": "trades in the last 7 days",
       "status": "OK",
@@ -999,7 +999,7 @@
         "dd_mtd_pct": 3.701,
         "dd_week_pct": 3.701
       },
-      "reason": "week drawdown >= 3 % (R05 ladder); month drawdown >= 3 % (R05 ladder); losing streak >= 4",
+      "reason": "week drawdown >= 3 % (R05 ladder); month drawdown >= 3 % (R05 ladder); losing streak >= 4; crisis layer BLOCK:NEWS",
       "status": "WARN",
       "sub": "Risk"
     },
@@ -1013,9 +1013,9 @@
     {
       "agent": "EA",
       "metrics": {
-        "shadow_age_h": 1.0,
-        "shadow_n": "BREAKER=129,CAP=4,CELL=4022,NEWS=10,SIDE=18",
-        "shadow_open": 73,
+        "shadow_age_h": 0.9,
+        "shadow_n": "BREAKER=129,CAP=4,CELL=4377,NEWS=40,OTHER=3,SIDE=18",
+        "shadow_open": 96,
         "shadow_period": "r30"
       },
       "reason": "shadow statistics fresh",
@@ -1044,7 +1044,7 @@
       "metrics": {
         "day": "2026-12-04",
         "latest_age_h": 0.0,
-        "next_event": "NFP 2026-12-04T13:30:00Z"
+        "next_event": "FOMC 2026-12-09T19:00:00Z"
       },
       "reason": "latest.json fresh",
       "status": "OK",
@@ -1065,7 +1065,7 @@
       "agent": "GitHub",
       "metrics": {
         "accounts": 1,
-        "last_store_age_h": 1.0,
+        "last_store_age_h": 0.9,
         "stored_24h": 24
       },
       "reason": "reports stored in the last 24 market h",
@@ -1084,15 +1084,15 @@
     {
       "agent": "GitHub",
       "metrics": {
-        "coord_last": "2026-12-03",
-        "expires_utc": "2026-12-06T00:00:00Z",
-        "hours_left": 42.0,
+        "coord_last": "2026-12-04",
+        "expires_utc": "2026-12-06T12:00:00Z",
+        "hours_left": 45.1,
         "past_48h": false,
         "past_72h": false,
-        "seq": 16,
-        "updated_age_h": 6.2
+        "seq": 18,
+        "updated_age_h": 2.9
       },
-      "reason": "seq 16; updated within 48 h; effective: active",
+      "reason": "seq 18; updated within 48 h; effective: active",
       "status": "OK",
       "sub": "Coordinator"
     },
@@ -1127,8 +1127,8 @@
     {
       "agent": "Claude",
       "metrics": {
-        "last_decision_age_h": 6.1,
-        "last_seq": 16
+        "last_decision_age_h": 2.0,
+        "last_seq": 18
       },
       "reason": "control decision committed within 48 h",
       "status": "OK",
