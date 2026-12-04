@@ -56,3 +56,12 @@ Trên 80 % thắng (SL 3–4 × R) thì R/lệnh còn +0,018..+0,035 và năm 20
 * **CHƯA phải bằng chứng cuối:** đây là mô phỏng pool (lệnh chồng), không phải MT5 Strategy Tester tick thật. Như B2 đã cho thấy, pool-tốt chưa chắc tester-tốt. Phải biên dịch + chạy tester (lọc bật vs tắt) trên cùng thông số trước khi đổi bản live.
 * **Công thức MQL5 (đã xác nhận cài được):** tại lúc vào lệnh: `mv24 = (iClose(sym,H1,1) - iClose(sym,H1,24)) / iATR(sym,D1,14)[nến đã đóng] * side`; bỏ lệnh nếu `mv24 <= -1.0` hoặc `mv24 > 1.5`. Dạng input: `InpMv24Lo=-1.0`, `InpMv24Hi=1.5`, `InpMv24On=true`.
 * Điều phối (điều 2): theo đúng ghi chú repo, trên luồng EA bộ điều phối gần như không nâng win (công cụ quản trị rủi ro: tin/chuỗi/thang DD), nên KHÔNG gộp để "làm đẹp win"; nó chồng lên như lớp chặn rủi ro, không làm giảm lợi thế của bộ lọc.
+
+
+## Nghien cuu: bot "Cuong Tran Cig x3 13 ngay" (vibecode grid scalp) — LOAI (03/12)
+Phuong phap: XAUUSD 0.1 lot co dinh, scalp thuan momentum ngan han, TP~15/SL~30 (lech am 1:2), nhoi 2-3 lenh cung chieu moi tin hieu, dong tung lenh. Account: nap 3000 -> 9059 (+202%/13 ngay 18/11-03/12).
+Test ngoai mau m1_all (M5, 107 thang 2018-2026, co spread):
+- WITH-trend TP15/SL30 (dung kieu bot): PF 1.02 chi-spread -> PF 0.97 (slip .5) -> PF 0.92 (slip 1.0) = LO sau phi thuc te. Win 67.6% chi la ao (lech am).
+- AGAINST-trend: PF 0.93 (lo nang) -> xac nhan luat chieu D1.
+- Doi xung TP30/SL30 WITH-trend: PF 1.10 -> 1.03 (slip1) = chi la trend-following (EA da co), bien.
+Ket luan: KHONG co edge ngoai mau. +202%/13d = trung xu huong giam manh + don bay 0.1 lot + survivorship (clip giau cum lo -300x3 khi dao chieu). Nhoi lenh = don bay tren edge ~0 -> tang rui ro chay. Vi pham luat cung (grid/batch, lo >1R). Khong ap dung. Bai hoc = giu luat chieu D1 + rui ro 1R doi xung.
