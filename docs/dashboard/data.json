@@ -16,7 +16,7 @@
         "win_pct": 54.5,
         "wins": 36
       },
-      "as_of": "2026-12-03",
+      "as_of": "2026-12-04",
       "by_method": {
         "M033": {
           "cur_ls": 0,
@@ -285,6 +285,20 @@
           "net_r": -3.0,
           "pf": 0.0,
           "win_pct": 0.0,
+          "wins": 0
+        },
+        "2026-12-04": {
+          "avg_r": null,
+          "be": 0,
+          "cur_ls": 0,
+          "dd_pct": 0.0,
+          "losses": 0,
+          "max_ls": 0,
+          "n": 0,
+          "net_pct": 0.0,
+          "net_r": 0.0,
+          "pf": null,
+          "win_pct": null,
           "wins": 0
         }
       },
