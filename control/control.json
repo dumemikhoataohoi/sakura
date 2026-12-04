@@ -31,9 +31,9 @@
       "start_utc": "2026-12-04T13:00:00Z"
     }
   ],
-  "notes_vi": "Giu bac thang DD; side sell theo D1 (sell thang, buy lo); chan tin NFP phien London; gia han chi thi; M tam dung tiep",
-  "seq": 17,
-  "updated_unix": 1796366820,
-  "updated_utc": "2026-12-04T06:47:00Z",
+  "notes_vi": "Giu side sell theo D1 (sell thang manh, buy lo); giu bac thang DD; chan tin NFP phien chieu; M tam dung tiep; gia han chi thi",
+  "seq": 18,
+  "updated_unix": 1796385600,
+  "updated_utc": "2026-12-04T12:00:00Z",
   "v": 1
 }
