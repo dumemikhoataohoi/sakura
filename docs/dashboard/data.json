@@ -394,18 +394,18 @@
         "risk_cap": 0
       },
       "week": {
-        "avg_r": 0.134,
+        "avg_r": 0.098,
         "be": 0,
         "cur_ls": 8,
         "dd_pct": 3.701,
         "losses": 30,
         "max_ls": 8,
-        "n": 76,
-        "net_pct": -1.247,
-        "net_r": 10.166,
-        "pf": 1.34,
-        "win_pct": 60.5,
-        "wins": 46
+        "n": 73,
+        "net_pct": -1.987,
+        "net_r": 7.158,
+        "pf": 1.24,
+        "win_pct": 58.9,
+        "wins": 43
       }
     }
   },
