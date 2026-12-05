@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-05T14:25:26Z",
+  "as_of": "2026-12-05T22:19:54Z",
   "day": "2026-12-05",
   "kpi": {
     "company": {
@@ -963,7 +963,7 @@
         "heartbeat_age_h": 0.0,
         "last_reason": "dayend",
         "report_age_h": 0.0,
-        "reports_24h": 9
+        "reports_24h": 1
       },
       "reason": "last report within 2.5 market h; heartbeats seen",
       "status": "OK",
@@ -1035,19 +1035,19 @@
     {
       "agent": "GitHub",
       "metrics": {},
-      "reason": "all checked sub-agents OK",
-      "status": "OK",
+      "reason": "WARN: Data",
+      "status": "WARN",
       "sub": "-"
     },
     {
       "agent": "GitHub",
       "metrics": {
         "day": "2026-12-05",
-        "latest_age_h": 0.0,
+        "latest_age_h": 7.9,
         "next_event": "FOMC 2026-12-09T19:00:00Z"
       },
-      "reason": "latest.json fresh",
-      "status": "OK",
+      "reason": "latest.json older than 3.0 h (data.yml late?)",
+      "status": "WARN",
       "sub": "Data"
     },
     {
@@ -1066,7 +1066,7 @@
       "metrics": {
         "accounts": 1,
         "last_store_age_h": 0.0,
-        "stored_24h": 9
+        "stored_24h": 1
       },
       "reason": "reports stored in the last 24 market h",
       "status": "OK",
@@ -1086,11 +1086,11 @@
       "metrics": {
         "coord_last": "2026-12-04",
         "expires_utc": "2026-12-08T06:00:00Z",
-        "hours_left": 63.6,
+        "hours_left": 55.7,
         "past_48h": false,
         "past_72h": false,
         "seq": 19,
-        "updated_age_h": 7.6
+        "updated_age_h": 15.5
       },
       "reason": "seq 19; updated within 48 h; effective: active",
       "status": "OK",
@@ -1127,7 +1127,7 @@
     {
       "agent": "Claude",
       "metrics": {
-        "last_decision_age_h": 7.6,
+        "last_decision_age_h": 15.5,
         "last_seq": 19
       },
       "reason": "control decision committed within 48 h",
