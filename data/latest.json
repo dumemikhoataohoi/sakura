@@ -41,21 +41,14 @@
         "utc": "2027-02-05T13:30:00Z"
       }
     ],
-    "recent": [
-      {
-        "ev": "NFP",
-        "t": 1796391000,
-        "unc": 0,
-        "utc": "2026-12-04T13:30:00Z"
-      }
-    ]
+    "recent": []
   },
   "flags": {
     "vix_high": 0,
     "vix_jump": 0
   },
-  "generated_unix": 1796444686,
-  "generated_utc": "2026-12-05T04:24:46Z",
+  "generated_unix": 1796480721,
+  "generated_utc": "2026-12-05T14:25:21Z",
   "schema": "zumi.latest",
   "series": {
     "DCOILWTICO": {
