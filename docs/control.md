@@ -87,7 +87,7 @@ replay `scripts/coord_replay.py`. Pre-registered thresholds (`config/settings.js
 
 | rule | default | action |
 |---|---|---|
-| R01 streak | `streak_pause_n` 4 (rolling 30 days) | pause the code in that phase |
+| R01 streak | `streak_pause_n` 4 (rolling 30 days) | pause the code in that phase. While paused the cell gets no new trade, so the old streak stays and the pause renews itself until the losses leave the 30-day window. `r01_once_per_streak` (default false = old behaviour) limits it to one `directive_hours` pause per streak: the start is found in `reports/coord/*.json` (same streak length, no new trade, R01 hits without a gap > `directive_hours`+24 h); a new losing trade starts a new pause. Enabling it ends a pause that already ran 48 h at its current expiry |
 | R02 health switch (`r02_mode` `wilson`) | cell = code x phase (`health_cell` `phase`; `band` = D1 band, `code` = all phases) over `health_window_days` 90 (falls back to r30); n >= `health_min_n` 20 and Wilson 90 % (`health_z` 1.645) upper bound < `health_pause_ub_pct` 50 % | pause in that phase. The report also shows the shrunk win% (`health_prior_n` 10 towards the account's pooled win%) |
 | R08 recovery | cell lower bound >= `health_restore_lb_pct` 50 %, or blocked signals `shadow M###:CTRL` with n >= 20 and lower bound >= 50 %; v1: last-20 win% >= `recover_winpct` 50, no streak | `on` (lift the pause) |
 | R02 last-20 (`r02_mode` `last20`, v1) | last-20 win% < `winrate_pause_pct` 35 with >= `winrate_min_trades` 10 | pause in that phase |

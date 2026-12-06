@@ -55,6 +55,8 @@ from zumi_common import dumps_pretty, iso_z, load_config, parse_utc, repo_root, 
 
 # v2 defaults; config/settings.json > coordinator overrides every key
 V2_DEFAULTS = {
+    "r01_once_per_streak": False,      # True: one R01 pause of directive_hours per losing streak (no self-renewal)
+    "r01_history_days": 35,            # reports/coord/*.json read to find when the current streak was first paused
     "r02_mode": "wilson",              # "wilson" (v2), "last20" (v1) or "off"
     "health_window_days": 90,
     "health_min_n": 20,
@@ -194,10 +196,45 @@ def _ladder_step(steps, value: float):
     return hit
 
 
+def r01_history(root: Path, now: dt.datetime, days: int) -> dict:
+    """(acct, code, phase) -> [(as_of, n, cur_ls), ...] of the R01 hits stored in reports/coord/*.json, oldest first."""
+    out: dict = {}
+    lo = now - dt.timedelta(days=days)
+    for path in vault.glob(root / "reports" / "coord", "*.json"):
+        doc = _load(path) or {}
+        try:
+            t = parse_utc(doc.get("as_of") or "")
+        except (TypeError, ValueError):
+            continue
+        if not (lo <= t < now):
+            continue
+        for h in doc.get("hits") or []:
+            if h.get("rule") == "R01" and h.get("code") and h.get("phase"):
+                out.setdefault((h.get("acct", ""), h["code"], h["phase"]), []).append((t, h.get("n", 0), h.get("cur_ls", 0)))
+    for v in out.values():
+        v.sort()
+    return out
+
+
+def r01_streak_start(entries: list, n: int, cur: int, now: dt.datetime, gap_h: float) -> dt.datetime:
+    """Start of the current losing streak episode. Same episode = same streak length and no new trade
+    (n not higher; it may fall as old trades leave the rolling window) and no gap > gap_h between R01 hits."""
+    start, prev = None, None
+    for t, pn, pc in entries:
+        if prev is None or not (pc == prev[2] and pn <= prev[1]) or (t - prev[0]) > dt.timedelta(hours=gap_h):
+            start = t
+        prev = (t, pn, pc)
+    if prev is None or not (cur == prev[2] and n <= prev[1]) or (now - prev[0]) > dt.timedelta(hours=gap_h):
+        return now
+    return start
+
+
 def decide(reps: dict, hist: dict | None, current: dict | None, now: dt.datetime, c: dict,
-           latest: dict | None = None, events=(), quality: dict | None = None) -> dict:
+           latest: dict | None = None, events=(), quality: dict | None = None, r01_hist: dict | None = None) -> dict:
     """Pure rule engine: reports + history + current control -> hits and a normalized proposal."""
     hist = hist or {}
+    r01_hist = r01_hist or {}
+    r01_exp: dict[str, dt.datetime] = {}        # code -> end of its R01 pause (r01_once_per_streak)
     latest = latest or {}
     eff = control.effective(current, now)
     z = float(c["health_z"])
@@ -239,7 +276,18 @@ def decide(reps: dict, hist: dict | None, current: dict | None, now: dt.datetime
             avg_r = (g.get("net_r", 0.0) / g["n"]) if g.get("n") else 0.0
             stats = {"acct": acct, "code": code, "phase": phase, "n": g.get("n", 0), "l20_n": n20,
                      "l20_win_pct": round(wr, 1) if wr is not None else None, "cur_ls": cur, "avg_r": round(avg_r, 3)}
-            if cur >= c["streak_pause_n"]:
+            if cur >= c["streak_pause_n"] and c.get("r01_once_per_streak"):
+                start = r01_streak_start(r01_hist.get((acct, code, phase), []), g.get("n", 0), cur, now,
+                                         float(c["directive_hours"]) + 24.0)
+                end = start + dt.timedelta(hours=c["directive_hours"])
+                if end <= now:      # same streak already paused for directive_hours: no renewal until a new trade
+                    hits.append(dict(stats, rule="R01", action="expired (same streak, no new trade)",
+                                     since=iso_z(start)))
+                else:
+                    hits.append(dict(stats, rule="R01", action="pause", since=iso_z(start)))
+                    add_pause(code, [phase], "R01", -1.0)
+                    r01_exp[code] = max(end, r01_exp.get(code, end))
+            elif cur >= c["streak_pause_n"]:
                 hits.append(dict(stats, rule="R01", action="pause"))
                 add_pause(code, [phase], "R01", -1.0)
             elif (c["r02_mode"] == "last20" and wr is not None and n20 >= c["winrate_min_trades"]
@@ -353,8 +401,11 @@ def decide(reps: dict, hist: dict | None, current: dict | None, now: dt.datetime
     for code, p in pause.items():   # pause wins
         ph = sorted(p["phases"].items(), key=lambda kv: (kv[1], kv[0]))[:control.MAX_PHASES]   # worst first
         phases = [] if "*" in p["phases"] else sorted(k for k, _ in ph)    # "*" = the whole code
+        until = exp
+        if code in r01_exp and all(v == -1.0 for v in p["phases"].values()):   # only R01 phases: streak-based end
+            until = iso_z(min(r01_exp[code], parse_utc(exp)))
         methods[code] = {"mode": "pause", "risk_mult": 0.0, "phases": phases,
-                         "reason_code": p["reason"], "expires_utc": exp}
+                         "reason_code": p["reason"], "expires_utc": until}
 
     g = {"risk_mult": 1.0, "pause_all": False, "reason_code": "R00", "expires_utc": exp}
     ladder = c["dd_ladder"] if isinstance(c.get("dd_ladder"), list) else [[c["dd_reduce_pct"], c["dd_reduce_mult"]]]
@@ -419,8 +470,9 @@ def evaluate(root: Path, now: dt.datetime, cfg: dict | None = None) -> dict:
     hsd = build_history(root, now, int(c["side_window_days"]))
     hist = {a: {"health": hh.get(a) or {}, "side": hsd.get(a) or {}} for a in sorted(set(hh) | set(hsd))}
     events = calendar_events.load_events(root / cfg["calendar"]["file"])
+    r01h = r01_history(root, now, int(c["r01_history_days"])) if c.get("r01_once_per_streak") else {}
     res = decide(reps, hist, current, now, c, _load(root / "data" / "latest.json") or {}, events,
-                 _load(root / "data" / "quality.json") or {})
+                 _load(root / "data" / "quality.json") or {}, r01h)
     res["errors"] = res["errors"] + [f"current control.json invalid: {e}" for e in cur_errors]
     return res
 

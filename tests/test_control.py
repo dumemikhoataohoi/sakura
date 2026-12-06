@@ -268,6 +268,45 @@ class CoordinatorTest(unittest.TestCase):
         self.assertTrue(any(w["kind"] == "block" and w["reason_code"] == "R03" and w["start_utc"] == "2026-11-27T13:00:00Z"
                             for w in p["news_blocks"]))
 
+    def _r01(self, cfg_on: bool, past: list) -> dict:
+        """past: [(hours_ago, n, cur_ls)] R01 hits of M001:TREND stored in reports/coord/*.json."""
+        cfg = json.loads((self.root / "config" / "settings.json").read_text())
+        cfg["coordinator"]["r01_once_per_streak"] = cfg_on
+        acct = coordinator_report.evaluate(self.root, NOW, cfg)["hits"][0]["acct"]
+        d = self.root / "reports" / "coord"
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir(parents=True)
+        for ago, n, cur in past:
+            t = NOW - dt.timedelta(hours=ago)
+            (d / f"{t:%Y-%m-%dT%H}.json").write_text(json.dumps({"as_of": iso_z(t), "hits": [
+                {"acct": acct, "code": "M001", "phase": "TREND", "rule": "R01", "n": n, "cur_ls": cur}]}))
+        return coordinator_report.evaluate(self.root, NOW, cfg)
+
+    def _m001(self, res):
+        hit = [h for h in res["hits"] if h["rule"] == "R01" and h["code"] == "M001"][0]
+        return hit["action"], (res["proposal"]["methods"].get("M001") or {})
+
+    def test_r01_once_per_streak(self):
+        # flag off (live default): the old streak keeps renewing the pause, as before
+        action, m = self._m001(self._r01(False, [(70, 8, 5), (46, 8, 5), (22, 8, 5)]))
+        self.assertEqual((action, m.get("mode")), ("pause", "pause"))
+        # flag on, first hit: 48 h pause from now
+        action, m = self._m001(self._r01(True, []))
+        self.assertEqual((action, m["mode"], m["expires_utc"]), ("pause", "pause", iso_z(NOW + dt.timedelta(hours=48))))
+        # flag on, same streak first paused 30 h ago: the pause keeps its original end (18 h left), no renewal
+        action, m = self._m001(self._r01(True, [(30, 8, 5), (6, 8, 5)]))
+        self.assertEqual((action, m["expires_utc"]), ("pause", iso_z(NOW + dt.timedelta(hours=18))))
+        # flag on, old streak still there after 48 h and no new trade: no new pause (old trades left the window: n 9 -> 8)
+        action, m = self._m001(self._r01(True, [(70, 9, 5), (46, 8, 5), (22, 8, 5)]))
+        self.assertTrue(action.startswith("expired"))
+        self.assertEqual(m, {})
+        # flag on, a new losing trade (streak 4 -> 5, n 7 -> 8): new streak episode -> a new 48 h pause
+        action, m = self._m001(self._r01(True, [(70, 7, 4), (46, 7, 4)]))
+        self.assertEqual((action, m["expires_utc"]), ("pause", iso_z(NOW + dt.timedelta(hours=48))))
+        # flag on, R01 hits interrupted for more than directive_hours + 24 h: treated as a new episode
+        action, m = self._m001(self._r01(True, [(200, 8, 5)]))
+        self.assertEqual(action, "pause")
+
     def test_report_files_and_apply(self):
         self.assertEqual(coordinator_report.main(["--root", str(self.root), "--now", iso_z(NOW), "--apply"]), 0)
         md = (self.root / "reports/coord/2026-11-25.md").read_text()
