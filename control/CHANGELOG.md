@@ -23,3 +23,4 @@ One line per change of `control/control.json`: UTC time, seq, changes and reason
 - 2026-12-05T06:52Z seq 19: M279 pause x0.00 [WDCTRH] until 2026-12-08T06:00Z (R01); news block window removed; note updated
 - 2026-12-05T23:49Z seq 20: M279 pause x0.00 [WDCTRH] until 2026-12-08T12:00Z (R01); note updated
 - 2026-12-05T23:50Z seq 20: M279 pause x0.00 [WDCTRH] until 2026-12-08T12:00Z (R01); note updated
+- 2026-12-06T12:48Z seq 21: M279 pause x0.00 [WDCTRH] until 2026-12-09T06:00Z (R01); news block 2026-12-09T18:45Z..2026-12-09T20:00Z (R03); news block 2026-12-10T13:15Z..2026-12-10T14:00Z (R03); note updated

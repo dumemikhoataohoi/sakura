@@ -1,8 +1,8 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1796731200,
-    "expires_utc": "2026-12-08T12:00:00Z",
+    "expires_unix": 1796796000,
+    "expires_utc": "2026-12-09T06:00:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
@@ -11,8 +11,8 @@
   },
   "methods": {
     "M279": {
-      "expires_unix": 1796731200,
-      "expires_utc": "2026-12-08T12:00:00Z",
+      "expires_unix": 1796796000,
+      "expires_utc": "2026-12-09T06:00:00Z",
       "mode": "pause",
       "phases": [
         "WDCTRH"
@@ -21,10 +21,27 @@
       "risk_mult": 0.0
     }
   },
-  "news_blocks": [],
-  "notes_vi": "Canh bao chuoi thua cuoi tuan (thi truong dong, lenh that trong ngay bang khong); giu side sell theo D1; TU CHOI noi rui ro cua de xuat tu dong, giu open risk nhu cu; M tam dung tiep theo R01; giu bac thang DD; gia han chi thi qua dau tuan.",
-  "seq": 20,
-  "updated_unix": 1796514591,
-  "updated_utc": "2026-12-05T23:49:51Z",
+  "news_blocks": [
+    {
+      "end_unix": 1796846400,
+      "end_utc": "2026-12-09T20:00:00Z",
+      "kind": "block",
+      "reason_code": "R03",
+      "start_unix": 1796841900,
+      "start_utc": "2026-12-09T18:45:00Z"
+    },
+    {
+      "end_unix": 1796911200,
+      "end_utc": "2026-12-10T14:00:00Z",
+      "kind": "block",
+      "reason_code": "R03",
+      "start_unix": 1796908500,
+      "start_utc": "2026-12-10T13:15:00Z"
+    }
+  ],
+  "notes_vi": "Cuoi tuan thi truong dong, khong co du lieu moi: giu side sell theo D1, khong doi chieu tren du lieu cu; tu choi de xuat tu dong doi side va noi tran rui ro mo; giu bac thang DD va tran rui ro mo nhu cu; M tam dung tiep theo R01; chan truoc FOMC va CPI My; gia han chi thi qua dau tuan.",
+  "seq": 21,
+  "updated_unix": 1796561318,
+  "updated_utc": "2026-12-06T12:48:38Z",
   "v": 1
 }
