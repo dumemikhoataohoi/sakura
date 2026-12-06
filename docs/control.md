@@ -68,6 +68,12 @@ Effective multiplier for a method in a phase: `global x method` (pause = 0, paus
 3. Commit and push. `control.yml` runs `scripts/control.py check` (valid, normalized, seq increased) and on failure fails
    and comments on the alerts PR. The EA would treat an invalid file as NEUTRAL anyway.
 4. `python scripts/control.py effective` shows what the EA applies right now.
+5. Demo A/B mirrors (`config/settings.json` > `control_mirrors`, e.g. `control/demo_side_both.json`): `normalize` also
+   writes a copy of the live file with only the whitelisted global keys replaced (today `side`), same `seq`, expiry,
+   method directives, risk and news blocks. Point ONLY a demo EA at it (`InpGhControlPath`); the live EA keeps
+   `control/control.json`. `check` only warns when a mirror is stale (the demo falls back to NEUTRAL after 72 h). Run
+   the demo EA without the GitHub token so its reports never mix into the live account's coordinator rules. To end the
+   test, delete the config entry and the file.
 
 ## Coordinator (`scripts/coordinator_report.py`, v2)
 

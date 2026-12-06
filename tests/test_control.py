@@ -119,6 +119,8 @@ class ValidatorTest(unittest.TestCase):
         norm, errors, _ = control.normalize(raw)
         self.assertEqual(errors, [])
         self.assertEqual(norm, raw)
+        now = parse_utc(raw["updated_utc"])
+        self.assertEqual(control.check_mirrors(REPO, norm, now), [])               # demo mirrors in sync with the live file
 
 
 class EffectiveTest(unittest.TestCase):
@@ -193,6 +195,32 @@ class SeqAndChangelogTest(unittest.TestCase):
         self.assertEqual(control.cmd_normalize(self.root, now, "HEAD"), 1)
         self.write(new)                                                           # valid but not normalized
         self.assertEqual(control.cmd_check(self.root, now, "HEAD", alert=False), 1)
+
+    def test_demo_mirror_differs_only_in_side(self):
+        cfg_path = self.root / "config" / "settings.json"
+        cfg = json.loads(cfg_path.read_text())
+        cfg["control_mirrors"] = [{"path": "control/demo_x.json", "side": "both", "risk_mult": 2.0},   # risk_mult ignored
+                                  {"path": "control/control.json", "side": "buy"},                     # never the live file
+                                  {"path": "../evil.json", "side": "both"}]                            # bad path ignored
+        cfg_path.write_text(json.dumps(cfg))
+        now = parse_utc(self.prev["updated_utc"]) + dt.timedelta(hours=1)
+        new = base(seq=self.prev["seq"] + 1, updated_utc=iso_z(now),
+                   **{"global": {"risk_mult": 0.75, "side": "sell", "open_risk_pct": 6.0, "reason_code": "R05"}},
+                   methods={"M003": {"mode": "pause", "phases": ["TREND"], "reason_code": "R01"}})
+        self.write(new)
+        self.assertEqual(control.cmd_normalize(self.root, now, "HEAD"), 0)
+        live = json.loads((self.root / "control" / "control.json").read_text())
+        demo = json.loads((self.root / "control" / "demo_x.json").read_text())
+        self.assertEqual(live["global"]["side"], "sell")                           # live file untouched
+        self.assertNotIn("side", demo["global"])                                   # both = key omitted
+        expect = copy.deepcopy(live)
+        del expect["global"]["side"]
+        self.assertEqual(demo, expect)                                             # R01 pause, risk, open risk, seq, expiry kept
+        self.assertFalse((self.root / "evil.json").exists())
+        self.assertEqual(control.cmd_check(self.root, now, "HEAD", alert=False), 0)
+        (self.root / "control" / "demo_x.json").write_text("{}")                  # stale mirror: warning only
+        self.assertEqual(control.cmd_check(self.root, now, "HEAD", alert=False), 0)
+        self.assertTrue(control.check_mirrors(self.root, live, now))
 
 
 class CoordinatorTest(unittest.TestCase):

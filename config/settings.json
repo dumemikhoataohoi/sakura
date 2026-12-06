@@ -426,5 +426,12 @@
       "docs/dashboard/index.html"
     ],
     "generic_commit_messages": true
-  }
+  },
+  "control_mirrors": [
+    {
+      "_doc": "Demo A/B only: a copy of control/control.json with global.side replaced (scripts/control.py normalize writes it, check warns when stale). Point ONLY a demo EA at it (InpGhControlPath). Remove this entry and the file to stop the test.",
+      "path": "control/demo_side_both.json",
+      "side": "both"
+    }
+  ]
 }

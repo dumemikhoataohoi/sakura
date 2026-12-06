@@ -1,0 +1,29 @@
+{
+  "author": "claude",
+  "global": {
+    "expires_unix": 1796731200,
+    "expires_utc": "2026-12-08T12:00:00Z",
+    "open_risk_pct": 6.0,
+    "pause_all": false,
+    "reason_code": "R05",
+    "risk_mult": 0.75
+  },
+  "methods": {
+    "M279": {
+      "expires_unix": 1796731200,
+      "expires_utc": "2026-12-08T12:00:00Z",
+      "mode": "pause",
+      "phases": [
+        "WDCTRH"
+      ],
+      "reason_code": "R01",
+      "risk_mult": 0.0
+    }
+  },
+  "news_blocks": [],
+  "notes_vi": "Canh bao chuoi thua cuoi tuan (thi truong dong, lenh that trong ngay bang khong); giu side sell theo D1; TU CHOI noi rui ro cua de xuat tu dong, giu open risk nhu cu; M tam dung tiep theo R01; giu bac thang DD; gia han chi thi qua dau tuan.",
+  "seq": 20,
+  "updated_unix": 1796514591,
+  "updated_utc": "2026-12-05T23:49:51Z",
+  "v": 1
+}

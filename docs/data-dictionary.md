@@ -265,6 +265,7 @@ drawdown of the end-of-part P/L path).
 
 ## Control channel
 
-`control/control.json` (schema v1), `control/CHANGELOG.md` and `control/reason_codes.md`: see
+`control/control.json` (schema v1), `control/CHANGELOG.md`, `control/reason_codes.md` and demo mirrors such as
+`control/demo_side_both.json` (live file with only `global.side` replaced, demo EA only): see
 [`docs/control.md`](control.md). `reports/coord/YYYY-MM-DD.md` / `.json`: coordinator suggestions (rule hits, proposed
 changes and a full proposed `control.json`).

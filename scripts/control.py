@@ -392,6 +392,66 @@ def check_seq(prev: dict | None, new: dict) -> list[str]:
     return []
 
 
+MIRROR_KEYS = ("side",)              # the only global keys a mirror may override (demo A/B tests)
+MIRROR_RE = re.compile(r"^control/[a-z0-9_]+\.json$")
+
+
+def mirror_specs(root: Path) -> list[dict]:
+    """config/settings.json > control_mirrors: [{"path": "control/<name>.json", "side": "both"}, ...]."""
+    try:
+        with open(root / "config" / "settings.json", encoding="utf-8") as fh:
+            specs = json.load(fh).get("control_mirrors") or []
+    except (OSError, json.JSONDecodeError):
+        return []
+    out = []
+    for s in specs:
+        if not isinstance(s, dict) or not MIRROR_RE.match(str(s.get("path", ""))) or s["path"] == CONTROL_PATH:
+            continue
+        over = {k: s[k] for k in MIRROR_KEYS if k in s}
+        if over:
+            out.append({"path": s["path"], "global": over})
+    return out
+
+
+def derive_mirror(norm: dict, over: dict, now: dt.datetime) -> tuple[dict | None, list[str]]:
+    """The live file with only the whitelisted global keys replaced: same seq, expiry, methods and news blocks,
+    so a demo EA pointed at it (InpGhControlPath) differs from the live EA in that one setting only."""
+    raw = copy.deepcopy(norm)
+    raw["global"].update(over)
+    if raw["global"].get("side") == "both":
+        raw["global"].pop("side")
+    mirror, errors, _ = normalize(raw, now)
+    return mirror, errors
+
+
+def write_mirrors(root: Path, norm: dict, now: dt.datetime) -> int:
+    bad = 0
+    for spec in mirror_specs(root):
+        mirror, errors = derive_mirror(norm, spec["global"], now)
+        if errors or mirror is None:
+            print(f"error: mirror {spec['path']}: " + "; ".join(errors), file=sys.stderr)
+            bad += 1
+            continue
+        vault.write_text(root / spec["path"], dumps_pretty(mirror), root)
+        print(f"wrote mirror {spec['path']} (seq {mirror['seq']})")
+    return bad
+
+
+def check_mirrors(root: Path, norm: dict, now: dt.datetime) -> list[str]:
+    """Warnings only: a stale mirror affects the demo EA, never the live one."""
+    out = []
+    for spec in mirror_specs(root):
+        mirror, errors = derive_mirror(norm, spec["global"], now)
+        path = root / spec["path"]
+        try:
+            cur = json.loads(vault.read_text(path, root)) if vault.exists(path, root) else None
+        except json.JSONDecodeError:
+            cur = None
+        if errors or mirror is None or cur != mirror:
+            out.append(f"mirror {spec['path']} is out of sync: run `python scripts/control.py normalize`")
+    return out
+
+
 def cmd_normalize(root: Path, now: dt.datetime, prev_ref: str) -> int:
     path = root / CONTROL_PATH
     norm, errors, warnings = normalize(load_json(path), now)
@@ -412,7 +472,7 @@ def cmd_normalize(root: Path, now: dt.datetime, prev_ref: str) -> int:
         vault.write_text(log, text.rstrip("\n") + "\n" + changelog_line(prev, norm, now) + "\n", root)
     line = f"normalized control.json, seq {norm['seq']} | " + ("; ".join(ch) or "no directive change")
     print(vault.public_log(root, line, f"normalized control.json, seq {norm['seq']}"))
-    return 0
+    return 1 if write_mirrors(root, norm, now) else 0
 
 
 def cmd_check(root: Path, now: dt.datetime, prev_ref: str, alert: bool) -> int:
@@ -425,6 +485,7 @@ def cmd_check(root: Path, now: dt.datetime, prev_ref: str, alert: bool) -> int:
             errors += check_seq(prev_from_git(root, prev_ref), norm)
             if raw != norm:
                 errors.append("file is not normalized: run `python scripts/control.py normalize` before committing")
+            warnings += check_mirrors(root, norm, now)
     except (OSError, json.JSONDecodeError) as exc:
         errors = [f"cannot read {CONTROL_PATH}: {exc}"]
     except vault.VaultError as exc:
