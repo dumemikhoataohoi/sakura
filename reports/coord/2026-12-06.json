@@ -5,10 +5,8 @@
   ],
   "as_of": "2026-12-06T23:00:00Z",
   "changes": [
-    "global side both (R05)",
     "global open_risk_pct 9.00% (R05)",
-    "M279 pause x0.00 [WDCTRH] until 2026-12-08T23:00Z (R01)",
-    "news block 2026-12-09T18:30Z..2026-12-09T19:30Z (R03)"
+    "M279 pause x0.00 [WDCTRH] until 2026-12-08T23:00Z (R01)"
   ],
   "errors": [],
   "hits": [
@@ -88,7 +86,7 @@
       }
     ],
     "notes_vi": "\u0110\u1ec1 xu\u1ea5t t\u1ef1 \u0111\u1ed9ng theo quy t\u1eafc \u0111\u0103ng k\u00fd tr\u01b0\u1edbc; Claude xem x\u00e9t v\u00e0 quy\u1ebft \u0111\u1ecbnh.",
-    "seq": 22,
+    "seq": 24,
     "updated_unix": 1796598000,
     "updated_utc": "2026-12-06T23:00:00Z",
     "v": 1
