@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-06T03:59:03Z",
+  "as_of": "2026-12-06T13:33:33Z",
   "day": "2026-12-06",
   "kpi": {
     "company": {
@@ -276,7 +276,7 @@
         "floor": 0.0,
         "id": "exec.control_overdue_48h",
         "kpi": "control.json refresh overdue > 48 h (count)",
-        "n": 21,
+        "n": 22,
         "op": "<=",
         "reason": "<= target 0",
         "role": "T\u1ed5ng gi\u00e1m \u0111\u1ed1c (CEO)",
@@ -1035,19 +1035,19 @@
     {
       "agent": "GitHub",
       "metrics": {},
-      "reason": "all checked sub-agents OK",
-      "status": "OK",
+      "reason": "WARN: Data",
+      "status": "WARN",
       "sub": "-"
     },
     {
       "agent": "GitHub",
       "metrics": {
         "day": "2026-12-06",
-        "latest_age_h": 0.0,
+        "latest_age_h": 9.6,
         "next_event": "FOMC 2026-12-09T19:00:00Z"
       },
-      "reason": "latest.json fresh",
-      "status": "OK",
+      "reason": "latest.json older than 3.0 h (data.yml late?)",
+      "status": "WARN",
       "sub": "Data"
     },
     {
@@ -1084,15 +1084,15 @@
     {
       "agent": "GitHub",
       "metrics": {
-        "coord_last": "2026-12-05",
-        "expires_utc": "2026-12-08T12:00:00Z",
-        "hours_left": 56.0,
+        "coord_last": "2026-12-06",
+        "expires_utc": "2026-12-09T06:00:00Z",
+        "hours_left": 64.4,
         "past_48h": false,
         "past_72h": false,
-        "seq": 20,
-        "updated_age_h": 4.2
+        "seq": 21,
+        "updated_age_h": 0.7
       },
-      "reason": "seq 20; updated within 48 h; effective: active",
+      "reason": "seq 21; updated within 48 h; effective: active",
       "status": "OK",
       "sub": "Coordinator"
     },
@@ -1127,8 +1127,8 @@
     {
       "agent": "Claude",
       "metrics": {
-        "last_decision_age_h": 4.2,
-        "last_seq": 20
+        "last_decision_age_h": 0.8,
+        "last_seq": 21
       },
       "reason": "control decision committed within 48 h",
       "status": "OK",
