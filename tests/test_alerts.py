@@ -98,6 +98,16 @@ class AlertRulesTest(unittest.TestCase):
         self.assertTrue(any(k.startswith(f"eaflag:{acct}:spread_wide") for k in keys))
         self.assertIn("event:NFP:2026-11-27T13:30:00Z", keys)  # within 24 h
 
+    def test_day_loss_values_drop_inconsistent_equity(self):
+        # deposit day without trades: bridge 2.8 reports equity vs day start -100 % (false); the other fields are 0
+        self.assertEqual(alerts.day_loss_values({"day_pl_pct": 0.0, "eq_day_pct": -100.0, "float_pct": 0.0}, 0.0),
+                         [0.0, 0.0])
+        # consistent values are kept: a real loss still alerts
+        self.assertEqual(alerts.day_loss_values({"day_pl_pct": -2.0, "eq_day_pct": -3.5, "float_pct": -1.5}),
+                         [-2.0, -3.5])
+        # without the floating value nothing can be cross-checked: keep everything
+        self.assertEqual(alerts.day_loss_values({"day_pl_pct": 0.0, "eq_day_pct": -4.0}), [0.0, -4.0])
+
     def test_quiet_day_has_no_alerts(self):
         now = parse_utc("2026-11-20T09:00:00Z")
         build_latest.build(self.root, now, session=FakeDataSession())

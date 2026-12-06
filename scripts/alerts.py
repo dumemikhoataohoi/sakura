@@ -38,6 +38,15 @@ def alert(key: str, level: str, vi: str, en: str) -> dict:
     return {"key": key, "level": level, "vi": mask_secrets(vi), "en": mask_secrets(en)}
 
 
+def day_loss_values(eq: dict, extra=None) -> list[float]:
+    """Day-loss inputs. eq_day_pct is dropped when it disagrees with day P/L + floating by > 2 points: bridge 2.8
+    reports -100 % on a day with a deposit and no trade (the deposit is subtracted twice from the day-start balance)."""
+    dpl, eqd, flt = eq.get("day_pl_pct"), eq.get("eq_day_pct"), eq.get("float_pct")
+    if eqd is not None and dpl is not None and flt is not None and abs(eqd - dpl - flt) > 2.0:
+        eqd = None
+    return [v for v in (dpl, eqd, extra) if v is not None]
+
+
 def _load_json(path: Path) -> dict | None:
     """Missing / invalid -> None; an encrypted file without a valid ZUMI_KEY raises vault.VaultError (never 'empty')."""
     try:
@@ -131,7 +140,7 @@ def agg_alerts(root: Path, cfg: dict, now: dt.datetime) -> list[dict]:
         per = d.get("periods", {})
         pday, pweek, pmtd = per.get("day") or {}, per.get("week") or {}, per.get("mtd") or {}
         eq = d.get("eq") or {}
-        vals = [v for v in (eq.get("day_pl_pct"), eq.get("eq_day_pct"), pday.get("net_pct")) if v is not None]
+        vals = day_loss_values(eq, pday.get("net_pct"))
         if vals and min(vals) <= -a["ea_daily_loss_pct"]:
             out.append(alert(f"dayloss:{acct}:{day}", "high",
                              f"EA `{acct}` lỗ trong ngày {min(vals):+.2f}% (ngưỡng -{a['ea_daily_loss_pct']}%)",
@@ -180,7 +189,7 @@ def ea_alerts(root: Path, cfg: dict, now: dt.datetime) -> list[dict]:
             out.append(alert(f"gold:{acct}:{day}", "high",
                              f"{mkt.get('sym', 'XAU')} biến động {mkt.get('move', 0):+.2f} = {mkt['move_atr']:+.2f} x ATR14(D1) so với giá đóng cửa hôm trước",
                              f"{mkt.get('sym', 'XAU')} moved {mkt.get('move', 0):+.2f} = {mkt['move_atr']:+.2f} x ATR14(D1) vs previous close"))
-        vals = [v for v in (eq.get("day_pl_pct"), eq.get("eq_day_pct")) if v is not None]
+        vals = day_loss_values(eq)
         if vals and min(vals) <= -a["ea_daily_loss_pct"]:
             out.append(alert(f"dayloss:{acct}:{day}", "high",
                              f"EA `{acct}` lỗ trong ngày {min(vals):+.2f}% (ngưỡng -{a['ea_daily_loss_pct']}%)",
