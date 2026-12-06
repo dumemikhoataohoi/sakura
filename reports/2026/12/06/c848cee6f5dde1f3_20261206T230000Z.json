@@ -1,0 +1,254 @@
+{
+  "acct": "c848cee6f5dde1f3",
+  "data": {
+    "day": "2026-12-06",
+    "ea": "Zumi",
+    "eq": {
+      "day_pl_pct": 0.0,
+      "eq_day_pct": -100.0,
+      "float_pct": 0.0
+    },
+    "flags": [],
+    "mkt": {
+      "ctx": {
+        "an": {
+          "n": 66,
+          "pl": 0.33,
+          "ps": 0.67
+        },
+        "cds": 17,
+        "cds_tf": {
+          "D1": 22,
+          "H1": 55,
+          "H4": 45,
+          "M15": 78,
+          "M5": 67,
+          "W1": -78
+        },
+        "cr": "OK",
+        "d1": "OUTSIDE",
+        "gside": "sell",
+        "h4": "OTHER",
+        "mv": {
+          "h24": 2.21,
+          "h4": 1.32
+        },
+        "phase": "WDCTRH",
+        "ref": -1,
+        "rev": [
+          "D1:SWEEP_LO",
+          "REF:R7",
+          "REF:R8"
+        ],
+        "scn": {
+          "a": {
+            "p": 33,
+            "to_atr": -1.61
+          },
+          "b": {
+            "p": 11,
+            "pb_atr": 1.4,
+            "to_atr": -3.51
+          },
+          "c": {
+            "ext_atr": 3.69,
+            "p": 22,
+            "to_atr": 1.77
+          },
+          "h": 24,
+          "n": 100,
+          "none": 34
+        },
+        "side": "flat",
+        "sr_dn_atr": 1.89,
+        "sr_up_atr": 0.11,
+        "tf": {
+          "D1": {
+            "adx": 35,
+            "dir": -1,
+            "e200": -1,
+            "e50": -1,
+            "ichi": -1,
+            "pb": 57,
+            "rsi": 50
+          },
+          "H1": {
+            "adx": 34,
+            "dir": 1,
+            "e200": 1,
+            "e50": 1,
+            "ichi": 1,
+            "pb": 91,
+            "rsi": 72
+          },
+          "H4": {
+            "adx": 20,
+            "dir": 1,
+            "e200": -1,
+            "e50": 1,
+            "ichi": 1,
+            "pb": 97,
+            "rsi": 65
+          },
+          "M15": {
+            "adx": 49,
+            "dir": 1,
+            "e200": 1,
+            "e50": 1,
+            "ichi": 1,
+            "pb": 89,
+            "rsi": 76
+          }
+        },
+        "vol": {
+          "atrp": 0.62,
+          "rk": 92,
+          "terc": "H"
+        },
+        "w1": "OTHER"
+      },
+      "move_atr": -0.06,
+      "sym": "XAUUSDc"
+    },
+    "periods": {
+      "day": {
+        "be": 0,
+        "by_method": {},
+        "by_method_phase": {},
+        "by_phase": {},
+        "by_session": {},
+        "by_side": {},
+        "cur_ls": 0,
+        "dd_pct": 0.0,
+        "from": "2026-12-06",
+        "gross_loss_r": 0.0,
+        "gross_win_r": 0.0,
+        "lead_ls": 0,
+        "losses": 0,
+        "max_ls": 0,
+        "n": 0,
+        "n_ex": 0.0,
+        "n_r": 0.0,
+        "net_pct": 0.0,
+        "net_r": 0.0,
+        "rule": {
+          "daily_cap": 0,
+          "news": 0,
+          "no_sl": 0,
+          "risk_cap": 0
+        },
+        "to": "2026-12-06",
+        "wins": 0
+      },
+      "mtd": {
+        "be": 0,
+        "by_method": {},
+        "by_method_phase": {},
+        "by_phase": {},
+        "by_session": {},
+        "by_side": {},
+        "cur_ls": 0,
+        "dd_pct": 0.0,
+        "from": "2026-12-01",
+        "grid": {},
+        "gross_loss_r": 0.0,
+        "gross_win_r": 0.0,
+        "lead_ls": 0,
+        "losses": 0,
+        "max_ls": 0,
+        "n": 0,
+        "n_ex": 0.0,
+        "n_r": 0.0,
+        "net_pct": 0.0,
+        "net_r": 0.0,
+        "rule": {
+          "daily_cap": 0,
+          "news": 0,
+          "no_sl": 0,
+          "risk_cap": 0
+        },
+        "to": "2026-12-06",
+        "wins": 0
+      },
+      "r30": {
+        "be": 0,
+        "by_method": {},
+        "by_method_phase": {},
+        "by_phase": {},
+        "by_session": {},
+        "by_side": {},
+        "cur_ls": 0,
+        "dd_pct": 0.0,
+        "from": "2026-11-06",
+        "gross_loss_r": 0.0,
+        "gross_win_r": 0.0,
+        "lead_ls": 0,
+        "losses": 0,
+        "max_ls": 0,
+        "n": 0,
+        "n_ex": 0.0,
+        "n_r": 0.0,
+        "net_pct": 0.0,
+        "net_r": 0.0,
+        "rule": {
+          "daily_cap": 0,
+          "news": 0,
+          "no_sl": 0,
+          "risk_cap": 0
+        },
+        "to": "2026-12-06",
+        "wins": 0
+      },
+      "week": {
+        "be": 0,
+        "by_method": {},
+        "by_method_phase": {},
+        "by_phase": {},
+        "by_session": {},
+        "by_side": {},
+        "cur_ls": 0,
+        "dd_pct": 0.0,
+        "from": "2026-11-29",
+        "gross_loss_r": 0.0,
+        "gross_win_r": 0.0,
+        "lead_ls": 0,
+        "losses": 0,
+        "max_ls": 0,
+        "n": 0,
+        "n_ex": 0.0,
+        "n_r": 0.0,
+        "net_pct": 0.0,
+        "net_r": 0.0,
+        "rule": {
+          "daily_cap": 0,
+          "news": 0,
+          "no_sl": 0,
+          "risk_cap": 0
+        },
+        "to": "2026-12-06",
+        "wins": 0
+      }
+    },
+    "phase": "WDCTRH",
+    "reason": "heartbeat",
+    "shadow": {
+      "by_method": {},
+      "by_phase": {},
+      "open": 0,
+      "periods": {
+        "day": {},
+        "mtd": {},
+        "r30": {},
+        "week": {}
+      },
+      "v": 1
+    },
+    "ver": "2.8"
+  },
+  "kind": "ea_agg",
+  "part": 1,
+  "parts": 1,
+  "rid": "c848cee6f5dde1f3-1796598000",
+  "ts": 1796598000,
+  "v": 2
+}

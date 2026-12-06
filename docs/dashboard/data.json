@@ -421,6 +421,92 @@
         "win_pct": 59.1,
         "wins": 39
       }
+    },
+    "c848cee6f5dde1f3": {
+      "all": {
+        "avg_r": null,
+        "be": 0,
+        "cur_ls": 0,
+        "dd_pct": 0.0,
+        "losses": 0,
+        "max_ls": 0,
+        "n": 0,
+        "net_pct": 0.0,
+        "net_r": 0.0,
+        "pf": null,
+        "win_pct": null,
+        "wins": 0
+      },
+      "as_of": "2026-12-06",
+      "by_method": {},
+      "by_phase": {},
+      "daily": {
+        "2026-12-06": {
+          "avg_r": null,
+          "be": 0,
+          "cur_ls": 0,
+          "dd_pct": 0.0,
+          "losses": 0,
+          "max_ls": 0,
+          "n": 0,
+          "net_pct": 0.0,
+          "net_r": 0.0,
+          "pf": null,
+          "win_pct": null,
+          "wins": 0
+        }
+      },
+      "grid": {},
+      "months": {
+        "2026-12": {
+          "avg_r": null,
+          "be": 0,
+          "cur_ls": 0,
+          "dd_pct": 0.0,
+          "losses": 0,
+          "max_ls": 0,
+          "n": 0,
+          "net_pct": 0.0,
+          "net_r": 0.0,
+          "pf": null,
+          "win_pct": null,
+          "wins": 0
+        }
+      },
+      "mtd": {
+        "avg_r": null,
+        "be": 0,
+        "cur_ls": 0,
+        "dd_pct": 0.0,
+        "losses": 0,
+        "max_ls": 0,
+        "n": 0,
+        "net_pct": 0.0,
+        "net_r": 0.0,
+        "pf": null,
+        "win_pct": null,
+        "wins": 0
+      },
+      "rule": {
+        "daily_cap": 0,
+        "news": 0,
+        "no_sl": 0,
+        "risk_cap": 0
+      },
+      "week": {
+        "avg_r": null,
+        "be": 0,
+        "cur_ls": 0,
+        "dd_pct": 0.0,
+        "losses": 0,
+        "max_ls": 0,
+        "n": 0,
+        "net_pct": 0.0,
+        "net_r": 0.0,
+        "pf": null,
+        "win_pct": null,
+        "wins": 0
+      }
     }
   },
   "schema": "zumi.dashboard",
