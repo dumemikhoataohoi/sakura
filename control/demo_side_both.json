@@ -46,8 +46,8 @@
       "start_utc": "2026-12-10T13:15:00Z"
     }
   ],
-  "notes_vi": "Cuoi tuan thi truong dong, khong co du lieu moi: giu side sell theo D1, khong doi chieu tren du lieu cu; tu choi de xuat tu dong doi side va noi tran rui ro mo; giu bac thang DD va tran rui ro mo nhu cu; M tam dung tiep theo R01; chan truoc FOMC va CPI My; gia han chi thi qua dau tuan.",
-  "seq": 22,
+  "notes_vi": "Bo chi ban: chan lenh mua mat khoang nua lai ma khong giam sut (uoc tinh tren cac thang BASE). Giu bac thang DD, giu tran rui ro mo nhu cu, M tam dung theo R01, chan truoc FOMC va CPI My. Kiem chung dieu phoi trong tester truoc khi them quy tac cat.",
+  "seq": 23,
   "updated_unix": 1796561318,
   "updated_utc": "2026-12-06T12:48:38Z",
   "v": 1

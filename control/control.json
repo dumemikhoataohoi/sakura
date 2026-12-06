@@ -46,8 +46,8 @@
       "start_utc": "2026-12-10T13:15:00Z"
     }
   ],
-  "notes_vi": "Bo gioi han chi ban: uoc tinh tren 6 thang BASE cho thay chan lenh mua mat khoang mot nua lai ma khong giam sut (lenh mua bu rui ro cho lenh ban). Giu bac thang DD x0.75 va tran rui ro mo 6% (khong noi len 9%), M tam dung tiep theo R01, chan truoc FOMC va CPI My. Dieu phoi se duoc kiem chung trong tester truoc khi them quy tac cat moi.",
-  "seq": 22,
+  "notes_vi": "Bo chi ban: chan lenh mua mat khoang nua lai ma khong giam sut (uoc tinh tren cac thang BASE). Giu bac thang DD, giu tran rui ro mo nhu cu, M tam dung theo R01, chan truoc FOMC va CPI My. Kiem chung dieu phoi trong tester truoc khi them quy tac cat.",
+  "seq": 23,
   "updated_unix": 1796561318,
   "updated_utc": "2026-12-06T12:48:38Z",
   "v": 1
