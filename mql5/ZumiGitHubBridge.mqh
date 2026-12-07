@@ -38,6 +38,15 @@
 //|  any time the same way (EA shadow cells "SESS:REASON"). Extra    |
 //|  dimension only: ZGB_PhaseKey and the control codes are         |
 //|  unchanged. Reporting only, no new inputs.                       |
+//|  2.9: aggregate reports carry "ctl" (control seq the EA applied,|
+//|  active flags, effective global risk_mult, open_risk_pct, side, |
+//|  hours to expiry) and "orisk" (open risk % of balance now by     |
+//|  engine family from the position comment: ZDJ = dj, ZE1 = e1,    |
+//|  ZGB = gb, other Z* = zumi, rest = other; loss to the current SL,|
+//|  0 once the SL locks profit; no_sl = positions without SL; max / |
+//|  max_dje1 = peaks sampled once a minute since the last report).  |
+//|  Account-wide (DJ / E1 bypass the EA's shared open-risk cap, so  |
+//|  the coordinator watches them here). Reporting only, no inputs.  |
 //|  2.8: vault (ZV2, sakura scripts/vault.py). With the key file    |
 //|  MQL5\Files\zumi_vault.key (64 hex = repo secret ZUMI_KEY; never |
 //|  an input, so it is not in .set files / templates / tester logs) |
@@ -98,7 +107,7 @@
 #ifndef ZUMI_GITHUB_BRIDGE_MQH
 #define ZUMI_GITHUB_BRIDGE_MQH
 
-#define ZGB_VERSION "2.8"
+#define ZGB_VERSION "2.9"
 #define ZGB_HAS_VAULT                  // 2.8: ZV2 decryption of <path>.zv (ZGB_VaultDecrypt; sakura scripts/vault.py)
 #define ZGB_VAULT_SUFFIX ".zv"
 #define ZGB_VAULT_KEY_FILE   "zumi_vault.key"   // 2.8: key file in MQL5\Files (first line, 64 hex = repo secret ZUMI_KEY)
@@ -1992,6 +2001,77 @@ bool ZGB_IsTradeDeal(const ulong d)
   }
 
 // Equity block in % only. day start = server midnight.
+// 2.9: open risk of every position on the account, by engine family (comment prefix), % of balance.
+// Risk of one position = loss if its CURRENT SL is hit (0 when the SL already locks profit); no SL -> counted in no_sl.
+double   g_zgbORMax      = 0.0;     // peak total since the last aggregate report (sampled once a minute)
+double   g_zgbORMaxDJE1  = 0.0;     // peak DJ + E1 since the last aggregate report
+datetime g_zgbORNext     = 0;
+string ZGB_ORFam(const string cmt)
+  {
+   if(StringFind(cmt, "ZDJ") == 0) return("dj");
+   if(StringFind(cmt, "ZE1") == 0) return("e1");
+   if(StringFind(cmt, "ZGB") == 0) return("gb");
+   if(StringFind(cmt, "Z") == 0) return("zumi");
+   return("other");
+  }
+void ZGB_ORCalc(double &tot, double &zu, double &dj, double &e1, double &gb, double &ot, int &nosl)
+  {
+   tot = 0; zu = 0; dj = 0; e1 = 0; gb = 0; ot = 0; nosl = 0;
+   double bal = AccountInfoDouble(ACCOUNT_BALANCE);
+   if(bal <= 0) return;
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong tk = PositionGetTicket(i);
+      if(tk == 0 || !PositionSelectByTicket(tk)) continue;
+      double sl = PositionGetDouble(POSITION_SL);
+      if(sl <= 0.0) { nosl++; continue; }
+      string sym = PositionGetString(POSITION_SYMBOL);
+      ENUM_ORDER_TYPE ot_ = (PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY) ? ORDER_TYPE_BUY : ORDER_TYPE_SELL;
+      double pl = 0.0;
+      if(!OrderCalcProfit(ot_, sym, PositionGetDouble(POSITION_VOLUME), PositionGetDouble(POSITION_PRICE_OPEN), sl, pl)) continue;
+      double r = (pl < 0.0) ? -pl / bal * 100.0 : 0.0;
+      string f = ZGB_ORFam(PositionGetString(POSITION_COMMENT));
+      if(f == "dj") dj += r; else if(f == "e1") e1 += r; else if(f == "gb") gb += r; else if(f == "zumi") zu += r; else ot += r;
+      tot += r;
+     }
+  }
+void ZGB_ORSample(void)   // from ZGB_OnTimer, at most once a minute
+  {
+   datetime now = TimeGMT();
+   if(now < g_zgbORNext) return;
+   g_zgbORNext = now + 60;
+   double tot, zu, dj, e1, gb, ot; int nosl;
+   ZGB_ORCalc(tot, zu, dj, e1, gb, ot, nosl);
+   g_zgbORMax = MathMax(g_zgbORMax, tot);
+   g_zgbORMaxDJE1 = MathMax(g_zgbORMaxDJE1, dj + e1);
+  }
+string ZGB_ORiskJson(const bool reset_peaks)
+  {
+   double tot, zu, dj, e1, gb, ot; int nosl;
+   ZGB_ORCalc(tot, zu, dj, e1, gb, ot, nosl);
+   double mx = MathMax(g_zgbORMax, tot), mxd = MathMax(g_zgbORMaxDJE1, dj + e1);
+   if(reset_peaks) { g_zgbORMax = 0.0; g_zgbORMaxDJE1 = 0.0; }
+   return(StringFormat("{\"tot\":%s,\"zumi\":%s,\"dj\":%s,\"e1\":%s,\"gb\":%s,\"other\":%s,\"no_sl\":%d,\"max\":%s,\"max_dje1\":%s}",
+                       ZGB_Num(tot, 3), ZGB_Num(zu, 3), ZGB_Num(dj, 3), ZGB_Num(e1, 3), ZGB_Num(gb, 3), ZGB_Num(ot, 3), nosl,
+                       ZGB_Num(mx, 3), ZGB_Num(mxd, 3)));
+  }
+// 2.9: what the EA applies from the control channel right now (the ack the coordinator checks after each change).
+string ZGB_CtlAckJson(void)
+  {
+   bool act = ZGB_CtlActive(), gact = ZGB_CtlGlobalActive();
+   double cap = ZGB_Clamp(InpGhMaxRiskMult, 0.0, ZGB_CTL_MAXMULT);
+   double rm = gact ? ZGB_Clamp(g_zgbCtlGMult, 0.0, cap) : 1.0;
+   string side = "both";
+   if(gact && g_zgbCtlSide == ZGB_SIDE_BUY) side = "buy";
+   else if(gact && g_zgbCtlSide == ZGB_SIDE_SELL) side = "sell";
+   else if(gact && g_zgbCtlSide == ZGB_SIDE_AUTO) side = "auto";
+   double exp_h = gact ? (double)(g_zgbCtlGExp - (long)TimeGMT()) / 3600.0 : 0.0;
+   return(StringFormat("{\"seq\":%I64d,\"act\":%d,\"g_act\":%d,\"rm\":%s,\"cap\":%s,\"orp\":%s,\"side\":\"%s\",\"pause_all\":%d,\"exp_h\":%s}",
+                       g_zgbCtlValid ? g_zgbCtlSeq : (long)0, act ? 1 : 0, gact ? 1 : 0, ZGB_Num(rm, 2), ZGB_Num(cap, 2),
+                       ZGB_Num((gact && g_zgbCtlORP > 0.0) ? g_zgbCtlORP : 0.0, 2), side, (gact && g_zgbCtlPauseAll) ? 1 : 0,
+                       ZGB_Num(exp_h, 1)));
+  }
+
 string ZGB_EquityJson(const bool with_margin = true)
   {
    MqlDateTime t;
@@ -2549,14 +2629,15 @@ bool ZGB_BuildAggReport(const string reason, const long round_sec)
                              ZGB_AggJson(ps, day0, false), ZGB_AggJson(ps, week0, false), ZGB_AggJson(ps, month0, true),
                              ZGB_AggJson(ps, r30, false));
    string eqj = ZGB_EquityJson(false), flg = ZGB_FlagsJson();
+   string ctj = ZGB_CtlAckJson(), orj = ZGB_ORiskJson(true);   // 2.9
    bool with_ctx = (StringLen(g_zgbCtx) > 0);
    string data = "", body = "";
    for(int pass = 0; pass < 3; pass++)   // a body over InpGhMaxPayloadBytes is rebuilt without mkt.ctx (2.4), then also without shadow (2.5)
      {
       data = StringFormat("{\"ea\":\"Zumi\",\"ver\":\"%s\",\"reason\":\"%s\",\"day\":\"%s\",\"phase\":\"%s\","
-                          "\"eq\":%s,\"mkt\":%s,\"periods\":%s,\"flags\":%s%s}",
+                          "\"eq\":%s,\"ctl\":%s,\"orisk\":%s,\"mkt\":%s,\"periods\":%s,\"flags\":%s%s}",
                           ZGB_VERSION, ZGB_Esc(reason), ZGB_IsoDate(now_srv), ZGB_Esc(g_zgbPhase),
-                          eqj, mkt, pds, flg, shd);
+                          eqj, ctj, orj, mkt, pds, flg, shd);
       body = StringFormat("{\"event_type\":\"ea_report\",\"client_payload\":{\"v\":2,\"kind\":\"ea_agg\",\"acct\":\"%s\","
                           "\"rid\":\"%s\",\"part\":1,\"parts\":1,\"ts\":%I64d,\"data\":%s}}", g_zgbAcct, rid, ts, data);
       if(ZGB_Utf8Len(body) <= (int)MathMax(4000, InpGhMaxPayloadBytes)) break;
@@ -2795,6 +2876,7 @@ void ZGB_FlushNotify(void)
 void ZGB_OnTimer(void)
   {
    if(!InpGhEnable || !g_zgbNetOk) return;
+   ZGB_ORSample();   // 2.9: open-risk peaks between reports
    g_zgbInTimer = true;
    g_zgbBudget = 1;   // at most ONE blocking WebRequest per timer call
    datetime now = TimeGMT();

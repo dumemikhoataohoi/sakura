@@ -443,6 +443,43 @@ def sanitize_agg_block(obj, path: str, stripped: set) -> dict | None:
     return out
 
 
+CTL_NUM = {"rm": (0.0, 2.0), "cap": (0.0, 2.0), "orp": (0.0, 100.0), "exp_h": (-1e4, 1e4)}
+CTL_FLAGS = ("act", "g_act", "pause_all")
+CTL_SIDES = ("both", "buy", "sell", "auto")
+ORISK_NUM = ("tot", "zumi", "dj", "e1", "gb", "other", "max", "max_dje1")
+
+
+def sanitize_ctl(v: dict, stripped: set) -> dict:
+    """Bridge 2.9 'ctl' block: applied control seq and global values. Numbers only, clamped; unknown keys stripped."""
+    out: dict = {}
+    for k, x in v.items():
+        if k == "seq" and _num(x, int) is not None and 0 <= _num(x, int) < 10 ** 9:
+            out["seq"] = _num(x, int)
+        elif k in CTL_FLAGS and x in (0, 1):
+            out[k] = int(x)
+        elif k in CTL_NUM and _num(x, float) is not None:
+            lo, hi = CTL_NUM[k]
+            out[k] = round(min(max(_num(x, float), lo), hi), 2)
+        elif k == "side" and x in CTL_SIDES:
+            out[k] = x
+        else:
+            _note(stripped, "data.ctl", k)
+    return out
+
+
+def sanitize_orisk(v: dict, stripped: set) -> dict:
+    """Bridge 2.9 'orisk' block: open risk % of balance by engine family (aggregate, no trade detail)."""
+    out: dict = {}
+    for k, x in v.items():
+        if k in ORISK_NUM and _num(x, float) is not None:
+            out[k] = round(min(max(_num(x, float), 0.0), 1000.0), 3)
+        elif k == "no_sl" and _num(x, int) is not None and 0 <= _num(x, int) < 10000:
+            out[k] = _num(x, int)
+        else:
+            _note(stripped, "data.orisk", k)
+    return out
+
+
 def sanitize_v2(payload: dict, rcfg: dict, now: dt.datetime, acct: str) -> tuple[dict, list[str]]:
     """Whitelist validator for kind 'ea_agg'. Returns (report, sorted list of stripped key paths)."""
     stripped: set = set()
@@ -478,6 +515,14 @@ def sanitize_v2(payload: dict, rcfg: dict, now: dt.datetime, acct: str) -> tuple
                 else:
                     _note(stripped, "data.eq", ek)
             out["eq"] = eq
+        elif k == "ctl" and isinstance(v, dict):    # bridge 2.9: control the EA applies (ack)
+            ctl = sanitize_ctl(v, stripped)
+            if ctl:
+                out["ctl"] = ctl
+        elif k == "orisk" and isinstance(v, dict):  # bridge 2.9: open risk % of balance by engine family
+            orisk = sanitize_orisk(v, stripped)
+            if orisk:
+                out["orisk"] = orisk
         elif k == "mkt" and isinstance(v, dict):
             mkt = {}
             for mk, mv in v.items():

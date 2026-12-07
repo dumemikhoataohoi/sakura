@@ -293,6 +293,27 @@ class Mql5StaticTest(unittest.TestCase):
             if typ == "string":
                 self.assertLessEqual(len(value.strip().strip('"')), 255, name)
 
+    # ------------------------------------------------------------ bridge 2.9: control ack + open risk by engine
+    def test_bridge_29_ctl_and_orisk(self):
+        self.assertRegex(self.mqh, r'#define ZGB_VERSION "2\.(?:9|\d\d)"')
+        fam = self._body("string ZGB_ORFam(const string cmt)")
+        for prefix, name in (("ZDJ", "dj"), ("ZE1", "e1"), ("ZGB", "gb")):   # = EA comments "ZDJ L|S", "ZE1 <code>", "ZGB ..."
+            self.assertIn(f'StringFind(cmt, "{prefix}") == 0) return("{name}")', fam)
+        calc = self._body("void ZGB_ORCalc(")
+        self.assertIn("PositionsTotal()", calc)                                  # account-wide: DJ / E1 bypass the EA cap
+        self.assertIn("OrderCalcProfit(", calc)
+        self.assertIn("nosl++", calc)
+        self.assertIn("ZGB_ORSample();", self._body("void ZGB_OnTimer(void)"))
+        agg = self._body("bool ZGB_BuildAggReport(const string reason, const long round_sec)")
+        self.assertIn("ZGB_CtlAckJson(), orj = ZGB_ORiskJson(true)", agg)
+        self.assertIn('\\"ctl\\":%s,\\"orisk\\":%s', agg)
+        ack = self._body("string ZGB_CtlAckJson(void)")
+        self.assertIn("ZGB_Clamp(InpGhMaxRiskMult, 0.0, ZGB_CTL_MAXMULT)", ack)   # reports the multiplier the EA can apply
+        self.assertNotIn("POSITION_PRICE", ack)
+        oj = self._body("string ZGB_ORiskJson(const bool reset_peaks)")
+        for bad in ("POSITION_PRICE", "POSITION_TICKET", "POSITION_TIME", "TimeToString"):   # aggregates only
+            self.assertNotIn(bad, oj)
+
     # ------------------------------------------------------------ bridge 2.8: vault (ZV2)
     def kat_block(self) -> dict:
         start = self.mqh.index("// ZGB_VAULT_KAT_BEGIN")

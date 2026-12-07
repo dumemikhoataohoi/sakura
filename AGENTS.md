@@ -47,12 +47,17 @@ hand (e.g. the calendar) with `vault.py dec --yes-plaintext <file>`, edit, then 
       R03 news. Replayed walk-forward with `scripts/coord_replay.py` (research streams stay outside the repo): on the
       EA streams the per-cell rules almost never have enough trades, so expect a win% lift of ~0 points; treat the
       coordinator as a risk tool (news, streak, drawdown ladder), not as a win-rate lever.
-   2. Check `python scripts/control.py effective` (what the EA applies now) and `control/CHANGELOG.md`.
+   2. Check `python scripts/control.py effective` (what the file asks) and `python scripts/ctl_ack.py` (what each EA
+      reports it applies, bridge 2.9 `ctl`, and the open risk of every engine, `orisk`: DJ and E1 are outside the shared
+      cap, warn above 2 % for DJ+E1) and `control/CHANGELOG.md`.
    3. Decide. Apply with `python scripts/coordinator_report.py --apply`, or edit `control/control.json` (bump `seq`,
       codes `M###` only, reason codes from `control/reason_codes.md`, no prices in `notes_vi`) and run
       `python scripts/control.py normalize`. Commit `control/` and `reports/coord/` (vault on: generic message
       `coord: update`, no codes or values in it), pull --rebase, push.
-   4. Refresh the file at least every 48 h while directives should stay active (expiry), never later than 72 h
+   4. Every risk_mult change (user rule C15): say why (data + reason code), the new risk per trade of each engine and
+      the open-risk cap, and confirm on the next report that the EA applied the new seq (`ctl_ack.py`; bridge 2.8: the
+      "applying seq N" line of the Experts log). The real account keeps x0.75 until the user agrees to a change.
+   5. Refresh the file at least every 48 h while directives should stay active (expiry), never later than 72 h
       (staleness = NEUTRAL). Boosts only take effect up to the user's local `InpGhMaxRiskMult`.
 7. Write findings for the user. Macro values are context and risk filters only: the macro1 research found no
    out-of-sample edge from them for 1R gold trades. Do not present them as signals.
