@@ -480,6 +480,60 @@ def sanitize_orisk(v: dict, stripped: set) -> dict:
     return out
 
 
+DPP_FAMS = ("zumi", "dj", "e1", "gb", "twp", "other")
+DPP_PCT = ("peak_pct", "end_pct", "cur_pct", "give_pct", "dep_pct", "give_old_pct", "give_new_pct")
+DPP_INT = {"gap_min": (0, 1440), "tz_h": (-12, 14), "n_ops": (0, 1000), "n_new_after_peak": (0, 1000)}
+
+
+def _dpp_day(v, stripped: set, path: str) -> dict | None:
+    """One day of the bridge 3.0 'dpp' block: % of day-start equity and counts only, clamped; unknown keys stripped."""
+    if not isinstance(v, dict):
+        return None
+    out: dict = {}
+    for k, x in v.items():
+        if k == "day" and isinstance(x, str) and re.match(r"^\d{4}-\d{2}-\d{2}$", x):
+            out[k] = x
+        elif k in ("complete", "flip") and (x is None or (x in (0, 1) and not isinstance(x, float))):
+            out[k] = None if x is None else int(x)
+        elif k == "start_src" and x in ("full", "late"):
+            out[k] = x
+        elif k in DPP_PCT and (x is None or _num(x, float) is not None):
+            out[k] = None if x is None else round(min(max(_num(x, float), -100.0), 100.0), 3)
+        elif k == "retained" and (x is None or _num(x, float) is not None):
+            out[k] = None if x is None else round(min(max(_num(x, float), -100.0), 100.0), 3)
+        elif k in DPP_INT and _num(x, int) is not None and not isinstance(x, float):
+            lo, hi = DPP_INT[k]
+            out[k] = min(max(_num(x, int), lo), hi)
+        elif k in ("give_by", "n_open_peak") and isinstance(x, dict):
+            sub: dict = {}
+            for fk, fx in x.items():
+                if fk not in DPP_FAMS:
+                    _note(stripped, f"{path}.{k}", fk)
+                elif k == "give_by" and (fx is None or _num(fx, float) is not None):
+                    sub[fk] = None if fx is None else round(min(max(_num(fx, float), -100.0), 100.0), 3)
+                elif k == "n_open_peak" and _num(fx, int) is not None and not isinstance(fx, float):
+                    sub[fk] = min(max(_num(fx, int), 0), 1000)
+                else:
+                    _note(stripped, f"{path}.{k}", fk)
+            out[k] = sub
+        else:
+            _note(stripped, path, k)
+    return out if out.get("day") else None
+
+
+def sanitize_dpp(v: dict, stripped: set) -> dict:
+    """Bridge 3.0 'dpp' block: daily equity peak / giveback, record only. Keeps 'prev' and 'cur' days."""
+    out: dict = {}
+    for k, x in v.items():
+        if k in ("prev", "cur") and (x is None or isinstance(x, dict)):
+            day = _dpp_day(x, stripped, f"data.dpp.{k}")
+            if day:
+                out[k] = day
+        else:
+            _note(stripped, "data.dpp", k)
+    return out
+
+
 def sanitize_v2(payload: dict, rcfg: dict, now: dt.datetime, acct: str) -> tuple[dict, list[str]]:
     """Whitelist validator for kind 'ea_agg'. Returns (report, sorted list of stripped key paths)."""
     stripped: set = set()
@@ -523,6 +577,10 @@ def sanitize_v2(payload: dict, rcfg: dict, now: dt.datetime, acct: str) -> tuple
             orisk = sanitize_orisk(v, stripped)
             if orisk:
                 out["orisk"] = orisk
+        elif k == "dpp" and isinstance(v, dict):    # bridge 3.0: daily profit giveback (record only)
+            dpp = sanitize_dpp(v, stripped)
+            if dpp:
+                out["dpp"] = dpp
         elif k == "mkt" and isinstance(v, dict):
             mkt = {}
             for mk, mv in v.items():

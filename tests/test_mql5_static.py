@@ -169,7 +169,7 @@ class Mql5StaticTest(unittest.TestCase):
 
     def test_market_ctx_and_heartbeat(self):
         # bridge 2.4: EA market context (mkt.ctx) + hourly heartbeat report (still present in 2.5)
-        self.assertRegex(self.mqh, r'#define ZGB_VERSION "2\.[4-9]"')
+        self.assertRegex(self.mqh, r'#define ZGB_VERSION "(?:2\.[4-9]|[3-9]\.\d+)"')
         self.assertIn("#define ZGB_HAS_MKTCTX", self.mqh)
         setter = self._body("void ZGB_SetMarketCtx(const string json_obj)")
         self.assertIn("ZGB_CTX_MAX", setter)                     # size limit
@@ -188,7 +188,7 @@ class Mql5StaticTest(unittest.TestCase):
 
     def test_shadow_stats(self):
         # bridge 2.5: blocked-signal shadow statistics (data.shadow), reporting only
-        self.assertRegex(self.mqh, r'#define ZGB_VERSION "2\.[5-9]"')
+        self.assertRegex(self.mqh, r'#define ZGB_VERSION "(?:2\.[5-9]|[3-9]\.\d+)"')
         self.assertIn("#define ZGB_HAS_SHADOW", self.mqh)
         self.assertIn("#define ZGB_SHADOW_MAX 8000", self.mqh)
         setter = self._body("void ZGB_SetShadowStats(const string json_obj)")
@@ -226,7 +226,7 @@ class Mql5StaticTest(unittest.TestCase):
     def test_global_side_bias(self):
         # bridge 2.6: global.side both / buy / sell / auto (= scripts/control.py SIDES), restrict only, NEUTRAL = both
         import control
-        self.assertRegex(self.mqh, r'#define ZGB_VERSION "2\.[6-9]"')
+        self.assertRegex(self.mqh, r'#define ZGB_VERSION "(?:2\.[6-9]|[3-9]\.\d+)"')
         self.assertIn("#define ZGB_HAS_SIDE", self.mqh)
         apply = self._body("bool ZGB_CtlApplyText(")
         for name in control.SIDES:
@@ -244,7 +244,7 @@ class Mql5StaticTest(unittest.TestCase):
     def test_bridge_27_by_side_and_session(self):
         # bridge 2.7: by_side (coordinator R09) and by_session aggregates; session bands = agg.SESSION_BANDS_UTC
         import agg
-        self.assertRegex(self.mqh, r'#define ZGB_VERSION "2\.[7-9]"')
+        self.assertRegex(self.mqh, r'#define ZGB_VERSION "(?:2\.[7-9]|[3-9]\.\d+)"')
         self.assertIn("#define ZGB_HAS_BYSIDE", self.mqh)
         self.assertIn("#define ZGB_HAS_SESSION", self.mqh)
         bands = {name: int(h) for name, h in re.findall(r"^#define ZGB_SESS_(\w+)_H\s+(\d+)", self.mqh, re.M)}
@@ -295,7 +295,7 @@ class Mql5StaticTest(unittest.TestCase):
 
     # ------------------------------------------------------------ bridge 2.9: control ack + open risk by engine
     def test_bridge_29_ctl_and_orisk(self):
-        self.assertRegex(self.mqh, r'#define ZGB_VERSION "2\.(?:9|\d\d)"')
+        self.assertRegex(self.mqh, r'#define ZGB_VERSION "(?:2\.(?:9|\d\d)|[3-9]\.\d+)"')
         fam = self._body("string ZGB_ORFam(const string cmt)")
         for prefix, name in (("ZDJ", "dj"), ("ZE1", "e1"), ("ZGB", "gb")):   # = EA comments "ZDJ L|S", "ZE1 <code>", "ZGB ..."
             self.assertIn(f'StringFind(cmt, "{prefix}") == 0) return("{name}")', fam)
@@ -313,6 +313,60 @@ class Mql5StaticTest(unittest.TestCase):
         oj = self._body("string ZGB_ORiskJson(const bool reset_peaks)")
         for bad in ("POSITION_PRICE", "POSITION_TICKET", "POSITION_TIME", "TimeToString"):   # aggregates only
             self.assertNotIn(bad, oj)
+
+    # ------------------------------------------------------------ bridge 3.0: daily profit giveback (record only)
+    def test_bridge_30_dpp(self):
+        self.assertRegex(self.mqh, r'#define ZGB_VERSION "(?:3\.\d+|[4-9]\.\d+)"')
+        self.assertIn("#define ZGB_HAS_DPP", self.mqh)
+        self.assertIn("ZGB_DppSample();", self._body("void ZGB_OnTimer(void)"))
+        self.assertIn("ZGB_DppInit();", self._body("bool ZGB_Init("))
+        self.assertIn("ZGB_DppSave();", self._body("void ZGB_Deinit(void)"))
+        agg = self._body("bool ZGB_BuildAggReport(const string reason, const long round_sec)")
+        self.assertIn("ZGB_DppJson()", agg)
+        self.assertIn('\\"orisk\\":%s,\\"dpp\\":%s', agg)
+        # published block: % and counts only, no price / ticket / time / money / method code
+        blk = self._body("string ZGB_DppBlock(") + self._body("string ZGB_DppJson(void)")
+        for bad in ("POSITION_PRICE", "DEAL_PRICE", "POSITION_TICKET", "DEAL_TICKET", "TimeToString", ".pid", ".code",
+                    "g_dppPeakT", "g_dppLastT", "AccountInfoInteger(ACCOUNT_LOGIN)"):
+            self.assertNotIn(bad, blk)
+        for key in ("day", "complete", "start_src", "gap_min", "tz_h", "peak_pct", "give_pct", "retained", "flip",
+                    "dep_pct", "n_ops", "give_by", "give_old_pct", "give_new_pct", "n_open_peak", "n_new_after_peak"):
+            self.assertIn(f'\\"{key}\\"', blk)
+        self.assertIn('"end_pct" : "cur_pct"', blk)
+        self.assertIn("(pk >= 0.5 && en < 0)", blk)                              # flip definition
+        self.assertIn("ZGB_DPP_GAPMAX", blk)                                     # complete=0 when the gap is too long
+        self.assertIn('{"zumi","dj","e1","gb","twp","other"}', self.mqh.replace(" ", ""))
+        # deposits / withdrawals: balance, credit, bonus and correction deals are removed from the equity
+        isop = self._body("bool ZGB_DppIsOp(")
+        for t in ("DEAL_TYPE_BALANCE", "DEAL_TYPE_CREDIT", "DEAL_TYPE_BONUS", "DEAL_TYPE_CORRECTION"):
+            self.assertIn(t, isop)
+        self.assertIn("eq - (g_dppOps - g_dppOps0)", self._body("void ZGB_DppSample(void)"))
+        # atomic state save: .tmp -> verify -> main copied to .bak -> move, FNV-1a checksum line
+        sv = self._body("bool ZGB_DppSave(void)")
+        i_tmp, i_chk, i_bak, i_mv = (sv.index('ZGB_DppFile("tmp")'), sv.index("ZGB_DppParse("), sv.index("FileCopy("),
+                                     sv.index("FileMove("))
+        self.assertLess(i_tmp, i_chk)
+        self.assertLess(i_chk, i_bak)
+        self.assertLess(i_bak, i_mv)
+        self.assertIn("FILE_REWRITE", sv)
+        self.assertIn('"CRC,%u', sv)
+        fnv = self._body("uint ZGB_DppFnv(")
+        self.assertIn("2166136261", fnv)
+        self.assertIn("ZGB_DPP_FNVP", fnv)
+        self.assertIn("const uint ZGB_DPP_FNVP = 16777619;", self.mqh)
+        self.assertIn('c[0] != "CRC"', self._body("bool ZGB_DppParse("))
+        # restart: gap minutes counted while the EA was off, old days closed as incomplete with the end unknown
+        ini = self._body("void ZGB_DppInit(void)")
+        self.assertIn("ZGB_DppMarketMin(", ini)
+        self.assertIn("ZGB_DppCloseDay(false)", ini)
+        self.assertIn('ZGB_DppFile("bak")', ini)
+        # local files only (never published): DPP_<hash>.txt state and DPP_DAYS_<hash>.csv
+        self.assertIn('"DPP_" + g_zgbAcct', self.mqh)
+        self.assertIn('"DPP_DAYS_" + g_zgbAcct + ".csv"', self.mqh)
+        # record only: the giveback code never trades or touches control
+        dpp = self.mqh[self.mqh.index("#define ZGB_DPP_NF"):self.mqh.index("string ZGB_EquityJson(")]
+        for bad in ("OrderSend", "PositionClose", "CTrade", "OrderModify", "g_zgbCtl"):
+            self.assertNotIn(bad, dpp)
 
     # ------------------------------------------------------------ bridge 2.8: vault (ZV2)
     def kat_block(self) -> dict:
@@ -379,7 +433,7 @@ class Mql5StaticTest(unittest.TestCase):
         self.assertIsNone(decode("ab*c"))
 
     def test_vault_bridge_28(self):
-        self.assertRegex(self.mqh, r'#define ZGB_VERSION "2\.(?:[8-9]|\d\d)"')
+        self.assertRegex(self.mqh, r'#define ZGB_VERSION "(?:2\.(?:[8-9]|\d\d)|[3-9]\.\d+)"')
         self.assertIn("#define ZGB_HAS_VAULT", self.mqh)
         self.assertNotIn("InpGhVaultKey", self.mqh)                         # the key is a file, never an input
         self.assertIn('#define ZGB_VAULT_KEY_FILE   "zumi_vault.key"', self.mqh)

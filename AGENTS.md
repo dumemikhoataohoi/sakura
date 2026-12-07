@@ -49,7 +49,9 @@ hand (e.g. the calendar) with `vault.py dec --yes-plaintext <file>`, edit, then 
       coordinator as a risk tool (news, streak, drawdown ladder), not as a win-rate lever.
    2. Check `python scripts/control.py effective` (what the file asks) and `python scripts/ctl_ack.py` (what each EA
       reports it applies, bridge 2.9 `ctl`, and the open risk of every engine, `orisk`: DJ and E1 are outside the shared
-      cap, warn above 2 % for DJ+E1) and `control/CHANGELOG.md`.
+      cap, warn above 2 % for DJ+E1) and `control/CHANGELOG.md`. Read `python scripts/day_pp.py` (bridge 3.0 `dpp`,
+      record only: daily equity peak, end, profit given back by engine and by positions open at / opened after the
+      peak; incomplete days are listed, never filled in). Context for the user, not a control input yet.
    3. Decide. Apply with `python scripts/coordinator_report.py --apply`, or edit `control/control.json` (bump `seq`,
       codes `M###` only, reason codes from `control/reason_codes.md`, no prices in `notes_vi`) and run
       `python scripts/control.py normalize`. Commit `control/` and `reports/coord/` (vault on: generic message

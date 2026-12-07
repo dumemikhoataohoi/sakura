@@ -38,6 +38,18 @@
 //|  any time the same way (EA shadow cells "SESS:REASON"). Extra    |
 //|  dimension only: ZGB_PhaseKey and the control codes are         |
 //|  unchanged. Reporting only, no new inputs.                       |
+//|  3.0: daily profit giveback monitor, RECORD ONLY (no order, no  |
+//|  control change). Once a minute: equity adjusted for balance /  |
+//|  credit / bonus / correction deals since the day start, its     |
+//|  peak, per-position value (realized today + floating) snapshot  |
+//|  at each new peak, by family (zumi/dj/e1/gb/twp/other). Day =    |
+//|  trade-server day. State MQL5\Files\DPP_<acct hash>.txt (atomic  |
+//|  .tmp -> verify -> .bak -> move, FNV-1a checksum) survives       |
+//|  restarts; market minutes missed count in gap_min (> 5 or a late |
+//|  start = complete 0; an old day closes with the end unknown).    |
+//|  Report block "dpp" {prev,cur}: % of day-start equity + counts   |
+//|  only. Local detail DPP_DAYS_<hash>.csv (never published).       |
+//|  No new inputs.                                                  |
 //|  2.9: aggregate reports carry "ctl" (control seq the EA applied,|
 //|  active flags, effective global risk_mult, open_risk_pct, side, |
 //|  hours to expiry) and "orisk" (open risk % of balance now by     |
@@ -107,7 +119,7 @@
 #ifndef ZUMI_GITHUB_BRIDGE_MQH
 #define ZUMI_GITHUB_BRIDGE_MQH
 
-#define ZGB_VERSION "2.9"
+#define ZGB_VERSION "3.0"
 #define ZGB_HAS_VAULT                  // 2.8: ZV2 decryption of <path>.zv (ZGB_VaultDecrypt; sakura scripts/vault.py)
 #define ZGB_VAULT_SUFFIX ".zv"
 #define ZGB_VAULT_KEY_FILE   "zumi_vault.key"   // 2.8: key file in MQL5\Files (first line, 64 hex = repo secret ZUMI_KEY)
@@ -122,6 +134,7 @@
 #define ZGB_SIDE_SELL  (-1)
 #define ZGB_SIDE_AUTO  2
 #define ZGB_HAS_BYSIDE                 // 2.7: aggregate blocks carry by_side {"buy","sell"} (sakura agg.AGG_SIDES, coordinator R09)
+#define ZGB_HAS_DPP                    // 3.0: daily profit giveback monitor (record only), report block "dpp"
 #define ZGB_HAS_SESSION                // 2.7: by_session aggregate + ZGB_SessionOf(t_utc) (sakura agg.SESSION_BANDS_UTC)
 #define ZGB_SESS_ASIA_H 0              // 2.7: session = band of the UTC hour: ASIA [0,8), LON [8,12), NY [12,20), OFF [20,24);
 #define ZGB_SESS_LON_H  8              //      every band starts on a 4-hour grid bucket, so by_session never reveals more than the
@@ -1146,6 +1159,7 @@ bool ZGB_Init(void)
      }
    g_zgbNetOk = true;
    g_zgbAcct = ZGB_AccountHash();
+   ZGB_DppInit();     // 3.0: restore the daily giveback state (MQL5\\Files\\DPP_<account hash>.txt)
    ZGB_LoadToken();
    ZGB_VaultInit();   // 2.8: key file ZGB_VAULT_KEY_FILE (missing = plaintext only, unless the latch is set)
    if(!(g_zgbLatchLat && !g_zgbVaultOk)) ZGB_ReadFile(ZGB_CACHE_FILE, g_zgbLatest);   // latch without key: no data
@@ -2072,6 +2086,379 @@ string ZGB_CtlAckJson(void)
                        ZGB_Num(exp_h, 1)));
   }
 
+// 3.0: DAILY PROFIT GIVEBACK MONITOR (record only: it never opens, closes or modifies anything).
+// Day = trade-server day. Adjusted equity = equity minus balance / credit / bonus / correction operations made since the
+// day-start sample (so deposits and withdrawals are not counted as profit or loss). Sampled once a minute (ZGB_OnTimer).
+// Per position (POSITION_IDENTIFIER / DEAL_POSITION_ID): value = realized P/L of its deals today + floating P/L now.
+// At each new day peak the value of every tracked position is snapshotted; at day end the giveback (peak - end) is split by
+// engine family and by "open at the peak" vs "opened after the peak". Published block "dpp" = % of day-start equity and counts only.
+// Missing data is flagged, never filled: start_src "late" (no sample near the day start), gap_min (M1 bars with market data
+// while the EA was not sampling), complete 0 when gap_min > 5 or the start is late or the end is unknown.
+// State: MQL5\Files\DPP_<account hash>.txt (+ .tmp / .bak), atomic save (write .tmp, re-read + FNV-1a check, main -> .bak,
+// .tmp -> main) and restored after a restart. Local research detail (never published): MQL5\Files\DPP_DAYS_<account hash>.csv.
+#define ZGB_DPP_NF 6
+#define ZGB_DPP_GAPMAX 5
+const string ZGB_DPP_FAM[ZGB_DPP_NF] = {"zumi", "dj", "e1", "gb", "twp", "other"};
+struct ZgbDppPos
+  {
+   long     pid;
+   int      fam;
+   string   code;       // method code (comment first word): local CSV only
+   int      side;       // 1 buy, -1 sell
+   double   vnow;       // realized today + floating at the last sample
+   double   vpk;        // value at the day peak (0 if it did not exist yet)
+   bool     atpk;       // existed (open or with deals today) at the peak
+   bool     openpk;     // open at the peak
+   bool     newpk;      // first seen after the peak
+   bool     open;       // open at the last sample
+  };
+ZgbDppPos g_dppP[];
+int      g_dppDay      = 0;       // yyyymmdd (server)
+double   g_dppE0       = 0.0;     // equity at the day-start sample
+double   g_dppOps0     = 0.0;     // balance operations of the day already counted at the day-start sample
+double   g_dppOps      = 0.0;     // balance operations of the day at the last sample
+int      g_dppNOps     = 0;
+double   g_dppPeak     = 0.0;     // adjusted
+datetime g_dppPeakT    = 0;       // local only (never published)
+double   g_dppLast     = 0.0;     // adjusted, last sample
+datetime g_dppLastT    = 0;       // server time of the last sample
+int      g_dppGap      = 0;
+bool     g_dppLate     = false;
+string   g_dppPrev     = "null";  // published JSON of the last closed day
+datetime g_dppNext     = 0;
+datetime g_dppSaveT    = 0;
+long     g_dppGen      = 0;
+bool     g_dppReady    = false;
+const uint ZGB_DPP_FNVP = 16777619;
+uint ZGB_DppFnv(const string s)   // FNV-1a 32 (state text is ASCII; a char > 255 adds its high byte)
+  {
+   uint h = (uint)2166136261;
+   int n = StringLen(s);
+   for(int i = 0; i < n; i++)
+     {
+      ushort c = StringGetCharacter(s, i);
+      h ^= (uint)(c & 0xFF); h = h * ZGB_DPP_FNVP;
+      if(c > 255) { h ^= (uint)(c >> 8); h = h * ZGB_DPP_FNVP; }
+     }
+   return(h);
+  }
+string ZGB_DppFile(const string ext) { return("DPP_" + g_zgbAcct + "." + ext); }
+int ZGB_DppFam(const string cmt)
+  {
+   if(StringFind(cmt, "TWP") == 0) return(4);
+   string f = ZGB_ORFam(cmt);
+   if(f == "zumi") return(0);
+   if(f == "dj") return(1);
+   if(f == "e1") return(2);
+   if(f == "gb") return(3);
+   return(5);
+  }
+string ZGB_DppCode(const string cmt)
+  {
+   string w[]; if(StringSplit(cmt, ' ', w) < 1) return("-");
+   string c = w[0]; StringReplace(c, ",", ";"); return(c == "" ? "-" : c);
+  }
+int ZGB_DppDayKey(const datetime srv) { MqlDateTime t; TimeToStruct(srv, t); return(t.year * 10000 + t.mon * 100 + t.day); }
+datetime ZGB_DppDay0(const datetime srv) { MqlDateTime t; TimeToStruct(srv, t); t.hour = 0; t.min = 0; t.sec = 0; return(StructToTime(t)); }
+string ZGB_DppIso(const int k) { return(StringFormat("%04d-%02d-%02d", k / 10000, (k / 100) % 100, k % 100)); }
+int ZGB_DppTz(void) { return((int)MathRound((double)(TimeTradeServer() - TimeGMT()) / 3600.0)); }
+int ZGB_DppMarketMin(const datetime from_srv, const datetime to_srv)   // M1 bars with market data strictly inside (from, to)
+  {
+   if(to_srv - from_srv <= 120) return(0);
+   datetime tt[];
+   int n = CopyTime(_Symbol, PERIOD_M1, from_srv + 60, to_srv - 60, tt);
+   if(n < 0) return((int)((to_srv - from_srv) / 60) - 1);   // history not available: count the whole gap (flag, never hide)
+   return(n);
+  }
+int ZGB_DppFind(const long pid)
+  {
+   for(int i = ArraySize(g_dppP) - 1; i >= 0; i--) if(g_dppP[i].pid == pid) return(i);
+   return(-1);
+  }
+int ZGB_DppAdd(const long pid, const int fam, const string code, const int side)
+  {
+   int i = ArraySize(g_dppP); ArrayResize(g_dppP, i + 1, 64);
+   g_dppP[i].pid = pid; g_dppP[i].fam = fam; g_dppP[i].code = code; g_dppP[i].side = side;
+   g_dppP[i].vnow = 0; g_dppP[i].vpk = 0; g_dppP[i].atpk = false; g_dppP[i].openpk = false;
+   g_dppP[i].newpk = (g_dppPeakT > 0); g_dppP[i].open = false;
+   return(i);
+  }
+bool ZGB_DppIsOp(const long typ)
+  {
+   return(typ == DEAL_TYPE_BALANCE || typ == DEAL_TYPE_CREDIT || typ == DEAL_TYPE_BONUS || typ == DEAL_TYPE_CORRECTION);
+  }
+// Recompute position values (realized today + floating) and today's balance operations. Returns false if history is unavailable.
+bool ZGB_DppMeasure(const datetime day0)
+  {
+   if(!HistorySelect(day0, TimeTradeServer() + 60)) return(false);
+   for(int i = 0; i < ArraySize(g_dppP); i++) { g_dppP[i].vnow = 0; g_dppP[i].open = false; }
+   g_dppOps = 0; g_dppNOps = 0;
+   long unk[]; int nu = 0;
+   int nd = HistoryDealsTotal();
+   for(int d = 0; d < nd; d++)
+     {
+      ulong tk = HistoryDealGetTicket(d);
+      if(tk == 0) continue;
+      long typ = HistoryDealGetInteger(tk, DEAL_TYPE);
+      double net = ZGB_DealNet(tk);
+      if(ZGB_DppIsOp(typ)) { g_dppOps += net; g_dppNOps++; continue; }
+      long pid = HistoryDealGetInteger(tk, DEAL_POSITION_ID);
+      if(pid <= 0) continue;   // other account charges: stay in the residual ("other")
+      int k = ZGB_DppFind(pid);
+      if(k < 0)
+        {
+         long ent = HistoryDealGetInteger(tk, DEAL_ENTRY);
+         string cmt = HistoryDealGetString(tk, DEAL_COMMENT);
+         int sd = (HistoryDealGetInteger(tk, DEAL_TYPE) == DEAL_TYPE_BUY) ? 1 : -1;
+         if(ent == DEAL_ENTRY_IN) k = ZGB_DppAdd(pid, ZGB_DppFam(cmt), ZGB_DppCode(cmt), sd);
+         else { k = ZGB_DppAdd(pid, 5, "?", -sd); ArrayResize(unk, nu + 1); unk[nu++] = pid; }
+        }
+      g_dppP[k].vnow += net;
+     }
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong tk = PositionGetTicket(i);
+      if(tk == 0 || !PositionSelectByTicket(tk)) continue;
+      long pid = PositionGetInteger(POSITION_IDENTIFIER);
+      int k = ZGB_DppFind(pid);
+      if(k < 0)
+        {
+         string cmt = PositionGetString(POSITION_COMMENT);
+         k = ZGB_DppAdd(pid, ZGB_DppFam(cmt), ZGB_DppCode(cmt), (PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY) ? 1 : -1);
+        }
+      else if(g_dppP[k].code == "?")
+        {
+         string cmt = PositionGetString(POSITION_COMMENT);
+         g_dppP[k].fam = ZGB_DppFam(cmt); g_dppP[k].code = ZGB_DppCode(cmt);
+        }
+      g_dppP[k].vnow += PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
+      g_dppP[k].open = true;
+     }
+   for(int u = 0; u < nu; u++)   // positions opened before today and closed today: family from their entry deal
+     {
+      int k = ZGB_DppFind(unk[u]);
+      if(k < 0 || g_dppP[k].code != "?") continue;
+      if(!HistorySelectByPosition(unk[u])) continue;
+      for(int d = 0; d < HistoryDealsTotal(); d++)
+        {
+         ulong tk = HistoryDealGetTicket(d);
+         if(tk != 0 && HistoryDealGetInteger(tk, DEAL_ENTRY) == DEAL_ENTRY_IN)
+           { string cmt = HistoryDealGetString(tk, DEAL_COMMENT); g_dppP[k].fam = ZGB_DppFam(cmt); g_dppP[k].code = ZGB_DppCode(cmt); break; }
+        }
+     }
+   return(true);
+  }
+string ZGB_DppBlock(const bool closed, const bool end_known)
+  {
+   double e0 = g_dppE0;
+   if(e0 <= 0) return("null");
+   double pk = (g_dppPeak - e0) / e0 * 100.0, en = (g_dppLast - e0) / e0 * 100.0;
+   double gb[ZGB_DPP_NF]; int nop[ZGB_DPP_NF]; ArrayInitialize(gb, 0.0); ArrayInitialize(nop, 0);
+   double gold = 0, gnew = 0, gsum = 0; int nnew = 0;
+   for(int i = 0; i < ArraySize(g_dppP); i++)
+     {
+      double g = (g_dppP[i].atpk ? g_dppP[i].vpk : 0.0) - g_dppP[i].vnow;
+      gb[g_dppP[i].fam] += g; gsum += g;
+      if(g_dppP[i].atpk) gold += g; else { gnew += g; nnew++; }
+      if(g_dppP[i].openpk) nop[g_dppP[i].fam]++;
+     }
+   double give = g_dppPeak - g_dppLast;
+   gb[5] += give - gsum;   // residual (account charges, rounding) -> "other"
+   string by = "{", np = "{";
+   for(int f = 0; f < ZGB_DPP_NF; f++)
+     {
+      by += StringFormat("%s\"%s\":%s", f > 0 ? "," : "", ZGB_DPP_FAM[f], end_known ? ZGB_Num(gb[f] / e0 * 100.0, 3) : "null");
+      np += StringFormat("%s\"%s\":%d", f > 0 ? "," : "", ZGB_DPP_FAM[f], nop[f]);
+     }
+   by += "}"; np += "}";
+   bool complete = end_known && !g_dppLate && g_dppGap <= ZGB_DPP_GAPMAX;
+   double pprof = g_dppPeak - e0, eprof = g_dppLast - e0;
+   string ret = (end_known && pprof > 0) ? ZGB_Num(eprof / pprof, 3) : "null";
+   string flip = end_known ? ((pk >= 0.5 && en < 0) ? "1" : "0") : "null";
+   return(StringFormat("{\"day\":\"%s\",\"complete\":%d,\"start_src\":\"%s\",\"gap_min\":%d,\"tz_h\":%d,\"peak_pct\":%s,\"%s\":%s,"
+                       "\"give_pct\":%s,\"retained\":%s,\"flip\":%s,\"dep_pct\":%s,\"n_ops\":%d,\"give_by\":%s,"
+                       "\"give_old_pct\":%s,\"give_new_pct\":%s,\"n_open_peak\":%s,\"n_new_after_peak\":%d}",
+                       ZGB_DppIso(g_dppDay), complete ? 1 : 0, g_dppLate ? "late" : "full", g_dppGap, ZGB_DppTz(), ZGB_Num(pk, 3),
+                       closed ? "end_pct" : "cur_pct", end_known ? ZGB_Num(en, 3) : "null",
+                       end_known ? ZGB_Num(give / e0 * 100.0, 3) : "null", ret, flip,
+                       ZGB_Num((g_dppOps - g_dppOps0) / e0 * 100.0, 3), g_dppNOps, by,
+                       end_known ? ZGB_Num(gold / e0 * 100.0, 3) : "null", end_known ? ZGB_Num(gnew / e0 * 100.0, 3) : "null", np, nnew));
+  }
+void ZGB_DppCsv(const bool end_known)   // local research file (account hash in the name, never published)
+  {
+   string fn = "DPP_DAYS_" + g_zgbAcct + ".csv";
+   bool nw = !FileIsExist(fn);
+   int h = FileOpen(fn, FILE_READ | FILE_WRITE | FILE_TXT | FILE_ANSI);
+   if(h == INVALID_HANDLE) { PrintFormat("ZumiGitHubBridge dpp: khong ghi duoc %s (loi %d)", fn, GetLastError()); return; }
+   FileSeek(h, 0, SEEK_END);
+   if(nw) FileWriteString(h, "kind,day,tz_h,start_equity,peak_time_srv,peak_adj,end_adj,giveback,complete,gap_min,start_src,ops,pid,family,code,side,value_at_peak,value_end,open_at_peak\r\n");
+   string pkt = (g_dppPeakT > 0) ? TimeToString(g_dppPeakT, TIME_DATE | TIME_MINUTES) : "";
+   bool complete = end_known && !g_dppLate && g_dppGap <= ZGB_DPP_GAPMAX;
+   FileWriteString(h, StringFormat("D,%s,%d,%.2f,%s,%.2f,%s,%s,%d,%d,%s,%.2f,,,,,,,\r\n", ZGB_DppIso(g_dppDay), ZGB_DppTz(), g_dppE0, pkt,
+                                   g_dppPeak, end_known ? DoubleToString(g_dppLast, 2) : "", end_known ? DoubleToString(g_dppPeak - g_dppLast, 2) : "",
+                                   complete ? 1 : 0, g_dppGap, g_dppLate ? "late" : "full", g_dppOps - g_dppOps0));
+   for(int i = 0; i < ArraySize(g_dppP); i++)
+      FileWriteString(h, StringFormat("P,%s,,,,,,,,,,,%I64d,%s,%s,%d,%.2f,%s,%d\r\n", ZGB_DppIso(g_dppDay), g_dppP[i].pid,
+                                      ZGB_DPP_FAM[g_dppP[i].fam], g_dppP[i].code, g_dppP[i].side, g_dppP[i].atpk ? g_dppP[i].vpk : 0.0,
+                                      end_known ? DoubleToString(g_dppP[i].vnow, 2) : "", g_dppP[i].openpk ? 1 : 0));
+   FileFlush(h); FileClose(h);
+  }
+void ZGB_DppStartDay(const datetime srv, const double eq, const bool late)
+  {
+   ArrayResize(g_dppP, 0);
+   g_dppDay = ZGB_DppDayKey(srv); g_dppE0 = eq; g_dppPeak = eq; g_dppLast = eq; g_dppPeakT = 0; g_dppLastT = srv;
+   g_dppGap = 0; g_dppLate = late; g_dppOps = 0; g_dppOps0 = 0; g_dppNOps = 0;
+   if(ZGB_DppMeasure(ZGB_DppDay0(srv))) g_dppOps0 = g_dppOps;   // operations made before the first sample are already in eq
+   for(int i = 0; i < ArraySize(g_dppP); i++) { g_dppP[i].vpk = g_dppP[i].vnow; g_dppP[i].atpk = true; g_dppP[i].openpk = g_dppP[i].open; g_dppP[i].newpk = false; }
+   g_dppPeakT = srv;
+  }
+void ZGB_DppCloseDay(const bool end_known)
+  {
+   g_dppPrev = ZGB_DppBlock(true, end_known);
+   ZGB_DppCsv(end_known);
+  }
+// ---- persistence
+string ZGB_DppPosLine(const ZgbDppPos &p)
+  {
+   return(StringFormat("P,%I64d,%d,%s,%d,%.2f,%.2f,%d,%d,%d,%d", p.pid, p.fam, p.code, p.side, p.vnow, p.vpk,
+                       p.atpk ? 1 : 0, p.openpk ? 1 : 0, p.newpk ? 1 : 0, p.open ? 1 : 0));
+  }
+bool ZGB_DppParse(const string fn, const bool apply)   // whole file valid or nothing is used
+  {
+   if(!FileIsExist(fn)) return(false);
+   int h = FileOpen(fn, FILE_READ | FILE_TXT | FILE_ANSI | FILE_SHARE_READ);
+   if(h == INVALID_HANDLE) return(false);
+   string L[]; int n = 0;
+   while(!FileIsEnding(h) && n < 5000) { string s = FileReadString(h); if(s == "") continue; ArrayResize(L, n + 1, 64); L[n++] = s; }
+   FileClose(h);
+   if(n < 4) return(false);
+   string body = L[0]; for(int i = 1; i < n - 1; i++) body += "\n" + L[i];
+   string c[];
+   if(StringSplit(L[n - 1], ',', c) != 2 || c[0] != "CRC" || c[1] != StringFormat("%u", ZGB_DppFnv(body))) return(false);
+   string hd[];
+   if(StringSplit(L[0], ',', hd) != 5 || hd[0] != "DPPSTATE" || hd[1] != "1" || hd[2] != g_zgbAcct) return(false);
+   int np = (int)StringToInteger(hd[4]);
+   if(np < 0 || n != 3 + np + 1) return(false);
+   string d[];
+   if(StringSplit(L[1], ',', d) != 14 || d[0] != "D") return(false);
+   if(StringFind(L[2], "J,") != 0) return(false);
+   ZgbDppPos tmp[]; ArrayResize(tmp, np);
+   for(int i = 0; i < np; i++)
+     {
+      string f[];
+      if(StringSplit(L[3 + i], ',', f) != 11 || f[0] != "P") return(false);
+      tmp[i].pid = StringToInteger(f[1]); tmp[i].fam = (int)StringToInteger(f[2]); tmp[i].code = f[3]; tmp[i].side = (int)StringToInteger(f[4]);
+      tmp[i].vnow = StringToDouble(f[5]); tmp[i].vpk = StringToDouble(f[6]); tmp[i].atpk = (f[7] == "1"); tmp[i].openpk = (f[8] == "1");
+      tmp[i].newpk = (f[9] == "1"); tmp[i].open = (f[10] == "1");
+      if(tmp[i].fam < 0 || tmp[i].fam >= ZGB_DPP_NF) return(false);
+     }
+   datetime lt = (datetime)StringToInteger(d[9]);
+   if(lt <= 0 || lt > TimeTradeServer() + 300) return(false);
+   if(!apply) return(true);
+   g_dppGen = StringToInteger(hd[3]);
+   g_dppDay = (int)StringToInteger(d[1]); g_dppE0 = StringToDouble(d[2]); g_dppOps0 = StringToDouble(d[3]); g_dppOps = StringToDouble(d[4]);
+   g_dppNOps = (int)StringToInteger(d[5]); g_dppPeak = StringToDouble(d[6]); g_dppPeakT = (datetime)StringToInteger(d[7]);
+   g_dppLast = StringToDouble(d[8]); g_dppLastT = lt; g_dppGap = (int)StringToInteger(d[10]); g_dppLate = (d[11] == "1");
+   g_dppPrev = StringSubstr(L[2], 2);
+   ArrayResize(g_dppP, np); for(int i = 0; i < np; i++) g_dppP[i] = tmp[i];
+   return(g_dppE0 > 0);
+  }
+bool ZGB_DppSave(void)   // atomic: .tmp -> re-read + checksum -> main copied to .bak -> .tmp moved over main
+  {
+   if(!g_dppReady || g_dppE0 <= 0) return(false);
+   string fm = ZGB_DppFile("txt"), ft = ZGB_DppFile("tmp"), fb = ZGB_DppFile("bak");
+   g_dppGen++;
+   int np = ArraySize(g_dppP);
+   string L[]; ArrayResize(L, 3 + np);
+   L[0] = StringFormat("DPPSTATE,1,%s,%I64d,%d", g_zgbAcct, g_dppGen, np);
+   L[1] = StringFormat("D,%d,%.2f,%.2f,%.2f,%d,%.2f,%I64d,%.2f,%I64d,%d,%d,%I64d,%d", g_dppDay, g_dppE0, g_dppOps0, g_dppOps, g_dppNOps,
+                       g_dppPeak, (long)g_dppPeakT, g_dppLast, (long)g_dppLastT, g_dppGap, g_dppLate ? 1 : 0, (long)TimeTradeServer(), 1);
+   L[2] = "J," + g_dppPrev;
+   for(int i = 0; i < np; i++) L[3 + i] = ZGB_DppPosLine(g_dppP[i]);
+   string body = L[0]; for(int j = 1; j < ArraySize(L); j++) body += "\n" + L[j];
+   int h = FileOpen(ft, FILE_WRITE | FILE_TXT | FILE_ANSI);
+   if(h == INVALID_HANDLE) { PrintFormat("ZumiGitHubBridge dpp: khong ghi duoc %s (loi %d) - giu file cu", ft, GetLastError()); return(false); }
+   for(int j = 0; j < ArraySize(L); j++) FileWriteString(h, L[j] + "\r\n");
+   FileWriteString(h, StringFormat("CRC,%u\r\n", ZGB_DppFnv(body)));
+   FileFlush(h); FileClose(h);
+   if(!ZGB_DppParse(ft, false)) { PrintFormat("ZumiGitHubBridge dpp: file tam %s doc lai khong dat - giu file cu", ft); return(false); }
+   if(FileIsExist(fm) && !FileCopy(fm, 0, fb, FILE_REWRITE)) PrintFormat("ZumiGitHubBridge dpp: khong chep duoc %s -> %s (loi %d)", fm, fb, GetLastError());
+   if(!FileMove(ft, 0, fm, FILE_REWRITE)) { PrintFormat("ZumiGitHubBridge dpp: khong thay duoc %s (loi %d)", fm, GetLastError()); return(false); }
+   g_dppSaveT = TimeTradeServer();
+   return(true);
+  }
+void ZGB_DppInit(void)
+  {
+   g_dppReady = false; ArrayResize(g_dppP, 0); g_dppPrev = "null"; g_dppNext = 0;
+   datetime srv = TimeTradeServer();
+   bool ok = ZGB_DppParse(ZGB_DppFile("txt"), true);
+   if(!ok && ZGB_DppParse(ZGB_DppFile("tmp"), true)) ok = true;   // power cut between the .tmp check and the move
+   if(!ok && ZGB_DppParse(ZGB_DppFile("bak"), true)) { ok = true; Print("ZumiGitHubBridge dpp: CANH BAO file trang thai hong -> dung ban du phong (.bak)"); }
+   g_dppReady = true;
+   double eq = AccountInfoDouble(ACCOUNT_EQUITY);
+   if(ok && g_dppDay == ZGB_DppDayKey(srv))
+     {
+      g_dppGap += ZGB_DppMarketMin(g_dppLastT, srv);
+      PrintFormat("ZumiGitHubBridge dpp: khoi phuc ngay %s, %d vi the, thieu du lieu %d phut", ZGB_DppIso(g_dppDay), ArraySize(g_dppP), g_dppGap);
+      return;
+     }
+   if(ok)   // saved day is older: its end is unknown (EA off at the day end) -> closed as incomplete, nothing invented
+     {
+      g_dppGap += ZGB_DppMarketMin(g_dppLastT, ZGB_DppDay0(srv));
+      ZGB_DppCloseDay(false);
+      PrintFormat("ZumiGitHubBridge dpp: ngay %s dong khi EA tat -> ghi KHONG DAY DU (khong biet equity cuoi ngay)", ZGB_DppIso(g_dppDay));
+     }
+   else if(FileIsExist(ZGB_DppFile("txt")) || FileIsExist(ZGB_DppFile("bak")))
+      Print("ZumiGitHubBridge dpp: CANH BAO file trang thai hong ca ban chinh va du phong -> bat dau moi, ngay nay ghi KHONG DAY DU");
+   if(eq <= 0) { g_dppE0 = 0; ArrayResize(g_dppP, 0); return; }   // no account data yet: the first sample starts the day
+   bool late = (ZGB_DppMarketMin(ZGB_DppDay0(srv), srv) > ZGB_DPP_GAPMAX);
+   ZGB_DppStartDay(srv, eq, late);
+   ZGB_DppSave();
+  }
+void ZGB_DppSample(void)   // from ZGB_OnTimer, at most once a minute; record only
+  {
+   if(!g_dppReady) return;
+   datetime now = TimeGMT();
+   if(now < g_dppNext) return;
+   g_dppNext = now + 60;
+   datetime srv = TimeTradeServer();
+   double eq = AccountInfoDouble(ACCOUNT_EQUITY);
+   if(eq <= 0) { g_dppGap++; return; }   // no account data: counted as missing
+   if(g_dppE0 <= 0)   // no valid start yet (terminal not connected at init)
+     {
+      ZGB_DppStartDay(srv, eq, ZGB_DppMarketMin(ZGB_DppDay0(srv), srv) > ZGB_DPP_GAPMAX);
+      ZGB_DppSave();
+      return;
+     }
+   int key = ZGB_DppDayKey(srv);
+   if(key != g_dppDay)   // rollover: the last sample of the old day is its end
+     {
+      int g_end = ZGB_DppMarketMin(g_dppLastT, ZGB_DppDay0(srv));   // market minutes after the last sample of the old day
+      g_dppGap += g_end;
+      ZGB_DppCloseDay(true);
+      bool late = (ZGB_DppMarketMin(ZGB_DppDay0(srv), srv) > ZGB_DPP_GAPMAX);
+      ZGB_DppStartDay(srv, eq, late);
+      ZGB_DppSave();
+      return;
+     }
+   g_dppGap += ZGB_DppMarketMin(g_dppLastT, srv);
+   if(!ZGB_DppMeasure(ZGB_DppDay0(srv))) { g_dppGap++; return; }   // history unavailable: counted as missing
+   double adj = eq - (g_dppOps - g_dppOps0);
+   g_dppLast = adj; g_dppLastT = srv;
+   bool save = (srv - g_dppSaveT >= 300);
+   if(adj > g_dppPeak)
+     {
+      g_dppPeak = adj; g_dppPeakT = srv; save = true;
+      for(int i = 0; i < ArraySize(g_dppP); i++) { g_dppP[i].vpk = g_dppP[i].vnow; g_dppP[i].atpk = true; g_dppP[i].openpk = g_dppP[i].open; g_dppP[i].newpk = false; }
+     }
+   if(save) ZGB_DppSave();
+  }
+string ZGB_DppJson(void)
+  {
+   if(!g_dppReady || g_dppE0 <= 0) return("null");
+   return("{\"prev\":" + g_dppPrev + ",\"cur\":" + ZGB_DppBlock(false, true) + "}");
+  }
+
 string ZGB_EquityJson(const bool with_margin = true)
   {
    MqlDateTime t;
@@ -2630,14 +3017,15 @@ bool ZGB_BuildAggReport(const string reason, const long round_sec)
                              ZGB_AggJson(ps, r30, false));
    string eqj = ZGB_EquityJson(false), flg = ZGB_FlagsJson();
    string ctj = ZGB_CtlAckJson(), orj = ZGB_ORiskJson(true);   // 2.9
+   string dpj = ZGB_DppJson();                                   // 3.0
    bool with_ctx = (StringLen(g_zgbCtx) > 0);
    string data = "", body = "";
    for(int pass = 0; pass < 3; pass++)   // a body over InpGhMaxPayloadBytes is rebuilt without mkt.ctx (2.4), then also without shadow (2.5)
      {
       data = StringFormat("{\"ea\":\"Zumi\",\"ver\":\"%s\",\"reason\":\"%s\",\"day\":\"%s\",\"phase\":\"%s\","
-                          "\"eq\":%s,\"ctl\":%s,\"orisk\":%s,\"mkt\":%s,\"periods\":%s,\"flags\":%s%s}",
+                          "\"eq\":%s,\"ctl\":%s,\"orisk\":%s,\"dpp\":%s,\"mkt\":%s,\"periods\":%s,\"flags\":%s%s}",
                           ZGB_VERSION, ZGB_Esc(reason), ZGB_IsoDate(now_srv), ZGB_Esc(g_zgbPhase),
-                          eqj, ctj, orj, mkt, pds, flg, shd);
+                          eqj, ctj, orj, dpj, mkt, pds, flg, shd);
       body = StringFormat("{\"event_type\":\"ea_report\",\"client_payload\":{\"v\":2,\"kind\":\"ea_agg\",\"acct\":\"%s\","
                           "\"rid\":\"%s\",\"part\":1,\"parts\":1,\"ts\":%I64d,\"data\":%s}}", g_zgbAcct, rid, ts, data);
       if(ZGB_Utf8Len(body) <= (int)MathMax(4000, InpGhMaxPayloadBytes)) break;
@@ -2877,6 +3265,7 @@ void ZGB_OnTimer(void)
   {
    if(!InpGhEnable || !g_zgbNetOk) return;
    ZGB_ORSample();   // 2.9: open-risk peaks between reports
+   ZGB_DppSample();  // 3.0: daily equity peak / giveback (record only)
    g_zgbInTimer = true;
    g_zgbBudget = 1;   // at most ONE blocking WebRequest per timer call
    datetime now = TimeGMT();
@@ -2931,6 +3320,7 @@ void ZGB_OnTimer(void)
 // Call from OnDeinit: no network here, pending trades/log lines go to the queue file.
 void ZGB_Deinit(void)
   {
+   if(InpGhEnable && g_zgbNetOk) ZGB_DppSave();   // 3.0: keep the daily giveback state across the restart
    if(!InpGhEnable || !g_zgbNetOk || StringLen(g_zgbToken) == 0) return;
    if(g_zgbDirty || ArraySize(g_zgbFlagJson) > 0 || (InpGhReportMode != 0 && ArraySize(g_zgbLogMsg) > 0))
       ZGB_BuildReport("deinit", (long)MathMax(1, InpGhReportEveryMin) * 60);
