@@ -2312,8 +2312,15 @@ void ZGB_DppStartDay(const datetime srv, const double eq, const bool late)
    for(int i = 0; i < ArraySize(g_dppP); i++) { g_dppP[i].vpk = g_dppP[i].vnow; g_dppP[i].atpk = true; g_dppP[i].openpk = g_dppP[i].open; g_dppP[i].newpk = false; }
    g_dppPeakT = srv;
   }
+bool ZGB_DppEmptyWeekend(void)   // Saturday / Sunday server day with no position, no operation and a flat equity
+  {
+   MqlDateTime t; TimeToStruct(ZGB_DppDay0(g_dppLastT), t);
+   return((t.day_of_week == 0 || t.day_of_week == 6) && ArraySize(g_dppP) == 0 && g_dppNOps == 0 &&
+          MathAbs(g_dppPeak - g_dppE0) < 0.005 && MathAbs(g_dppLast - g_dppE0) < 0.005);
+  }
 void ZGB_DppCloseDay(const bool end_known)
   {
+   if(ZGB_DppEmptyWeekend()) return;   // market closed: keep the last trading day as "prev", no CSV row
    g_dppPrev = ZGB_DppBlock(true, end_known);
    ZGB_DppCsv(end_known);
   }

@@ -360,6 +360,7 @@ class Mql5StaticTest(unittest.TestCase):
         self.assertIn("ZGB_DppMarketMin(", ini)
         self.assertIn("ZGB_DppCloseDay(false)", ini)
         self.assertIn('ZGB_DppFile("bak")', ini)
+        self.assertIn("if(ZGB_DppEmptyWeekend()) return;", self._body("void ZGB_DppCloseDay("))   # no empty weekend days
         # local files only (never published): DPP_<hash>.txt state and DPP_DAYS_<hash>.csv
         self.assertIn('"DPP_" + g_zgbAcct', self.mqh)
         self.assertIn('"DPP_DAYS_" + g_zgbAcct + ".csv"', self.mqh)
