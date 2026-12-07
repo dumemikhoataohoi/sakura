@@ -80,5 +80,40 @@ class CtlAckSummaryTest(unittest.TestCase):
         self.assertIn("WARN: differs from control.json", out)
 
 
+class Bridge31TwpTest(unittest.TestCase):
+    """Bridge 3.1: orisk.twp (real TWP* positions) and orisk.twp_shadow (TWP virtual positions, not in tot)."""
+
+    def test_validator_keeps_twp_keys(self):
+        root = make_root()
+        p = payload_29(orisk={"tot": 1.0, "zumi": 1.0, "dj": 0.0, "e1": 0.0, "gb": 0.0, "twp": 0.0, "twp_shadow": 0.25,
+                              "other": 0.0, "no_sl": 0, "max": 1.2, "max_dje1": 0.0})
+        p["data"]["ver"] = "3.1"
+        res = store_report.store(root, p, NOW)
+        self.assertEqual(res["stripped"], [])
+        d = json.loads(res["path"].read_text())["data"]
+        self.assertEqual(d["orisk"]["twp"], 0.0)
+        self.assertEqual(d["orisk"]["twp_shadow"], 0.25)
+
+    def test_summary_shows_shadow_and_joint(self):
+        now = dt.datetime(2026, 12, 7, 12, tzinfo=dt.timezone.utc)
+        t = int(now.timestamp())
+        rep = CtlAckSummaryTest.rep(None, t, {"seq": 24, "g_act": 1, "rm": 0.75, "cap": 1.5, "orp": 6.0},
+                                    {"tot": 1.773, "zumi": 1.773, "dj": 0.0, "e1": 0.0, "gb": 0.0, "twp": 0.0,
+                                     "twp_shadow": 0.25, "other": 0.0, "no_sl": 0, "max": 1.8, "max_dje1": 0.0}, ver="3.1")
+        out = "\n".join(ctl_ack.summarize([rep], {"seq": 24, "rm": 0.75, "orp": 6.0}, 2.0, now))
+        self.assertIn("gb 0.0 twp 0.0 other 0.0", out)
+        self.assertIn("TWP shadow (virtual) open risk %: 0.25 | total + shadow 2.023", out)
+
+    def test_summary_without_twp_keys(self):   # bridge 2.9 / 3.0 reports: no twp, no shadow line
+        now = dt.datetime(2026, 12, 7, 12, tzinfo=dt.timezone.utc)
+        t = int(now.timestamp())
+        rep = CtlAckSummaryTest.rep(None, t, {"seq": 24, "g_act": 1, "rm": 0.75, "cap": 1.5, "orp": 6.0},
+                                    {"tot": 0.5, "zumi": 0.5, "dj": 0.0, "e1": 0.0, "gb": 0.0, "other": 0.0, "no_sl": 0,
+                                     "max": 0.5, "max_dje1": 0.0}, ver="3.0")
+        out = "\n".join(ctl_ack.summarize([rep], {"seq": 24}, 2.0, now))
+        self.assertIn("twp -", out)
+        self.assertNotIn("TWP shadow", out)
+
+
 if __name__ == "__main__":
     unittest.main()

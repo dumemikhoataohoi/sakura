@@ -71,7 +71,10 @@ def summarize(reports: list[dict], ctl: dict, dje1_warn: float, now: dt.datetime
         peak = max(float(r["data"]["orisk"].get("max", 0) or 0) for r in witho)
         peak_dje1 = max(float(r["data"]["orisk"].get("max_dje1", 0) or 0) for r in witho)
         lines.append(f"  open risk now %: total {o.get('tot')} | zumi {o.get('zumi')} dj {o.get('dj')} e1 {o.get('e1')} "
-                     f"gb {o.get('gb')} other {o.get('other')} | no SL {o.get('no_sl')}")
+                     f"gb {o.get('gb')} twp {o.get('twp', '-')} other {o.get('other')} | no SL {o.get('no_sl')}")
+        if o.get("twp_shadow") is not None:   # bridge 3.1: TWP virtual positions, not in total (no real order)
+            lines.append(f"  TWP shadow (virtual) open risk %: {o.get('twp_shadow')} | total + shadow "
+                         f"{float(o.get('tot') or 0) + float(o.get('twp_shadow') or 0):.3f}")
         lines.append(f"  peak in window %: total {peak:.3f} | DJ+E1 {peak_dje1:.3f} ({len(witho)} reports)")
         orp = (withc[-1]["data"]["ctl"].get("orp") if withc else None) or ctl.get("orp")
         if orp and peak > float(orp) + 1e-9:

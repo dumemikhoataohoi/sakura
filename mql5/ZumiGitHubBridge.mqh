@@ -38,6 +38,12 @@
 //|  any time the same way (EA shadow cells "SESS:REASON"). Extra    |
 //|  dimension only: ZGB_PhaseKey and the control codes are         |
 //|  unchanged. Reporting only, no new inputs.                       |
+//|  3.1: "orisk" adds twp (real positions with comment TWP*, was   |
+//|  counted in other) and twp_shadow (open risk % of the TWP      |
+//|  module's VIRTUAL positions, pushed by the EA through          |
+//|  ZGB_SetTwpShadowRisk; omitted when not updated for 15 min or  |
+//|  the EA never calls it). twp_shadow is not part of tot (no     |
+//|  real position). Reporting only, no new inputs.                 |
 //|  3.0: daily profit giveback monitor, RECORD ONLY (no order, no  |
 //|  control change). Once a minute: equity adjusted for balance /  |
 //|  credit / bonus / correction deals since the day start, its     |
@@ -119,7 +125,7 @@
 #ifndef ZUMI_GITHUB_BRIDGE_MQH
 #define ZUMI_GITHUB_BRIDGE_MQH
 
-#define ZGB_VERSION "3.0"
+#define ZGB_VERSION "3.1"
 #define ZGB_HAS_VAULT                  // 2.8: ZV2 decryption of <path>.zv (ZGB_VaultDecrypt; sakura scripts/vault.py)
 #define ZGB_VAULT_SUFFIX ".zv"
 #define ZGB_VAULT_KEY_FILE   "zumi_vault.key"   // 2.8: key file in MQL5\Files (first line, 64 hex = repo secret ZUMI_KEY)
@@ -135,6 +141,7 @@
 #define ZGB_SIDE_AUTO  2
 #define ZGB_HAS_BYSIDE                 // 2.7: aggregate blocks carry by_side {"buy","sell"} (sakura agg.AGG_SIDES, coordinator R09)
 #define ZGB_HAS_DPP                    // 3.0: daily profit giveback monitor (record only), report block "dpp"
+#define ZGB_HAS_TWPSHADOW              // 3.1: ZGB_SetTwpShadowRisk(pct) -> orisk.twp_shadow (TWP virtual positions)
 #define ZGB_HAS_SESSION                // 2.7: by_session aggregate + ZGB_SessionOf(t_utc) (sakura agg.SESSION_BANDS_UTC)
 #define ZGB_SESS_ASIA_H 0              // 2.7: session = band of the UTC hour: ASIA [0,8), LON [8,12), NY [12,20), OFF [20,24);
 #define ZGB_SESS_LON_H  8              //      every band starts on a 4-hour grid bucket, so by_session never reveals more than the
@@ -2020,17 +2027,26 @@ bool ZGB_IsTradeDeal(const ulong d)
 double   g_zgbORMax      = 0.0;     // peak total since the last aggregate report (sampled once a minute)
 double   g_zgbORMaxDJE1  = 0.0;     // peak DJ + E1 since the last aggregate report
 datetime g_zgbORNext     = 0;
+double   g_zgbTwSh       = 0.0;     // 3.1: open risk % of the TWP module's virtual (shadow) positions, from the EA
+datetime g_zgbTwShT      = 0;       // 3.1: GMT time of the last ZGB_SetTwpShadowRisk call (0 = never)
+#define  ZGB_TWSH_STALE  900        // 3.1: twp_shadow omitted when older than 15 min (no ticks / module off)
+void ZGB_SetTwpShadowRisk(const double pct)
+  {
+   g_zgbTwSh = (pct > 0.0 && pct < 1000.0) ? pct : 0.0;
+   g_zgbTwShT = TimeGMT();
+  }
 string ZGB_ORFam(const string cmt)
   {
+   if(StringFind(cmt, "TWP") == 0) return("twp");
    if(StringFind(cmt, "ZDJ") == 0) return("dj");
    if(StringFind(cmt, "ZE1") == 0) return("e1");
    if(StringFind(cmt, "ZGB") == 0) return("gb");
    if(StringFind(cmt, "Z") == 0) return("zumi");
    return("other");
   }
-void ZGB_ORCalc(double &tot, double &zu, double &dj, double &e1, double &gb, double &ot, int &nosl)
+void ZGB_ORCalc(double &tot, double &zu, double &dj, double &e1, double &gb, double &tw, double &ot, int &nosl)
   {
-   tot = 0; zu = 0; dj = 0; e1 = 0; gb = 0; ot = 0; nosl = 0;
+   tot = 0; zu = 0; dj = 0; e1 = 0; gb = 0; tw = 0; ot = 0; nosl = 0;
    double bal = AccountInfoDouble(ACCOUNT_BALANCE);
    if(bal <= 0) return;
    for(int i = PositionsTotal() - 1; i >= 0; i--)
@@ -2045,7 +2061,7 @@ void ZGB_ORCalc(double &tot, double &zu, double &dj, double &e1, double &gb, dou
       if(!OrderCalcProfit(ot_, sym, PositionGetDouble(POSITION_VOLUME), PositionGetDouble(POSITION_PRICE_OPEN), sl, pl)) continue;
       double r = (pl < 0.0) ? -pl / bal * 100.0 : 0.0;
       string f = ZGB_ORFam(PositionGetString(POSITION_COMMENT));
-      if(f == "dj") dj += r; else if(f == "e1") e1 += r; else if(f == "gb") gb += r; else if(f == "zumi") zu += r; else ot += r;
+      if(f == "dj") dj += r; else if(f == "e1") e1 += r; else if(f == "gb") gb += r; else if(f == "twp") tw += r; else if(f == "zumi") zu += r; else ot += r;
       tot += r;
      }
   }
@@ -2054,20 +2070,22 @@ void ZGB_ORSample(void)   // from ZGB_OnTimer, at most once a minute
    datetime now = TimeGMT();
    if(now < g_zgbORNext) return;
    g_zgbORNext = now + 60;
-   double tot, zu, dj, e1, gb, ot; int nosl;
-   ZGB_ORCalc(tot, zu, dj, e1, gb, ot, nosl);
+   double tot, zu, dj, e1, gb, tw, ot; int nosl;
+   ZGB_ORCalc(tot, zu, dj, e1, gb, tw, ot, nosl);
    g_zgbORMax = MathMax(g_zgbORMax, tot);
    g_zgbORMaxDJE1 = MathMax(g_zgbORMaxDJE1, dj + e1);
   }
 string ZGB_ORiskJson(const bool reset_peaks)
   {
-   double tot, zu, dj, e1, gb, ot; int nosl;
-   ZGB_ORCalc(tot, zu, dj, e1, gb, ot, nosl);
+   double tot, zu, dj, e1, gb, tw, ot; int nosl;
+   ZGB_ORCalc(tot, zu, dj, e1, gb, tw, ot, nosl);
    double mx = MathMax(g_zgbORMax, tot), mxd = MathMax(g_zgbORMaxDJE1, dj + e1);
    if(reset_peaks) { g_zgbORMax = 0.0; g_zgbORMaxDJE1 = 0.0; }
-   return(StringFormat("{\"tot\":%s,\"zumi\":%s,\"dj\":%s,\"e1\":%s,\"gb\":%s,\"other\":%s,\"no_sl\":%d,\"max\":%s,\"max_dje1\":%s}",
-                       ZGB_Num(tot, 3), ZGB_Num(zu, 3), ZGB_Num(dj, 3), ZGB_Num(e1, 3), ZGB_Num(gb, 3), ZGB_Num(ot, 3), nosl,
-                       ZGB_Num(mx, 3), ZGB_Num(mxd, 3)));
+   string sh = "";   // 3.1: TWP virtual positions (not in tot), only while the EA keeps it fresh
+   if(g_zgbTwShT > 0 && TimeGMT() - g_zgbTwShT <= ZGB_TWSH_STALE) sh = ",\"twp_shadow\":" + ZGB_Num(g_zgbTwSh, 3);
+   return(StringFormat("{\"tot\":%s,\"zumi\":%s,\"dj\":%s,\"e1\":%s,\"gb\":%s,\"twp\":%s,\"other\":%s,\"no_sl\":%d,\"max\":%s,\"max_dje1\":%s%s}",
+                       ZGB_Num(tot, 3), ZGB_Num(zu, 3), ZGB_Num(dj, 3), ZGB_Num(e1, 3), ZGB_Num(gb, 3), ZGB_Num(tw, 3), ZGB_Num(ot, 3), nosl,
+                       ZGB_Num(mx, 3), ZGB_Num(mxd, 3), sh));
   }
 // 2.9: what the EA applies from the control channel right now (the ack the coordinator checks after each change).
 string ZGB_CtlAckJson(void)

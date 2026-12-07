@@ -446,7 +446,7 @@ def sanitize_agg_block(obj, path: str, stripped: set) -> dict | None:
 CTL_NUM = {"rm": (0.0, 2.0), "cap": (0.0, 2.0), "orp": (0.0, 100.0), "exp_h": (-1e4, 1e4)}
 CTL_FLAGS = ("act", "g_act", "pause_all")
 CTL_SIDES = ("both", "buy", "sell", "auto")
-ORISK_NUM = ("tot", "zumi", "dj", "e1", "gb", "other", "max", "max_dje1")
+ORISK_NUM = ("tot", "zumi", "dj", "e1", "gb", "twp", "twp_shadow", "other", "max", "max_dje1")  # 3.1: twp, twp_shadow
 
 
 def sanitize_ctl(v: dict, stripped: set) -> dict:

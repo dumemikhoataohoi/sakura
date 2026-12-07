@@ -314,6 +314,25 @@ class Mql5StaticTest(unittest.TestCase):
         for bad in ("POSITION_PRICE", "POSITION_TICKET", "POSITION_TIME", "TimeToString"):   # aggregates only
             self.assertNotIn(bad, oj)
 
+    # ------------------------------------------------------------ bridge 3.1: TWP real + shadow open risk
+    def test_bridge_31_twp_orisk(self):
+        self.assertRegex(self.mqh, r'#define ZGB_VERSION "(?:3\.(?:[1-9]|\d\d)|[4-9]\.\d+)"')
+        self.assertIn("#define ZGB_HAS_TWPSHADOW", self.mqh)
+        fam = self._body("string ZGB_ORFam(const string cmt)")
+        self.assertIn('StringFind(cmt, "TWP") == 0) return("twp")', fam)          # = EA comment "TWP#n"
+        self.assertLess(fam.find('"TWP"'), fam.find('StringFind(cmt, "Z") == 0'))
+        calc = self._body("void ZGB_ORCalc(")
+        self.assertIn('else if(f == "twp") tw += r;', calc)
+        setter = self._body("void ZGB_SetTwpShadowRisk(const double pct)")
+        self.assertIn("g_zgbTwShT = TimeGMT();", setter)
+        oj = self._body("string ZGB_ORiskJson(const bool reset_peaks)")
+        self.assertIn('\\"twp\\":%s', oj)
+        self.assertIn("ZGB_TWSH_STALE", oj)                                       # stale shadow value is omitted
+        self.assertIn('\\"twp_shadow\\":', oj)
+        self.assertNotIn("tot += g_zgbTwSh", oj)                                   # virtual risk is not real open risk
+        for bad in ("POSITION_PRICE", "POSITION_TICKET", "POSITION_TIME", "TimeToString"):
+            self.assertNotIn(bad, oj)
+
     # ------------------------------------------------------------ bridge 3.0: daily profit giveback (record only)
     def test_bridge_30_dpp(self):
         self.assertRegex(self.mqh, r'#define ZGB_VERSION "(?:3\.\d+|[4-9]\.\d+)"')
