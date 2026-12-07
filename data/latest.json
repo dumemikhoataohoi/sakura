@@ -45,10 +45,10 @@
   },
   "flags": {
     "vix_high": 0,
-    "vix_jump": 0
+    "vix_jump": 1
   },
-  "generated_unix": 1796614354,
-  "generated_utc": "2026-12-07T03:32:34Z",
+  "generated_unix": 1796657266,
+  "generated_utc": "2026-12-07T15:27:46Z",
   "schema": "zumi.latest",
   "series": {
     "DCOILWTICO": {
@@ -115,13 +115,13 @@
       "v": 2.11
     },
     "VIXCLS": {
-      "age": 4,
-      "c1": 0.08,
-      "c1p": 0.435,
-      "c5": -8.34,
-      "d": "2026-12-03",
-      "p": 18.38,
-      "v": 18.46
+      "age": 3,
+      "c1": 3.21,
+      "c1p": 17.389,
+      "c5": -2.14,
+      "d": "2026-12-04",
+      "p": 18.46,
+      "v": 21.67
     }
   },
   "stale_after_h": 36,
