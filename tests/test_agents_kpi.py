@@ -6,7 +6,7 @@ import json
 import shutil
 import unittest
 
-from helpers import REPO, make_root
+from helpers import REPO, make_root, read_repo_doc
 
 import agents_status as ast
 import control
@@ -74,7 +74,7 @@ class KpiTest(unittest.TestCase):
         self.assertEqual(sorted(set(specs) - set(measurable) - {c[0] for c in ast.COMPANY_DEFS}), [])
         # every department of the section 6 table has KPI rows (measured or SKIP with a reason)
         self.assertEqual(len({d for _, d, _, _, _ in ast.KPI_DEFS}), 11)
-        doc = (REPO / "docs" / "agents.md").read_text(encoding="utf-8")
+        doc = read_repo_doc("docs/agents.md", self)
         table = doc[doc.index("## 6."):doc.index("### 6.1")]
         self.assertEqual(table.count("\n| **"), 11)
 

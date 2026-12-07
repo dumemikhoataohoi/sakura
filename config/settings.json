@@ -405,8 +405,8 @@
   },
   "vault": {
     "_doc": "ZV2 file encryption (scripts/vault.py, docs/workflows.md). enabled = master switch (needs the repo secret ZUMI_KEY first). key_fp = 8-hex key fingerprint written by migrate; once set the vault stays active (latch) and every check compares the key against it. paths = phase 1 globs; phase2_paths are encrypted only when phase >= 2 AND ea_bridge_min >= 2.8 (bridge 2.3 reads control.json / latest.json in plaintext). Migrate with: python scripts/vault.py migrate --phase 1",
-    "enabled": false,
-    "key_fp": "",
+    "enabled": true,
+    "key_fp": "78053a55",
     "phase": 1,
     "ea_bridge_min": "2.3",
     "paths": [

@@ -17,7 +17,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from helpers import REPO, fixture_json
+from helpers import FIXTURES, REPO, fixture_json
 
 import alerts
 import control
@@ -54,6 +54,22 @@ class VaultEndToEndTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, tmp, True)
         root = tmp / "repo"
         shutil.copytree(REPO, root, ignore=shutil.ignore_patterns(".git", "__pycache__", "*.zv"))
+        # The live repo may already be vaulted: its .zv files need the real key, which tests never use. Start every copy
+        # as a plaintext repo (vault off, no latch) and seed the vaulted inputs the workflows need from the fixtures.
+        path = root / "config" / "settings.json"
+        cfg = json.loads(path.read_text(encoding="utf-8"))
+        cfg["vault"]["enabled"] = False
+        cfg["vault"]["key_fp"] = ""
+        path.write_text(json.dumps(cfg, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        cal = root / "data" / "calendar" / "events_us.csv"
+        if not cal.exists():
+            cal.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(FIXTURES / "events_small.csv", cal)
+        for rel in ("docs/workflows.md", "docs/agents.md"):                 # plaintext stand-ins for vaulted docs
+            doc = root / rel
+            if not doc.exists():
+                doc.parent.mkdir(parents=True, exist_ok=True)
+                doc.write_text(f"# {rel} (test stand-in: the live copy is vaulted)\n", encoding="utf-8")
         return root
 
     def enable_vault(self, root: Path) -> None:

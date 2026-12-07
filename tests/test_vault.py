@@ -690,8 +690,12 @@ class SafetyRulesTest(KeyEnv):
         v = vault.settings(json.loads((REPO / "config/settings.json").read_text()))
         self.assertTrue(vault.in_scope("docs/dashboard/data.json", v))           # the data stays encrypted
         self.assertFalse(vault.in_scope("docs/dashboard/index.html", v))
-        self.assertFalse(v["enabled"])                                            # shipped OFF
-        self.assertEqual(v["key_fp"], "")
+        # the repo is either still shipped OFF, or migrated: then the latch key_fp is recorded and the vault stays active
+        if v["key_fp"]:
+            self.assertRegex(v["key_fp"], r"^[0-9a-f]{8}$")
+            self.assertTrue(vault.active(v))
+        else:
+            self.assertFalse(v["enabled"])
 
 
 class AlertsSplitTest(KeyEnv):

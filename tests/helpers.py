@@ -17,11 +17,13 @@ def make_root(events: str = "events_small.csv", public_mode: bool = True) -> Pat
     """Temp repo root. public_mode=False emulates a PRIVATE repo that accepts per-trade (v1) reports."""
     root = Path(tempfile.mkdtemp(prefix="sakura_test_"))
     shutil.copytree(REPO / "config", root / "config")
+    path = root / "config" / "settings.json"
+    cfg = json.loads(path.read_text(encoding="utf-8"))
+    cfg["vault"]["enabled"] = False      # tests start from a plaintext repo whatever the real repo's vault state is;
+    cfg["vault"]["key_fp"] = ""          # tests that need the vault turn it on themselves (test_vault.set_vault)
     if not public_mode:
-        path = root / "config" / "settings.json"
-        cfg = json.loads(path.read_text(encoding="utf-8"))
         cfg["reports"]["public_mode"] = False
-        path.write_text(json.dumps(cfg), encoding="utf-8")
+    path.write_text(json.dumps(cfg), encoding="utf-8")
     (root / "data" / "calendar").mkdir(parents=True)
     shutil.copy(FIXTURES / events, root / "data" / "calendar" / "events_us.csv")
     return root
@@ -91,3 +93,13 @@ class FakeDataSession:
         if sid in self.overrides:
             return FakeResponse(200, self.overrides[sid])
         return FakeResponse(200, synthetic_fred(sid, self.BASE[sid]))
+
+
+def read_repo_doc(rel: str, case) -> str:
+    """A repo document that may be vaulted (.zv): read it through the vault with the real ZUMI_KEY when present,
+    otherwise skip the test (tests never carry the real key)."""
+    import vault
+    try:
+        return vault.read_text(REPO / rel)
+    except vault.VaultError as e:
+        case.skipTest(f"{rel} is vaulted and ZUMI_KEY is not set: {e}")

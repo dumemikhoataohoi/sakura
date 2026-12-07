@@ -7,7 +7,7 @@ import json
 import shutil
 import unittest
 
-from helpers import REPO, make_root
+from helpers import REPO, make_root, read_repo_doc
 
 import agents_status as ast
 import vault
@@ -53,7 +53,7 @@ class RatchetTest(unittest.TestCase):
     # ---- 6.1 roles
     def test_roles_from_config_match_section_6_1(self):
         roles = load_config(REPO)["agents_kpi"]["roles"]
-        doc = (REPO / "docs" / "agents.md").read_text(encoding="utf-8")
+        doc = read_repo_doc("docs/agents.md", self)
         org = doc[doc.index("### 6.1"):doc.index("### 6.2")]
         for dept in {d for _, d, _, _, _ in ast.KPI_DEFS} | {"Company"}:
             self.assertIn(dept, roles)

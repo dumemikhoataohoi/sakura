@@ -8,7 +8,7 @@ import re
 import shutil
 import unittest
 
-from helpers import REPO, make_root
+from helpers import REPO, make_root, read_repo_doc
 
 import agents_status as ast
 import control
@@ -106,7 +106,7 @@ class AgentsStatusTest(unittest.TestCase):
         co = rows[("GitHub", "Coordinator")]["metrics"]
         self.assertEqual((co["seq"], co["past_48h"], co["past_72h"], co["hours_left"]), (7, False, False, 45.0))
         # every sub-agent of docs/agents.md has a row
-        doc = (REPO / "docs" / "agents.md").read_text(encoding="utf-8")
+        doc = read_repo_doc("docs/agents.md", self)
         for sub in ("Market", "Signal", "Risk", "Execution", "Reporter", "Data", "Quality", "Analytics",
                     "Coordinator", "Guard", "Alerts", "Analyst", "Researcher", "Builder", "Reviewer"):
             self.assertIn(f"**{sub}**", doc)

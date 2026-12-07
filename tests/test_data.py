@@ -62,7 +62,11 @@ class CalendarTest(unittest.TestCase):
 
     def test_real_calendar_file_parses(self):
         from helpers import REPO
-        events = calendar_events.load_events(REPO / "data/calendar/events_us.csv")
+        import vault
+        try:                                   # vaulted (.zv) once phase 1 is on: needs the real ZUMI_KEY
+            events = calendar_events.load_events(REPO / "data/calendar/events_us.csv")
+        except vault.VaultError as e:
+            self.skipTest(f"calendar is vaulted and ZUMI_KEY is not set: {e}")
         self.assertGreater(len(events), 250)
         self.assertEqual({e["ev"] for e in events}, {"NFP", "CPI", "FOMC"})
 
