@@ -1,8 +1,8 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1796796000,
-    "expires_utc": "2026-12-09T06:00:00Z",
+    "expires_unix": 1796875200,
+    "expires_utc": "2026-12-10T04:00:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
@@ -10,8 +10,8 @@
   },
   "methods": {
     "M279": {
-      "expires_unix": 1796796000,
-      "expires_utc": "2026-12-09T06:00:00Z",
+      "expires_unix": 1796875200,
+      "expires_utc": "2026-12-10T04:00:00Z",
       "mode": "pause",
       "phases": [
         "WDCTRH"
@@ -46,9 +46,9 @@
       "start_utc": "2026-12-10T13:15:00Z"
     }
   ],
-  "notes_vi": "Bo chi ban: chan lenh mua mat khoang nua lai ma khong giam sut (uoc tinh tren cac thang BASE). Giu bac thang DD, giu tran rui ro mo nhu cu, M tam dung theo R01, chan truoc FOMC va CPI My. Kiem chung dieu phoi trong tester truoc khi them quy tac cat.",
-  "seq": 23,
-  "updated_unix": 1796561318,
-  "updated_utc": "2026-12-06T12:48:38Z",
+  "notes_vi": "Gia han, giu nguyen moi muc: he so rui ro chung, tran rui ro mo, ca hai chieu, M tam dung theo R01, chan truoc FOMC va CPI My. Khong nang tran rui ro mo theo de xuat tu dong (nguoi dung quyet dinh giu muc hien tai).",
+  "seq": 24,
+  "updated_unix": 1796616170,
+  "updated_utc": "2026-12-07T04:02:50Z",
   "v": 1
 }
