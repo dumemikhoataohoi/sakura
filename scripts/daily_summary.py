@@ -234,6 +234,12 @@ def agg_section(acct: str, label: str, a: dict, rep: dict | None, flags: list[di
     rules = {k: v for k, v in (a.get("rule") or {}).items() if v}
     if rules:
         out += ["Rule breaks: " + ", ".join(f"**{k}** {v}" for k, v in sorted(rules.items())), ""]
+    if a.get("n_hand"):   # bridge 3.2
+        out += [f"EA positions closed by hand: {a['n_hand']} (included above at their real result)", ""]
+    man = a.get("man") or {}
+    if man.get("n"):      # bridge 3.2
+        out += [f"Positions opened by hand (not EA, not in the statistics above): {man['n']}, "
+                f"wins {man.get('wins', 0)}, net {f(man.get('net_pct'), 3, True)} %", ""]
     if a.get("mae_r") is not None or a.get("mfe_r") is not None:
         out += [f"Average MAE {f(a.get('mae_r'), 2)} R, average MFE {f(a.get('mfe_r'), 2)} R", ""]
     if rep:

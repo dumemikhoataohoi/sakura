@@ -125,7 +125,7 @@
 #ifndef ZUMI_GITHUB_BRIDGE_MQH
 #define ZUMI_GITHUB_BRIDGE_MQH
 
-#define ZGB_VERSION "3.1"
+#define ZGB_VERSION "3.2"
 #define ZGB_HAS_VAULT                  // 2.8: ZV2 decryption of <path>.zv (ZGB_VaultDecrypt; sakura scripts/vault.py)
 #define ZGB_VAULT_SUFFIX ".zv"
 #define ZGB_VAULT_KEY_FILE   "zumi_vault.key"   // 2.8: key file in MQL5\Files (first line, 64 hex = repo secret ZUMI_KEY)
@@ -271,6 +271,8 @@ struct ZgbPos                       // one CLOSED position, used only inside the
    bool              no_sl, risk_over, news;
    double            mae, mfe;
    bool              has_ex;
+   bool              hand;          // 3.2: an exit of this EA position was made by hand (terminal, mobile, web)
+   bool              manual;        // 3.2: position opened by hand (entry magic 0 while a magic filter is active)
   };
 
 #define ZGB_MAX_LOG    120
@@ -1952,6 +1954,27 @@ bool ZGB_PassFilter(const string sym, const long magic)
    return(true);
   }
 
+// 3.2: a position closed by hand gets an exit deal with magic 0, so the exit magic must not decide whether a closed
+// position belongs to the EA. An exit deal is a candidate when its own magic passes OR it carries magic 0; the ENTRY
+// magic of the position then decides (ZGB_EntryKind). Positions opened by hand are kept apart (never in EA stats).
+bool ZGB_FilterOn(void) { return(g_zgbMagicLo >= 0 || InpGhMagicFilter >= 0); }
+bool ZGB_PassSym(const string sym) { return(StringLen(InpGhSymbolFilter) == 0 || sym == InpGhSymbolFilter); }
+bool ZGB_PassExit(const string sym, const long exit_magic)
+  {
+   return(ZGB_PassFilter(sym, exit_magic) || (exit_magic == 0 && ZGB_PassSym(sym)));
+  }
+// 0 = not ours (skip), 1 = EA position, 2 = position opened by hand (entry magic 0 while a magic filter is active)
+int ZGB_EntryKind(const string sym, const long entry_magic)
+  {
+   if(ZGB_PassFilter(sym, entry_magic)) return(1);
+   if(entry_magic == 0 && ZGB_FilterOn() && ZGB_PassSym(sym)) return(2);
+   return(0);
+  }
+bool ZGB_IsHandReason(const long rs)
+  {
+   return(rs == DEAL_REASON_CLIENT || rs == DEAL_REASON_MOBILE || rs == DEAL_REASON_WEB);
+  }
+
 // Call from OnTick (cheap, throttled to once per second): tracks min/max price of open positions.
 void ZGB_OnTick(void)
   {
@@ -2579,7 +2602,7 @@ int ZGB_CollectTrades(string &items[], ulong &max_ticket, datetime &max_time)
       if(d > max_ticket) { max_ticket = d; }
       if(dtm > max_time) { max_time = dtm; }
       if(entry != DEAL_ENTRY_OUT && entry != DEAL_ENTRY_OUT_BY && entry != DEAL_ENTRY_INOUT) continue;
-      if(!ZGB_PassFilter(HistoryDealGetString(d, DEAL_SYMBOL), HistoryDealGetInteger(d, DEAL_MAGIC))) continue;
+      if(!ZGB_PassExit(HistoryDealGetString(d, DEAL_SYMBOL), HistoryDealGetInteger(d, DEAL_MAGIC))) continue;   // 3.2
       ArrayResize(exit_t, ne + 1); ArrayResize(exit_p, ne + 1); ArrayResize(exit_base, ne + 1);
       exit_t[ne] = d;
       exit_p[ne] = HistoryDealGetInteger(d, DEAL_POSITION_ID);
@@ -2622,6 +2645,7 @@ int ZGB_CollectTrades(string &items[], ulong &max_ticket, datetime &max_time)
          sl = HistoryOrderGetDouble(entry_order, ORDER_SL);
       if(!HistoryDealSelect(d)) continue;
       string sym = HistoryDealGetString(d, DEAL_SYMBOL);
+      if(ZGB_EntryKind(sym, magic) == 0) continue;   // 3.2: the entry magic decides (manual closes carry magic 0)
       int dg = (int)SymbolInfoInteger(sym, SYMBOL_DIGITS);
       if(dg <= 0) dg = 5;
       double vol = HistoryDealGetDouble(d, DEAL_VOLUME);
@@ -2757,7 +2781,7 @@ int ZGB_LoadPositions(const datetime from, ZgbPos &ps[])
       if(d == 0 || !ZGB_IsTradeDeal(d)) continue;
       long entry = HistoryDealGetInteger(d, DEAL_ENTRY);
       if(entry != DEAL_ENTRY_OUT && entry != DEAL_ENTRY_OUT_BY && entry != DEAL_ENTRY_INOUT) continue;
-      if(!ZGB_PassFilter(HistoryDealGetString(d, DEAL_SYMBOL), HistoryDealGetInteger(d, DEAL_MAGIC))) continue;
+      if(!ZGB_PassExit(HistoryDealGetString(d, DEAL_SYMBOL), HistoryDealGetInteger(d, DEAL_MAGIC))) continue;   // 3.2
       ArrayResize(xt, nx + 1); ArrayResize(xb, nx + 1);
       xt[nx] = d; xb[nx] = base[i]; nx++;
       long pid = HistoryDealGetInteger(d, DEAL_POSITION_ID);
@@ -2770,7 +2794,8 @@ int ZGB_LoadPositions(const datetime from, ZgbPos &ps[])
       if(PositionSelectByTicket((ulong)pids[j])) continue;    // still open: counted once closed
       if(!HistorySelectByPosition(pids[j])) continue;          // NOTE: replaces the history selection
       double entry_px = 0, sl = 0, vol_in = 0, entry_comm = 0, vol_out = 0;
-      long   etype = -1;
+      long   etype = -1, emagic = 0;
+      bool   hand = false;
       ulong  entry_order = 0;
       datetime t_in = 0, t_out = 0;
       string cmt = "";
@@ -2791,6 +2816,7 @@ int ZGB_LoadPositions(const datetime from, ZgbPos &ps[])
                entry_px = HistoryDealGetDouble(e, DEAL_PRICE);
                sl = HistoryDealGetDouble(e, DEAL_SL);
                etype = HistoryDealGetInteger(e, DEAL_TYPE);
+               emagic = HistoryDealGetInteger(e, DEAL_MAGIC);   // 3.2
                cmt = HistoryDealGetString(e, DEAL_COMMENT);
                entry_order = (ulong)HistoryDealGetInteger(e, DEAL_ORDER);
               }
@@ -2804,6 +2830,7 @@ int ZGB_LoadPositions(const datetime from, ZgbPos &ps[])
             ex_vol[ne] = HistoryDealGetDouble(e, DEAL_VOLUME);
             ex_net[ne] = ZGB_DealNet(e);
             ex_tk[ne] = e;
+            if(ZGB_IsHandReason(HistoryDealGetInteger(e, DEAL_REASON))) hand = true;   // 3.2
             datetime te = (datetime)HistoryDealGetInteger(e, DEAL_TIME);
             if(te > t_out) t_out = te;
             vol_out += ex_vol[ne];
@@ -2815,6 +2842,8 @@ int ZGB_LoadPositions(const datetime from, ZgbPos &ps[])
          sl = HistoryOrderGetDouble(entry_order, ORDER_SL);
       bool buy = (etype == DEAL_TYPE_BUY);
       string sym = HistoryDealGetString(ex_tk[0], DEAL_SYMBOL);
+      int kind = ZGB_EntryKind(sym, emagic);   // 3.2: entry magic decides; 2 = opened by hand
+      if(kind == 0) continue;
       double risk = (sl > 0) ? MathAbs(entry_px - sl) : 0;
       double r = 0, pl = 0, last_base = bal;
       for(int k = 0; k < ne; k++)
@@ -2845,6 +2874,8 @@ int ZGB_LoadPositions(const datetime from, ZgbPos &ps[])
       ps[n].news = ZGB_InNewsBlock(ZGB_ToUtc(t_in));
       ps[n].phase = "none";
       ps[n].has_ex = false;
+      ps[n].hand = hand;            // 3.2
+      ps[n].manual = (kind == 2);   // 3.2
       ps[n].mae = 0;
       ps[n].mfe = 0;
       int xi = ZGB_PosxFind(pids[j]);
@@ -2923,8 +2954,15 @@ string ZGB_AggJson(ZgbPos &ps[], const datetime from, const bool with_grid)
    int total = ArraySize(ps);
    int idx[];
    int m = 0;
+   int n_hand = 0, man_n = 0, man_w = 0;   // 3.2: EA positions closed by hand; positions opened by hand (kept apart)
+   double man_pct = 0;
    for(int i = 0; i < total; i++)
-      if(ps[i].t_out >= from) { ArrayResize(idx, m + 1); idx[m++] = i; }
+     {
+      if(ps[i].t_out < from) continue;
+      if(ps[i].manual) { man_n++; if(ps[i].pl > 0) man_w++; man_pct += ps[i].pl; continue; }
+      if(ps[i].hand) n_hand++;
+      ArrayResize(idx, m + 1); idx[m++] = i;
+     }
    for(int i = 1; i < m; i++)   // order by exit time
      {
       int v = idx[i], j = i - 1;
@@ -3006,6 +3044,7 @@ string ZGB_AggJson(ZgbPos &ps[], const datetime from, const bool with_grid)
       "{\"from\":\"%s\",\"to\":\"%s\",\"n\":%d,\"wins\":%d,\"losses\":%d,\"be\":%d,\"win_pct\":%s,\"net_r\":%s,"
       "\"avg_r\":%s,\"gross_win_r\":%s,\"gross_loss_r\":%s,\"pf\":%s,\"net_pct\":%s,\"max_ls\":%d,\"cur_ls\":%d,"
       "\"lead_ls\":%d,\"dd_pct\":%s,\"n_r\":%d,\"n_ex\":%d,\"mae_r\":%s,\"mfe_r\":%s,"
+      "\"n_hand\":%d,\"man\":{\"n\":%d,\"wins\":%d,\"net_pct\":%s},"
       "\"rule\":{\"no_sl\":%d,\"risk_cap\":%d,\"news\":%d,\"daily_cap\":%d},\"by_method\":%s,\"by_phase\":%s,"
       "\"by_method_phase\":%s%s%s}",
       ZGB_IsoDate(from), ZGB_IsoDate(TimeTradeServer()), n, wins, losses, be,
@@ -3013,6 +3052,7 @@ string ZGB_AggJson(ZgbPos &ps[], const datetime from, const bool with_grid)
       ZGB_Num(n > 0 ? net_r / n : EMPTY_VALUE, 3), ZGB_Num(gw, 3), ZGB_Num(gl, 3),
       ZGB_Num(gl > 0 ? gw / gl : EMPTY_VALUE, 2), ZGB_Num(net_pct, 3), max_ls, cur_ls, lead_ls, ZGB_Num(dd, 3),
       n_r, n_ex, ZGB_Num(n_ex > 0 ? mae / n_ex : EMPTY_VALUE, 3), ZGB_Num(n_ex > 0 ? mfe / n_ex : EMPTY_VALUE, 3),
+      n_hand, man_n, man_w, ZGB_Num(man_pct, 3),
       no_sl, risk_cap, news, daily_cap, ZGB_GroupJson(mk, mn, mw, mr, mo), ZGB_GroupJson(pk, pn, pw, pr, po),
       ZGB_GroupJson(xk, xn, xw, xr, xo), ext, grid);
    return(out);

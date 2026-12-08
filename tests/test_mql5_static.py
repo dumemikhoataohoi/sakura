@@ -333,6 +333,22 @@ class Mql5StaticTest(unittest.TestCase):
         for bad in ("POSITION_PRICE", "POSITION_TICKET", "POSITION_TIME", "TimeToString"):
             self.assertNotIn(bad, oj)
 
+    # ------------------------------------------------------------ bridge 3.2: manual closes / manual entries
+    def test_bridge_32_hand_trades(self):
+        self.assertRegex(self.mqh, r'#define ZGB_VERSION "(?:3\.(?:[2-9]|\d\d)|[4-9]\.\d+)"')
+        self.assertNotRegex(self.mqh, r"ZGB_PassFilter\(HistoryDealGetString\(d, DEAL_SYMBOL\), HistoryDealGetInteger\(d, DEAL_MAGIC\)\)")
+        self.assertEqual(self.mqh.count("ZGB_PassExit(HistoryDealGetString(d, DEAL_SYMBOL), HistoryDealGetInteger(d, DEAL_MAGIC))"), 2)
+        kind = self._body("int ZGB_EntryKind(const string sym, const long entry_magic)")
+        self.assertIn("if(ZGB_PassFilter(sym, entry_magic)) return(1);", kind)
+        self.assertIn("entry_magic == 0 && ZGB_FilterOn()", kind)
+        lp = self._body("int ZGB_LoadPositions(const datetime from, ZgbPos &ps[])")
+        self.assertIn("emagic = HistoryDealGetInteger(e, DEAL_MAGIC);", lp)
+        self.assertIn("int kind = ZGB_EntryKind(sym, emagic);", lp)
+        self.assertIn("ps[n].manual = (kind == 2);", lp)
+        aj = self._body("string ZGB_AggJson(ZgbPos &ps[], const datetime from, const bool with_grid)")
+        self.assertIn("if(ps[i].manual) { man_n++;", aj)                    # manual trades never in EA stats
+        self.assertIn('\\"n_hand\\":%d,\\"man\\":{', aj)
+
     # ------------------------------------------------------------ bridge 3.0: daily profit giveback (record only)
     def test_bridge_30_dpp(self):
         self.assertRegex(self.mqh, r'#define ZGB_VERSION "(?:3\.\d+|[4-9]\.\d+)"')

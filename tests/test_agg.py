@@ -99,6 +99,33 @@ class MergeTest(unittest.TestCase):
         self.assertEqual(all_losses["lead_ls"], 4)
 
 
+class HandTradesTest(unittest.TestCase):
+    """bridge 3.2: EA positions closed by hand (n_hand) and positions opened by hand (man, kept apart)."""
+    def test_sanitize_and_merge(self):
+        st = set()
+        blk = agg.sanitize_agg_block({"n": 2, "wins": 1, "n_hand": 1, "man": {"n": 3, "wins": 1, "net_pct": -0.25, "deal": 7}},
+                                     "periods.day", st)
+        self.assertEqual(blk["n_hand"], 1)
+        self.assertEqual(blk["man"], {"n": 3, "wins": 1, "net_pct": -0.25})
+        self.assertIn("periods.day.man.deal", st)                       # unknown key stripped, name only
+        self.assertNotIn("man", agg.sanitize_agg_block({"man": {"n": 1, "wins": 2}}, "p", set()))   # wins > n
+        self.assertNotIn("man", agg.sanitize_agg_block({"man": {"n": -1}}, "p", set()))
+        a = {"n": 1, "wins": 1, "losses": 0, "net_pct": 0.5, "n_hand": 1, "man": {"n": 1, "wins": 0, "net_pct": -0.1}}
+        b = {"n": 0, "man": {"n": 2, "wins": 1, "net_pct": 0.3}}           # day with manual trades only
+        m = agg.merge_aggs([a, b])
+        self.assertEqual(m["n"], 1)                                      # manual trades never enter the EA stats
+        self.assertEqual(m["n_hand"], 1)
+        self.assertEqual(m["man"]["n"], 3)
+        self.assertAlmostEqual(m["man"]["net_pct"], 0.2)
+
+    def test_daily_section_lines(self):
+        a = agg.merge_aggs([{"n": 1, "wins": 1, "losses": 0, "net_pct": 0.5, "n_hand": 2,
+                             "man": {"n": 1, "wins": 1, "net_pct": 0.1}}])
+        txt = "\n".join(daily_summary.agg_section("abc", "day", a, None))
+        self.assertIn("EA positions closed by hand: 2", txt)
+        self.assertIn("Positions opened by hand (not EA, not in the statistics above): 1", txt)
+
+
 class AggPagesTest(unittest.TestCase):
     def setUp(self):
         self.root = make_root()

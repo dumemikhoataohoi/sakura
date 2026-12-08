@@ -29,7 +29,7 @@ AGG_SIDES = ("buy", "sell")   # by_side keys (coordinator R09); any other key is
 SESSION_BANDS_UTC = ((0, "ASIA"), (8, "LON"), (12, "NY"), (20, "OFF"))   # (first UTC hour, label), ascending
 AGG_SESSIONS = tuple(label for _, label in SESSION_BANDS_UTC)
 
-AGG_INT = ("n", "wins", "losses", "be", "max_ls", "cur_ls", "lead_ls")
+AGG_INT = ("n", "wins", "losses", "be", "max_ls", "cur_ls", "lead_ls", "n_hand")   # 3.2: n_hand = EA positions closed by hand
 AGG_FLOAT = ("win_pct", "net_r", "avg_r", "gross_win_r", "gross_loss_r", "pf", "net_pct", "dd_pct",
              "mae_r", "mfe_r", "n_r", "n_ex")
 GROUP_KEYS = {"n": int, "wins": int, "win_pct": float, "net_r": float, "net_pct": float,
@@ -402,6 +402,26 @@ def _grid(obj, path: str, stripped: set) -> dict:
     return out
 
 
+MAN_KEYS = ("n", "wins", "net_pct")
+MAN_N_MAX = 100_000
+MAN_PCT_MAX = 1000.0
+
+
+def _man_block(v, path: str, stripped: set) -> dict | None:
+    """{"n", "wins", "net_pct"} of positions opened by hand; wins <= n; None when invalid."""
+    if not isinstance(v, dict):
+        return None
+    for k in v:
+        if k not in MAN_KEYS:
+            _note(stripped, path, k)
+    n = _int_in(v.get("n", 0), 0, MAN_N_MAX)
+    w = _int_in(v.get("wins", 0), 0, MAN_N_MAX)
+    pct = _float_in(v.get("net_pct", 0.0), -MAN_PCT_MAX, MAN_PCT_MAX, 3)
+    if n is None or w is None or pct is None or w > n:
+        return None
+    return {"n": n, "wins": w, "net_pct": pct}
+
+
 def sanitize_agg_block(obj, path: str, stripped: set) -> dict | None:
     if not isinstance(obj, dict):
         return None
@@ -433,6 +453,8 @@ def sanitize_agg_block(obj, path: str, stripped: set) -> dict | None:
             val = _groups(keep, f"{path}.{k}", stripped, lambda x: x)
         elif k == "grid":
             val = _grid(v, f"{path}.grid", stripped)
+        elif k == "man":   # 3.2: positions opened by hand, kept apart from the EA statistics (counts and % only)
+            val = _man_block(v, f"{path}.man", stripped)
         else:
             _note(stripped, path, k)
             continue
@@ -623,7 +645,8 @@ def sanitize_v2(payload: dict, rcfg: dict, now: dt.datetime, acct: str) -> tuple
 # ---------------------------------------------------------------- merging
 def empty_agg() -> dict:
     return {"n": 0, "wins": 0, "losses": 0, "be": 0, "net_r": 0.0, "gross_win_r": 0.0, "gross_loss_r": 0.0,
-            "net_pct": 0.0, "max_ls": 0, "cur_ls": 0, "lead_ls": 0, "dd_pct": 0.0,
+            "net_pct": 0.0, "max_ls": 0, "cur_ls": 0, "lead_ls": 0, "dd_pct": 0.0, "n_hand": 0,
+            "man": {"n": 0, "wins": 0, "net_pct": 0.0},
             "rule": {}, "by_method": {}, "by_phase": {}, "by_side": {}, "by_session": {}, "grid": {}}
 
 
@@ -646,9 +669,14 @@ def merge_aggs(aggs: list[dict]) -> dict:
     mae_w = mfe_w = 0.0
     mae_n = mfe_n = 0
     for a in aggs:
+        man = a.get("man") or {}
+        for k in ("n", "wins"):
+            out["man"][k] += man.get(k, 0) or 0
+        out["man"]["net_pct"] = round(out["man"]["net_pct"] + (man.get("net_pct") or 0.0), 4)
         n = a.get("n", 0) or 0
         if not n:
             continue
+        out["n_hand"] += a.get("n_hand", 0) or 0
         all_losses = a.get("lead_ls", 0) == n
         if out["n"] == 0:
             out["lead_ls"] = a.get("lead_ls", 0)
