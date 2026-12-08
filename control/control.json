@@ -1,8 +1,8 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1796947200,
-    "expires_utc": "2026-12-11T00:00:00Z",
+    "expires_unix": 1797033600,
+    "expires_utc": "2026-12-12T00:00:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
@@ -46,9 +46,9 @@
       "start_utc": "2026-12-10T13:15:00Z"
     }
   ],
-  "notes_vi": "Gia han, giu nguyen moi muc: he so rui ro chung, tran rui ro mo, ca hai chieu, M tam dung theo R01, chan truoc FOMC va CPI My. Khong nang tran rui ro mo theo de xuat tu dong (nguoi dung quyet dinh giu muc hien tai).",
-  "seq": 25,
-  "updated_unix": 1796687368,
-  "updated_utc": "2026-12-07T23:49:28Z",
+  "notes_vi": "Gia han theo luat C17, giu nguyen moi muc: he so rui ro chung, tran rui ro mo, ca hai chieu, M tam dung theo R01, chan truoc FOMC va CPI My. Tai khoan that chua sut toi nguong phanh.",
+  "seq": 26,
+  "updated_unix": 1796773771,
+  "updated_utc": "2026-12-08T23:49:31Z",
   "v": 1
 }
