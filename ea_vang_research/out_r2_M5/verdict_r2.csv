@@ -1,0 +1,13 @@
+variant,primary,verdict
+ZV122_M5_TP1_CF_delta_ALL6,False,REJECT
+ZV122_M5_TP1_CF_delta_LH_only,False,REJECT
+ZV122_M5_TP1_CF_off_ALL6,False,REJECT
+ZV122_M5_TP1_CF_off_LH_only,False,REJECT
+ZV122_M5_TP2_CF_delta_ALL6,False,REJECT
+ZV122_M5_TP2_CF_delta_LH_only,False,REJECT
+ZV122_M5_TP2_CF_off_ALL6,True,REJECT
+ZV122_M5_TP2_CF_off_LH_only,False,REJECT
+ZV122_M5_TP3_CF_delta_ALL6,False,REJECT
+ZV122_M5_TP3_CF_delta_LH_only,False,REJECT
+ZV122_M5_TP3_CF_off_ALL6,False,REJECT
+ZV122_M5_TP3_CF_off_LH_only,False,REJECT

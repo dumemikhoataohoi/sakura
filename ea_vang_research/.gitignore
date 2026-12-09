@@ -1,0 +1,4 @@
+SOURCE_MAP.csv
+*.log
+**/trades_*.csv*
+__pycache__/
