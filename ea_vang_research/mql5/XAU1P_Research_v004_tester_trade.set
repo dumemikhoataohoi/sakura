@@ -1,0 +1,23 @@
+; XAU1P_Research_v004 - khop dung input trong source v004 (22 input)
+InpMode=1
+InpMagic=26120901
+InpServerUtcOffH=0
+InpEngA=false
+InpEngB=false
+InpEngC=false
+InpEngD=false
+InpEngZ2=false
+InpEngZ3=false
+InpEngV13=true
+InpRiskPct=0.25
+InpMaxSpreadUsd=0.60
+InpCommissionLot=0.0
+InpDeviationPts=30
+InpDailyStopPct=2.0
+InpInflightSec=30
+InpNewsFile=XAU1P_news_utc.csv
+InpNewsBeforeMin=30
+InpNewsAfterMin=30
+InpNewsRequired=true
+InpNewsEmbedded=true
+InpLogFile=XAU1P_v004_log.csv
