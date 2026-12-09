@@ -1,0 +1,5 @@
+variant,primary,verdict
+B_H1_TP1.5,True,REJECT
+B_H1_TP2.0,False,REJECT
+B_H4_TP1.5,False,REJECT
+B_H4_TP2.0,False,REJECT
