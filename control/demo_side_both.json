@@ -1,38 +1,18 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1797120000,
-    "expires_utc": "2026-12-13T00:00:00Z",
+    "expires_unix": 1797206400,
+    "expires_utc": "2026-12-14T00:00:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
     "risk_mult": 0.75
   },
-  "methods": {
-    "M279": {
-      "expires_unix": 1796875200,
-      "expires_utc": "2026-12-10T04:00:00Z",
-      "mode": "pause",
-      "phases": [
-        "WDCTRH"
-      ],
-      "reason_code": "R01",
-      "risk_mult": 0.0
-    }
-  },
-  "news_blocks": [
-    {
-      "end_unix": 1796911200,
-      "end_utc": "2026-12-10T14:00:00Z",
-      "kind": "block",
-      "reason_code": "R03",
-      "start_unix": 1796908500,
-      "start_utc": "2026-12-10T13:15:00Z"
-    }
-  ],
-  "notes_vi": "Gia han theo luat C17, giu nguyen moi muc: he so rui ro chung, tran rui ro mo, ca hai chieu, M tam dung theo R01 den sang nay. Chan truoc tin CPI My. Tai khoan that chua sut toi nguong phanh.",
-  "seq": 27,
-  "updated_unix": 1796860909,
-  "updated_utc": "2026-12-10T00:01:49Z",
+  "methods": {},
+  "news_blocks": [],
+  "notes_vi": "Gia han theo luat C17, giu nguyen he so rui ro chung, tran rui ro mo, ca hai chieu. Bo tam dung M da het han va khoi chan tin CPI da qua. Khong co tin My lon trong ngay toi. Tai khoan that chua sut toi nguong phanh.",
+  "seq": 28,
+  "updated_unix": 1796946767,
+  "updated_utc": "2026-12-10T23:52:47Z",
   "v": 1
 }
