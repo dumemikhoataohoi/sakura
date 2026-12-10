@@ -1,8 +1,8 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1797033600,
-    "expires_utc": "2026-12-12T00:00:00Z",
+    "expires_unix": 1797120000,
+    "expires_utc": "2026-12-13T00:00:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
@@ -22,22 +22,6 @@
   },
   "news_blocks": [
     {
-      "end_unix": 1796844600,
-      "end_utc": "2026-12-09T19:30:00Z",
-      "kind": "block",
-      "reason_code": "R03",
-      "start_unix": 1796841000,
-      "start_utc": "2026-12-09T18:30:00Z"
-    },
-    {
-      "end_unix": 1796846400,
-      "end_utc": "2026-12-09T20:00:00Z",
-      "kind": "block",
-      "reason_code": "R03",
-      "start_unix": 1796841900,
-      "start_utc": "2026-12-09T18:45:00Z"
-    },
-    {
       "end_unix": 1796911200,
       "end_utc": "2026-12-10T14:00:00Z",
       "kind": "block",
@@ -46,9 +30,9 @@
       "start_utc": "2026-12-10T13:15:00Z"
     }
   ],
-  "notes_vi": "Gia han theo luat C17, giu nguyen moi muc: he so rui ro chung, tran rui ro mo, ca hai chieu, M tam dung theo R01, chan truoc FOMC va CPI My. Tai khoan that chua sut toi nguong phanh.",
-  "seq": 26,
-  "updated_unix": 1796773771,
-  "updated_utc": "2026-12-08T23:49:31Z",
+  "notes_vi": "Gia han theo luat C17, giu nguyen moi muc: he so rui ro chung, tran rui ro mo, ca hai chieu, M tam dung theo R01 den sang nay. Chan truoc tin CPI My. Tai khoan that chua sut toi nguong phanh.",
+  "seq": 27,
+  "updated_unix": 1796860909,
+  "updated_utc": "2026-12-10T00:01:49Z",
   "v": 1
 }
