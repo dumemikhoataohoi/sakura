@@ -1,18 +1,18 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1797206400,
-    "expires_utc": "2026-12-14T00:00:00Z",
+    "expires_unix": 1797249600,
+    "expires_utc": "2026-12-14T12:00:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
-    "risk_mult": 0.75
+    "risk_mult": 0.5
   },
   "methods": {},
   "news_blocks": [],
-  "notes_vi": "Gia han theo luat C17, giu nguyen he so rui ro chung, tran rui ro mo, ca hai chieu. Bo tam dung M da het han va khoi chan tin CPI da qua. Khong co tin My lon trong ngay toi. Tai khoan that chua sut toi nguong phanh.",
-  "seq": 28,
-  "updated_unix": 1796946767,
-  "updated_utc": "2026-12-10T23:52:47Z",
+  "notes_vi": "Luat C17: tuan nay tai khoan that lo hon ba phan tram va sut tu dinh gan nguong nam phan tram, ha he so rui ro chung mot nac xuong muc san. Giu tran rui ro mo, ca hai chieu. Khong tam dung ma nao vi chua du tam lenh that.",
+  "seq": 29,
+  "updated_unix": 1797005275,
+  "updated_utc": "2026-12-11T16:07:55Z",
   "v": 1
 }
