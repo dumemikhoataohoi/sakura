@@ -1,8 +1,8 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1797249600,
-    "expires_utc": "2026-12-14T12:00:00Z",
+    "expires_unix": 1797314400,
+    "expires_utc": "2026-12-15T06:00:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
@@ -11,8 +11,8 @@
   "methods": {},
   "news_blocks": [],
   "notes_vi": "Luat C17: tuan nay tai khoan that lo hon ba phan tram va sut tu dinh gan nguong nam phan tram, ha he so rui ro chung mot nac xuong muc san. Giu tran rui ro mo, ca hai chieu. Khong tam dung ma nao vi chua du tam lenh that.",
-  "seq": 29,
-  "updated_unix": 1797005275,
-  "updated_utc": "2026-12-11T16:07:55Z",
+  "seq": 30,
+  "updated_unix": 1797058320,
+  "updated_utc": "2026-12-12T06:52:00Z",
   "v": 1
 }
