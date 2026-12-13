@@ -1,18 +1,29 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1797400800,
-    "expires_utc": "2026-12-16T06:00:00Z",
+    "expires_unix": 1797462000,
+    "expires_utc": "2026-12-16T23:00:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
     "risk_mult": 0.5
   },
-  "methods": {},
+  "methods": {
+    "M926": {
+      "expires_unix": 1797375600,
+      "expires_utc": "2026-12-15T23:00:00Z",
+      "mode": "pause",
+      "phases": [
+        "WDPBH"
+      ],
+      "reason_code": "R01",
+      "risk_mult": 0.0
+    }
+  },
   "news_blocks": [],
-  "notes_vi": "Luat C17: tuan nay tai khoan that lo hon ba phan tram va sut tu dinh gan nguong nam phan tram, ha he so rui ro chung mot nac xuong muc san. Giu tran rui ro mo, ca hai chieu. Khong tam dung ma nao vi chua du tam lenh that.",
-  "seq": 31,
-  "updated_unix": 1797144720,
-  "updated_utc": "2026-12-13T06:52:00Z",
+  "notes_vi": "Luat C17: giu rui ro chung o muc san, tai khoan that chua chac tro lai tren muc dau. Giu tran rui ro mo, ca hai chieu. Tam dung mot ma trong pha hien tai hai ngay theo R01: du chin lenh that, thua sau lenh lien tiep. Hai ma khac chua du tam lenh nen khong dung.",
+  "seq": 32,
+  "updated_unix": 1797205980,
+  "updated_utc": "2026-12-13T23:53:00Z",
   "v": 1
 }
