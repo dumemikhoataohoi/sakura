@@ -9,6 +9,30 @@
     "risk_mult": 0.5
   },
   "methods": {
+    "M044": {
+      "expires_unix": 1797400800,
+      "expires_utc": "2026-12-16T06:00:00Z",
+      "mode": "pause",
+      "phases": [],
+      "reason_code": "R01",
+      "risk_mult": 0.0
+    },
+    "M132": {
+      "expires_unix": 1797400800,
+      "expires_utc": "2026-12-16T06:00:00Z",
+      "mode": "pause",
+      "phases": [],
+      "reason_code": "R01",
+      "risk_mult": 0.0
+    },
+    "M322": {
+      "expires_unix": 1797400800,
+      "expires_utc": "2026-12-16T06:00:00Z",
+      "mode": "pause",
+      "phases": [],
+      "reason_code": "R01",
+      "risk_mult": 0.0
+    },
     "M926": {
       "expires_unix": 1797375600,
       "expires_utc": "2026-12-15T23:00:00Z",
@@ -21,9 +45,9 @@
     }
   },
   "news_blocks": [],
-  "notes_vi": "Luat C17: giu rui ro chung o muc san, tai khoan that chua chac tro lai tren muc dau. Giu tran rui ro mo, ca hai chieu. Tam dung mot ma trong pha hien tai hai ngay theo R01: du chin lenh that, thua sau lenh lien tiep. Hai ma khac chua du tam lenh nen khong dung.",
-  "seq": 32,
-  "updated_unix": 1797205980,
-  "updated_utc": "2026-12-13T23:53:00Z",
+  "notes_vi": "Luat C17: giu rui ro chung o muc san, ca hai chieu, giu tran rui ro mo. Nguoi dung dong y tam dung ba ma trong moi pha hai ngay theo R01: thua lien tiep sang nay khi gia dao chieu. Giu lenh dung mot ma trong pha hien tai den han cu.",
+  "seq": 33,
+  "updated_unix": 1797225420,
+  "updated_utc": "2026-12-14T05:17:00Z",
   "v": 1
 }
