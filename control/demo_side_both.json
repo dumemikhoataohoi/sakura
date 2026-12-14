@@ -1,8 +1,8 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1797462000,
-    "expires_utc": "2026-12-16T23:00:00Z",
+    "expires_unix": 1797548400,
+    "expires_utc": "2026-12-17T23:00:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
@@ -36,10 +36,27 @@
       "risk_mult": 0.0
     }
   },
-  "news_blocks": [],
-  "notes_vi": "Luat C17: giu rui ro chung o muc san, ca hai chieu, giu tran rui ro mo. Nguoi dung dong y tam dung hai ma trong moi pha hai ngay theo R01: thua lien tiep sang nay khi gia dao chieu. Ma thu ba bat lai theo y nguoi dung. Giu lenh dung mot ma trong pha hien tai den han cu.",
-  "seq": 34,
-  "updated_unix": 1797225600,
-  "updated_utc": "2026-12-14T05:20:00Z",
+  "news_blocks": [
+    {
+      "end_unix": 1797343200,
+      "end_utc": "2026-12-15T14:00:00Z",
+      "kind": "block",
+      "reason_code": "R03",
+      "start_unix": 1797340500,
+      "start_utc": "2026-12-15T13:15:00Z"
+    },
+    {
+      "end_unix": 1797429600,
+      "end_utc": "2026-12-16T14:00:00Z",
+      "kind": "block",
+      "reason_code": "R03",
+      "start_unix": 1797426900,
+      "start_utc": "2026-12-16T13:15:00Z"
+    }
+  ],
+  "notes_vi": "Luat C17: giu rui ro chung o muc san, ca hai chieu, giu tran rui ro mo. Chan lenh moi quanh tin My PPI va doanh so ban le hai ngay toi. Giu cac lenh dung ma theo R01 den han cu. Gia han file ba ngay.",
+  "seq": 35,
+  "updated_unix": 1797292200,
+  "updated_utc": "2026-12-14T23:50:00Z",
   "v": 1
 }
