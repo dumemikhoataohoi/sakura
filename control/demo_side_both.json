@@ -4,7 +4,7 @@
     "expires_unix": 1797908792,
     "expires_utc": "2026-12-22T03:06:32Z",
     "open_risk_pct": 6.0,
-    "pause_all": true,
+    "pause_all": false,
     "reason_code": "R05",
     "risk_mult": 0.5
   },
@@ -54,8 +54,8 @@
       "start_utc": "2026-12-16T13:15:00Z"
     }
   ],
-  "notes_vi": "Chu tai khoan quyet dinh: tai khoan that nghi, khong mo lenh moi o moi engine cho den khi EA ban moi qua cong. Lenh dang mo giu nguyen cat lo va chot loi. Lenh ao van ghi du lieu. File duoc gia han moi ngay.",
-  "seq": 36,
+  "notes_vi": "Chu tai khoan quyet dinh: EA hien tai tiep tuc chay that nhu truoc, bo lenh tam dung chung. Giu he so rui ro mot nua theo nac sut von. Nghien cuu EA moi chay song song.",
+  "seq": 37,
   "updated_unix": 1797303992,
   "updated_utc": "2026-12-15T03:06:32Z",
   "v": 1
