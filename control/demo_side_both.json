@@ -1,10 +1,10 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1797548400,
-    "expires_utc": "2026-12-17T23:00:00Z",
+    "expires_unix": 1797908792,
+    "expires_utc": "2026-12-22T03:06:32Z",
     "open_risk_pct": 6.0,
-    "pause_all": false,
+    "pause_all": true,
     "reason_code": "R05",
     "risk_mult": 0.5
   },
@@ -54,9 +54,9 @@
       "start_utc": "2026-12-16T13:15:00Z"
     }
   ],
-  "notes_vi": "Luat C17: giu rui ro chung o muc san, ca hai chieu, giu tran rui ro mo. Chan lenh moi quanh tin My PPI va doanh so ban le hai ngay toi. Giu cac lenh dung ma theo R01 den han cu. Gia han file ba ngay.",
-  "seq": 35,
-  "updated_unix": 1797292200,
-  "updated_utc": "2026-12-14T23:50:00Z",
+  "notes_vi": "Chu tai khoan quyet dinh: tai khoan that nghi, khong mo lenh moi o moi engine cho den khi EA ban moi qua cong. Lenh dang mo giu nguyen cat lo va chot loi. Lenh ao van ghi du lieu. File duoc gia han moi ngay.",
+  "seq": 36,
+  "updated_unix": 1797303992,
+  "updated_utc": "2026-12-15T03:06:32Z",
   "v": 1
 }
