@@ -25,6 +25,16 @@
       "reason_code": "R01",
       "risk_mult": 0.0
     },
+    "M322": {
+      "expires_unix": 1797501600,
+      "expires_utc": "2026-12-17T10:00:00Z",
+      "mode": "pause",
+      "phases": [
+        "SDCTRN"
+      ],
+      "reason_code": "R01",
+      "risk_mult": 0.0
+    },
     "M386": {
       "expires_unix": 1797908400,
       "expires_utc": "2026-12-22T03:00:00Z",
@@ -33,9 +43,29 @@
       "reason_code": "R08",
       "risk_mult": 1.0
     },
+    "M847": {
+      "expires_unix": 1797501600,
+      "expires_utc": "2026-12-17T10:00:00Z",
+      "mode": "pause",
+      "phases": [
+        "SDCTRH"
+      ],
+      "reason_code": "R01",
+      "risk_mult": 0.0
+    },
     "M926": {
-      "expires_unix": 1797375600,
-      "expires_utc": "2026-12-15T23:00:00Z",
+      "expires_unix": 1797501600,
+      "expires_utc": "2026-12-17T10:00:00Z",
+      "mode": "pause",
+      "phases": [
+        "WDPBH"
+      ],
+      "reason_code": "R01",
+      "risk_mult": 0.0
+    },
+    "M997": {
+      "expires_unix": 1797501600,
+      "expires_utc": "2026-12-17T10:00:00Z",
       "mode": "pause",
       "phases": [
         "WDPBH"
@@ -63,7 +93,7 @@
     }
   ],
   "notes_vi": "Chu tai khoan quyet dinh: EA hien tai tiep tuc chay that, bo tam dung chung. Bat them mot phuong phap mua ve chay that de theo doi van hanh, rui ro theo he so chung mot nua. Nghien cuu EA moi song song.",
-  "seq": 38,
+  "seq": 39,
   "updated_unix": 1797303992,
   "updated_utc": "2026-12-15T03:06:32Z",
   "v": 1
