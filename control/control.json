@@ -25,6 +25,16 @@
       "reason_code": "R01",
       "risk_mult": 0.0
     },
+    "M279": {
+      "expires_unix": 1797548400,
+      "expires_utc": "2026-12-17T23:00:00Z",
+      "mode": "pause",
+      "phases": [
+        "WDPBN"
+      ],
+      "reason_code": "R01",
+      "risk_mult": 0.0
+    },
     "M322": {
       "expires_unix": 1797501600,
       "expires_utc": "2026-12-17T10:00:00Z",
@@ -76,14 +86,6 @@
   },
   "news_blocks": [
     {
-      "end_unix": 1797343200,
-      "end_utc": "2026-12-15T14:00:00Z",
-      "kind": "block",
-      "reason_code": "R03",
-      "start_unix": 1797340500,
-      "start_utc": "2026-12-15T13:15:00Z"
-    },
-    {
       "end_unix": 1797429600,
       "end_utc": "2026-12-16T14:00:00Z",
       "kind": "block",
@@ -93,8 +95,8 @@
     }
   ],
   "notes_vi": "Chu tai khoan quyet dinh: EA hien tai tiep tuc chay that, bo tam dung chung. Bat them mot phuong phap mua ve chay that de theo doi van hanh, rui ro theo he so chung mot nua. Nghien cuu EA moi song song.",
-  "seq": 39,
-  "updated_unix": 1797303992,
-  "updated_utc": "2026-12-15T03:06:32Z",
+  "seq": 40,
+  "updated_unix": 1797376647,
+  "updated_utc": "2026-12-15T23:17:27Z",
   "v": 1
 }
