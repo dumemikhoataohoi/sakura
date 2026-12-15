@@ -155,5 +155,47 @@ class ShadowSideReasonTest(unittest.TestCase):
         self.assertEqual(stripped, set())
 
 
+class ShadowVirtReasonTest(unittest.TestCase):
+    """EA v5u-zs62: VIRT = trades of a module that only runs virtually (not a blocked signal)."""
+
+    def _sh(self):
+        sh = copy.deepcopy(SHADOW)
+        sh["periods"]["day"]["VIRT"] = {"n": 3, "wins": 2, "losses": 1, "to": 0, "net_r": 9.5}   # trailed winners: > 2.5 R each
+        sh["by_method"]["M417:VIRT"] = {"n": 40, "wins": 25, "net_r": 70.0}
+        sh["by_phase"]["none:VIRT"] = {"n": 40, "wins": 25, "net_r": 70.0}
+        return sh
+
+    def test_virt_accepted_with_its_own_r_bound(self):
+        sh = self._sh()
+        stripped = set()
+        self.assertEqual(agg.sanitize_shadow(copy.deepcopy(sh), stripped), sh)
+        self.assertEqual(stripped, set())
+        bad = self._sh()
+        bad["periods"]["day"]["VIRT"]["net_r"] = 4100.0                     # a price, not R: |R| > 25 x n
+        bad["by_method"]["M417:VIRT"]["net_r"] = 2000.0
+        bad["periods"]["day"]["CTRL"]["net_r"] = 10.5                       # blocked reasons keep the 2.5 R bound (n 4)
+        out = agg.sanitize_shadow(bad, stripped)
+        self.assertNotIn("VIRT", out["periods"]["day"])
+        self.assertNotIn("CTRL", out["periods"]["day"])
+        self.assertNotIn("M417:VIRT", out["by_method"])
+
+    def test_virt_rendered_apart_from_blocked_totals(self):
+        root = make_root()
+        store_report.store(root, payload(self._sh()), NOW)
+        daily_summary.summarize(root, [dt.date(2026, 11, 25)])
+        day = (root / "reports/daily/2026-11-25.md").read_text()
+        self.assertIn("| all blocked | 10 | 5 / 5 | 1 | 50.0 | +0.00 | +0.000 | +50.0 |", day)   # unchanged by VIRT
+        self.assertIn("| VIRT | 3 | 2 / 1 | 66.7 | +9.50 | +3.167 |", day)
+        self.assertNotIn("| VIRT | 3 | 2 / 1 | 0 |", day)                  # not a row of the blocked table
+        only = self._sh()
+        only["periods"]["day"] = {"VIRT": {"n": 2, "wins": 1, "losses": 1, "to": 0, "net_r": 0.5}}
+        root = make_root()
+        store_report.store(root, payload(only), NOW)
+        daily_summary.summarize(root, [dt.date(2026, 11, 25)])
+        day = (root / "reports/daily/2026-11-25.md").read_text()
+        self.assertIn("No blocked signal resolved in this period (7 virtual trades still open).", day)
+        self.assertIn("| VIRT | 2 | 1 / 1 | 50.0 | +0.50 | +0.250 |", day)
+
+
 if __name__ == "__main__":
     unittest.main()

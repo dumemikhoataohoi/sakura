@@ -63,7 +63,9 @@ CTX_GSIDES = ("both", "buy", "sell", "auto")
 
 
 # ---- data.shadow (bridge 2.5 / EA161 v1.32): blocked signals traded virtually at 1R (counts and R only, no prices / times / names)
-SHADOW_REASONS = ("CELL", "CTRL", "NEWS", "CRISIS", "CAP", "SPREAD", "BREAKER", "OTHER", "SIDE")   # SIDE: v1.33 direction bias
+SHADOW_REASONS = ("CELL", "CTRL", "NEWS", "CRISIS", "CAP", "SPREAD", "BREAKER", "OTHER", "SIDE", "VIRT")   # SIDE: v1.33 direction bias
+# VIRT (EA v5u-zs62): trades of a virtual module that never sends orders (not a blocked signal); kept apart from the blocked totals
+SHADOW_BLOCK_REASONS = tuple(r for r in SHADOW_REASONS if r != "VIRT")
 SHADOW_PERIODS = ("day", "week", "mtd", "r30")
 _SHADOW_RS = "|".join(SHADOW_REASONS)
 SHADOW_METHOD_RE = re.compile(rf"^M\d{{3}}:(?:{_SHADOW_RS})$")
@@ -74,6 +76,11 @@ SHADOW_PHASE_MAX = 40
 SHADOW_SESSION_MAX = len(AGG_SESSIONS) * len(SHADOW_REASONS)
 SHADOW_N_MAX = 1_000_000
 SHADOW_R_PER_TRADE = 2.5                                          # |R| of one virtual trade: SL -1, TP <= 2R (EA135 mode 2)
+SHADOW_R_PER_TRADE_VIRT = 25.0                                    # VIRT: trailed breakout trades, R = move / initial stop (EA clamps at 25)
+
+
+def _shadow_r_cap(reason: str) -> float:
+    return SHADOW_R_PER_TRADE_VIRT if reason == "VIRT" else SHADOW_R_PER_TRADE
 
 
 def session_of(hour_utc: int) -> str:
@@ -85,8 +92,8 @@ def session_of(hour_utc: int) -> str:
     return label
 
 
-def _shadow_row(v, path: str, stripped: set, full: bool) -> dict | None:
-    """{"n", "wins"[, "losses", "to"], "net_r"} with wins + losses <= n and |net_r| <= 2.5 R x n; None when invalid."""
+def _shadow_row(v, path: str, stripped: set, full: bool, r_cap: float = SHADOW_R_PER_TRADE) -> dict | None:
+    """{"n", "wins"[, "losses", "to"], "net_r"} with wins + losses <= n and |net_r| <= r_cap x n (2.5 R, VIRT 25 R); None when invalid."""
     if not isinstance(v, dict):
         return None
     keys = ("n", "wins", "losses", "to", "net_r") if full else ("n", "wins", "net_r")
@@ -105,7 +112,7 @@ def _shadow_row(v, path: str, stripped: set, full: bool) -> dict | None:
         out[k] = c
     if out["wins"] + out.get("losses", 0) > n:
         return None
-    r = _float_in(v.get("net_r", 0.0), -SHADOW_R_PER_TRADE * n - 0.01, SHADOW_R_PER_TRADE * n + 0.01, 3)
+    r = _float_in(v.get("net_r", 0.0), -r_cap * n - 0.01, r_cap * n + 0.01, 3)
     if r is None:
         _note(stripped, path, "net_r")
         return None
@@ -122,7 +129,7 @@ def _shadow_cells(v, path: str, stripped: set, key_re, cap: int) -> dict:
         if not isinstance(k, str) or not key_re.match(k):
             stripped.add(f"{path}.<invalid>")                       # the key could be a method name: never logged
             continue
-        clean = _shadow_row(row, f"{path}.<cell>", stripped, False)
+        clean = _shadow_row(row, f"{path}.<cell>", stripped, False, _shadow_r_cap(k.rsplit(":", 1)[-1]))
         if clean is None:
             stripped.add(f"{path}.<invalid>")
         else:
@@ -153,7 +160,8 @@ def sanitize_shadow(obj, stripped: set, path: str = "data.shadow") -> dict | Non
                     continue
                 rows = {}
                 for rk, rv in pv.items():
-                    clean = _shadow_row(rv, f"{path}.periods.{pk}.{rk}", stripped, True) if rk in SHADOW_REASONS else None
+                    clean = (_shadow_row(rv, f"{path}.periods.{pk}.{rk}", stripped, True, _shadow_r_cap(rk))
+                             if rk in SHADOW_REASONS else None)
                     if clean is None:
                         _note(stripped, f"{path}.periods.{pk}", rk)
                     else:

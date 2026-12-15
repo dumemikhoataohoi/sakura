@@ -375,12 +375,20 @@ def shadow_section(rep: dict, pkey: str, real: dict) -> list[str]:
     rw, rl = real.get("wins", 0) or 0, real.get("losses", 0) or 0
     real_wp = _wpct(rw, rl)
     real_avg = round(real["net_r"] / real["n"], 3) if real.get("n") and real.get("net_r") is not None else None
-    if not rows:
+    v = rows.get("VIRT")
+    virt = []
+    if v:   # EA v5u-zs62: virtual modules (never sent to the broker), not blocked signals: outside the blocked totals
+        virt = ["Virtual modules (VIRT: trades of modules that only run virtually, outside the blocked totals; "
+                "R = move / initial stop, trailed exits):", "",
+                "| reason | n | W / L | win% | net R | avg R |", "|---|---|---|---|---|---|",
+                f"| VIRT | {v['n']} | {v.get('wins', 0)} / {v.get('losses', 0)} | {f(_wpct(v.get('wins', 0), v.get('losses', 0)), 1)} | "
+                f"{f(v.get('net_r'), 2, True)} | {f(v['net_r'] / v['n'], 3, True)} |", ""]
+    if not any(rows.get(rs) for rs in agg.SHADOW_BLOCK_REASONS):
         out += [f"No blocked signal resolved in this period ({sh.get('open', 0)} virtual trades still open).", ""]
-        return out
+        return out + virt
     out += ["| reason | blocked n | W / L | time-outs | shadow win% | net R | avg R | vs real win% (pp) |", "|---|---|---|---|---|---|---|---|"]
     tot = {"n": 0, "wins": 0, "losses": 0, "to": 0, "net_r": 0.0}
-    for rs in agg.SHADOW_REASONS:
+    for rs in agg.SHADOW_BLOCK_REASONS:
         r = rows.get(rs)
         if not r:
             continue
@@ -396,7 +404,7 @@ def shadow_section(rep: dict, pkey: str, real: dict) -> list[str]:
                f"{f(tot['net_r'], 2, True)} | {f(tot['net_r'] / tot['n'], 3, True)} | {f(diff, 1, True)} |")
     out.append(f"| real trades | {real.get('n', 0)} | {rw} / {rl} | - | {f(real_wp, 1)} | {f(real.get('net_r'), 2, True)} | "
                f"{f(real_avg, 3, True)} | - |")
-    out += ["", f"Virtual trades still open: {sh.get('open', 0)}.", ""]
+    out += ["", f"Virtual trades still open: {sh.get('open', 0)}.", ""] + virt
     for title, key in (("By method code x reason (rolling 30 days, top 10 by n)", "by_method"),
                        ("By phase x reason (rolling 30 days, top 10 by n)", "by_phase"),
                        ("By session x reason (rolling 30 days, top 10 by n)", "by_session")):
