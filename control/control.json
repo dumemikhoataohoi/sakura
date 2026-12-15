@@ -25,6 +25,14 @@
       "reason_code": "R01",
       "risk_mult": 0.0
     },
+    "M386": {
+      "expires_unix": 1797908400,
+      "expires_utc": "2026-12-22T03:00:00Z",
+      "mode": "on",
+      "phases": [],
+      "reason_code": "R08",
+      "risk_mult": 1.0
+    },
     "M926": {
       "expires_unix": 1797375600,
       "expires_utc": "2026-12-15T23:00:00Z",
@@ -54,8 +62,8 @@
       "start_utc": "2026-12-16T13:15:00Z"
     }
   ],
-  "notes_vi": "Chu tai khoan quyet dinh: EA hien tai tiep tuc chay that nhu truoc, bo lenh tam dung chung. Giu he so rui ro mot nua theo nac sut von. Nghien cuu EA moi chay song song.",
-  "seq": 37,
+  "notes_vi": "Chu tai khoan quyet dinh: EA hien tai tiep tuc chay that, bo tam dung chung. Bat them mot phuong phap mua ve chay that de theo doi van hanh, rui ro theo he so chung mot nua. Nghien cuu EA moi song song.",
+  "seq": 38,
   "updated_unix": 1797303992,
   "updated_utc": "2026-12-15T03:06:32Z",
   "v": 1
