@@ -1,71 +1,21 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1798082089,
-    "expires_utc": "2026-12-24T03:14:49Z",
+    "expires_unix": 1798329000,
+    "expires_utc": "2026-12-26T23:50:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
     "risk_mult": 0.8
   },
   "methods": {
-    "M279": {
-      "expires_unix": 1797548400,
-      "expires_utc": "2026-12-17T23:00:00Z",
-      "mode": "pause",
-      "phases": [
-        "WDPBN"
-      ],
-      "reason_code": "R01",
-      "risk_mult": 0.0
-    },
-    "M322": {
-      "expires_unix": 1797501600,
-      "expires_utc": "2026-12-17T10:00:00Z",
-      "mode": "pause",
-      "phases": [
-        "SDCTRN"
-      ],
-      "reason_code": "R01",
-      "risk_mult": 0.0
-    },
     "M386": {
-      "expires_unix": 1798082089,
-      "expires_utc": "2026-12-24T03:14:49Z",
+      "expires_unix": 1798329000,
+      "expires_utc": "2026-12-26T23:50:00Z",
       "mode": "on",
       "phases": [],
       "reason_code": "R08",
       "risk_mult": 1.0
-    },
-    "M847": {
-      "expires_unix": 1797501600,
-      "expires_utc": "2026-12-17T10:00:00Z",
-      "mode": "pause",
-      "phases": [
-        "SDCTRH"
-      ],
-      "reason_code": "R01",
-      "risk_mult": 0.0
-    },
-    "M926": {
-      "expires_unix": 1797501600,
-      "expires_utc": "2026-12-17T10:00:00Z",
-      "mode": "pause",
-      "phases": [
-        "WDPBH"
-      ],
-      "reason_code": "R01",
-      "risk_mult": 0.0
-    },
-    "M997": {
-      "expires_unix": 1797501600,
-      "expires_utc": "2026-12-17T10:00:00Z",
-      "mode": "pause",
-      "phases": [
-        "WDPBH"
-      ],
-      "reason_code": "R01",
-      "risk_mult": 0.0
     }
   },
   "news_blocks": [
@@ -79,8 +29,8 @@
     }
   ],
   "notes_vi": "Chu tai khoan dong y tang rui ro chung de chay lai kep cho phuong phap mua ve. Nhom phuong phap thua lo duoc tat bang ban EA moi. Thang sut von van ap dung.",
-  "seq": 41,
-  "updated_unix": 1797477889,
-  "updated_utc": "2026-12-17T03:24:49Z",
+  "seq": 42,
+  "updated_unix": 1797724250,
+  "updated_utc": "2026-12-19T23:50:50Z",
   "v": 1
 }
