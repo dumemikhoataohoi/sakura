@@ -9,6 +9,26 @@
     "risk_mult": 0.8
   },
   "methods": {
+    "M279": {
+      "expires_unix": 1797980400,
+      "expires_utc": "2026-12-22T23:00:00Z",
+      "mode": "pause",
+      "phases": [
+        "WDPBN"
+      ],
+      "reason_code": "R01",
+      "risk_mult": 0.0
+    },
+    "M322": {
+      "expires_unix": 1797980400,
+      "expires_utc": "2026-12-22T23:00:00Z",
+      "mode": "pause",
+      "phases": [
+        "SDCTRN"
+      ],
+      "reason_code": "R01",
+      "risk_mult": 0.0
+    },
     "M386": {
       "expires_unix": 1798329000,
       "expires_utc": "2026-12-26T23:50:00Z",
@@ -16,21 +36,42 @@
       "phases": [],
       "reason_code": "R08",
       "risk_mult": 1.0
+    },
+    "M847": {
+      "expires_unix": 1797980400,
+      "expires_utc": "2026-12-22T23:00:00Z",
+      "mode": "pause",
+      "phases": [
+        "SDCTRH"
+      ],
+      "reason_code": "R01",
+      "risk_mult": 0.0
+    },
+    "M926": {
+      "expires_unix": 1797980400,
+      "expires_utc": "2026-12-22T23:00:00Z",
+      "mode": "pause",
+      "phases": [
+        "WDPBH"
+      ],
+      "reason_code": "R01",
+      "risk_mult": 0.0
+    },
+    "M997": {
+      "expires_unix": 1797980400,
+      "expires_utc": "2026-12-22T23:00:00Z",
+      "mode": "pause",
+      "phases": [
+        "WDPBH"
+      ],
+      "reason_code": "R01",
+      "risk_mult": 0.0
     }
   },
-  "news_blocks": [
-    {
-      "end_unix": 1797429600,
-      "end_utc": "2026-12-16T14:00:00Z",
-      "kind": "block",
-      "reason_code": "R03",
-      "start_unix": 1797426900,
-      "start_utc": "2026-12-16T13:15:00Z"
-    }
-  ],
-  "notes_vi": "Chu tai khoan dong y tang rui ro chung de chay lai kep cho phuong phap mua ve. Nhom phuong phap thua lo duoc tat bang ban EA moi. Thang sut von van ap dung.",
-  "seq": 42,
-  "updated_unix": 1797724250,
-  "updated_utc": "2026-12-19T23:50:50Z",
+  "news_blocks": [],
+  "notes_vi": "Giu he so rui ro hien tai: DD tuan 6 % duoi nguong 12 %. EA da tu chan WEEKSTOP. Tam dung 5 ma thua lien tiep trong 48 gio (R01).",
+  "seq": 43,
+  "updated_unix": 1797807811,
+  "updated_utc": "2026-12-20T23:03:31Z",
   "v": 1
 }
