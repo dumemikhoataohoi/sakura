@@ -1,8 +1,8 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1798329000,
-    "expires_utc": "2026-12-26T23:50:00Z",
+    "expires_unix": 1798501800,
+    "expires_utc": "2026-12-28T23:50:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
@@ -30,8 +30,8 @@
       "risk_mult": 0.0
     },
     "M386": {
-      "expires_unix": 1798329000,
-      "expires_utc": "2026-12-26T23:50:00Z",
+      "expires_unix": 1798501800,
+      "expires_utc": "2026-12-28T23:50:00Z",
       "mode": "on",
       "phases": [],
       "reason_code": "R08",
@@ -69,9 +69,9 @@
     }
   },
   "news_blocks": [],
-  "notes_vi": "Giu he so rui ro hien tai: DD tuan 6 % duoi nguong 12 %. EA da tu chan WEEKSTOP. Tam dung 5 ma thua lien tiep trong 48 gio (R01).",
-  "seq": 43,
-  "updated_unix": 1797807811,
-  "updated_utc": "2026-12-20T23:03:31Z",
+  "notes_vi": "Gia han hieu luc, giu he so rui ro hien tai: sut tu dinh duoi nguong 12 %. ARA giu nguyen. Cac ma tam dung R01 de tu het han.",
+  "seq": 44,
+  "updated_unix": 1797897110,
+  "updated_utc": "2026-12-21T23:51:50Z",
   "v": 1
 }
