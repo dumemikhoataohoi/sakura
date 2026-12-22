@@ -1,77 +1,27 @@
 {
   "author": "claude",
   "global": {
-    "expires_unix": 1798501800,
-    "expires_utc": "2026-12-28T23:50:00Z",
+    "expires_unix": 1798588200,
+    "expires_utc": "2026-12-29T23:50:00Z",
     "open_risk_pct": 6.0,
     "pause_all": false,
     "reason_code": "R05",
     "risk_mult": 0.8
   },
   "methods": {
-    "M279": {
-      "expires_unix": 1797980400,
-      "expires_utc": "2026-12-22T23:00:00Z",
-      "mode": "pause",
-      "phases": [
-        "WDPBN"
-      ],
-      "reason_code": "R01",
-      "risk_mult": 0.0
-    },
-    "M322": {
-      "expires_unix": 1797980400,
-      "expires_utc": "2026-12-22T23:00:00Z",
-      "mode": "pause",
-      "phases": [
-        "SDCTRN"
-      ],
-      "reason_code": "R01",
-      "risk_mult": 0.0
-    },
     "M386": {
-      "expires_unix": 1798501800,
-      "expires_utc": "2026-12-28T23:50:00Z",
+      "expires_unix": 1798588200,
+      "expires_utc": "2026-12-29T23:50:00Z",
       "mode": "on",
       "phases": [],
       "reason_code": "R08",
       "risk_mult": 1.0
-    },
-    "M847": {
-      "expires_unix": 1797980400,
-      "expires_utc": "2026-12-22T23:00:00Z",
-      "mode": "pause",
-      "phases": [
-        "SDCTRH"
-      ],
-      "reason_code": "R01",
-      "risk_mult": 0.0
-    },
-    "M926": {
-      "expires_unix": 1797980400,
-      "expires_utc": "2026-12-22T23:00:00Z",
-      "mode": "pause",
-      "phases": [
-        "WDPBH"
-      ],
-      "reason_code": "R01",
-      "risk_mult": 0.0
-    },
-    "M997": {
-      "expires_unix": 1797980400,
-      "expires_utc": "2026-12-22T23:00:00Z",
-      "mode": "pause",
-      "phases": [
-        "WDPBH"
-      ],
-      "reason_code": "R01",
-      "risk_mult": 0.0
     }
   },
   "news_blocks": [],
-  "notes_vi": "Gia han hieu luc, giu he so rui ro hien tai: sut tu dinh duoi nguong 12 %. ARA giu nguyen. Cac ma tam dung R01 de tu het han.",
-  "seq": 44,
-  "updated_unix": 1797897110,
-  "updated_utc": "2026-12-21T23:51:50Z",
+  "notes_vi": "Gia han hieu luc, giu he so rui ro: sut tu dinh van duoi nguong 12 %. ARA giu nguyen. Bo cac ma tam dung R01 da het han.",
+  "seq": 45,
+  "updated_unix": 1797983727,
+  "updated_utc": "2026-12-22T23:55:27Z",
   "v": 1
 }
