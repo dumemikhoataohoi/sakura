@@ -47,8 +47,8 @@
     "vix_high": 0,
     "vix_jump": 0
   },
-  "generated_unix": 1798020530,
-  "generated_utc": "2026-12-23T10:08:50Z",
+  "generated_unix": 1798046511,
+  "generated_utc": "2026-12-23T17:21:51Z",
   "schema": "zumi.latest",
   "series": {
     "DCOILWTICO": {
@@ -115,13 +115,13 @@
       "v": 2.16
     },
     "VIXCLS": {
-      "age": 2,
-      "c1": -0.39,
-      "c1p": -2.243,
-      "c5": -7.61,
-      "d": "2026-12-21",
-      "p": 17.39,
-      "v": 17.0
+      "age": 1,
+      "c1": 0.35,
+      "c1p": 2.059,
+      "c5": -8.05,
+      "d": "2026-12-22",
+      "p": 17.0,
+      "v": 17.35
     }
   },
   "stale_after_h": 36,
